@@ -12,24 +12,24 @@ spec:
   values:
     controllers:
       recyclarr:
-        type: cronjob
-        cronjob:
-          schedule: "0 4 * * *"
-          concurrencyPolicy: Forbid
-          successfulJobsHistory: 1
-          failedJobsHistory: 1
-          backoffLimit: 0
-          ttlSecondsAfterFinished: 86400
+        annotations:
+          # settings.yml is only read at startup.
+          reloader.stakater.com/auto: "true"
+        # One server per state dir; a second one refuses to start.
+        strategy: Recreate
         containers:
           app:
             image:
               repository: registry.nilsit.de/ghcr.io/recyclarr/recyclarr
               tag: 9.0.0@sha256:4973d11b18b5ef09fb226f4161eecb16434ff7e6b43c56d50fceb52fb22c66c7
-            args:
-              - "sync"
+            # v9 runs as a server and syncs on server.schedule (settings.yml).
             env:
-              # Guide repository cache; nothing here needs to survive a run.
+              # Guide repository cache; nothing here needs to survive a restart.
               RECYCLARR_DATA_DIR: /tmp
+              # server.db - which Sonarr/Radarr resources recyclarr created.
+              # With both dirs outside /config, the config is only read.
+              RECYCLARR_STATE_DIR: /state
+              TZ: ${TIMEZONE}
               SONARR_API_KEY:
                 valueFrom:
                   secretKeyRef:
@@ -40,6 +40,40 @@ spec:
                   secretKeyRef:
                     name: radarr-secret
                     key: RADARR__AUTH__APIKEY
+            envFrom:
+              - secretRef:
+                  name: recyclarr-secret
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: &metricsPort 7983
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *metricsPort
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  # No port opens until the first TRaSH Guides download finishes.
+                  httpGet:
+                    path: /readyz
+                    port: *metricsPort
+                  periodSeconds: 10
+                  failureThreshold: 60
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -48,19 +82,31 @@ spec:
               requests:
                 cpu: 10m
               limits:
-                memory: 256Mi
+                memory: 512Mi
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
+        # Also what kopiur's mover reads the volume as.
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
         seccompProfile:
           type: RuntimeDefault
+    service:
+      app:
+        ports:
+          http:
+            port: 7982
+          metrics:
+            port: *metricsPort
+    serviceMonitor:
+      app:
+        service:
+          identifier: app
+        endpoints:
+          - port: metrics
     persistence:
-      config:
-        type: emptyDir
       config-file:
         type: configMap
         name: recyclarr-config
@@ -68,5 +114,13 @@ spec:
           - path: /config/recyclarr.yml
             subPath: recyclarr.yml
             readOnly: true
+          - path: /config/settings.yml
+            subPath: settings.yml
+            readOnly: true
+      state:
+        # Provisioned by components/kopiur/backup through its Restore populator.
+        existingClaim: recyclarr
+        globalMounts:
+          - path: /state
       tmp:
         type: emptyDir

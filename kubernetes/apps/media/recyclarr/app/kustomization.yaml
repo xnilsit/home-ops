@@ -2,13 +2,18 @@
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+components:
+  # Provisions the state PVC (named ${APP}) and snapshots it to the NAS.
+  - ../../../../components/kopiur/backup
 resources:
+  - ./externalsecret.yaml
   - ./ocirepository.yaml
   - ./helmrelease.yaml
 configMapGenerator:
   - name: recyclarr-config
     files:
       - recyclarr.yml=./resources/recyclarr.yml
+      - settings.yml=./resources/settings.yml
 generatorOptions:
   # Mounted by name from the HelmRelease.
   disableNameSuffixHash: true
