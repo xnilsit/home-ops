@@ -91,14 +91,16 @@
       versioningTemplate: "{{{versioning}}}",
     },
     {
-      description: "Immich machine-learning tag follows the immich release, its ghcr tag list is too large to page through",
+      description: "Immich machine-learning -openvino tag, looked up on the Docker Hub mirror: ghcr's 30k+ tags come oldest-first and never reach the releases, and the GitHub release can exist without the image",
       customType: "regex",
       managerFilePatterns: ["/kubernetes/apps/immich/immich/app/helmrelease\\.yaml$/"],
       matchStrings: [
-        "repository: (registry\\.nilsit\\.de/)?ghcr\\.io/immich-app/immich-machine-learning\\n(\\s*#.*\\n)*\\s*tag: (?<currentValue>v\\d+\\.\\d+\\.\\d+)-openvino",
+        "repository: (registry\\.nilsit\\.de/)?ghcr\\.io/immich-app/immich-machine-learning\\n\\s*tag: (?<currentValue>v\\d+\\.\\d+\\.\\d+-openvino)",
       ],
-      depNameTemplate: "immich-app/immich",
-      datasourceTemplate: "github-releases",
+      depNameTemplate: "immich-machine-learning",
+      packageNameTemplate: "docker.io/altran1502/immich-machine-learning",
+      datasourceTemplate: "docker",
+      versioningTemplate: "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-openvino$",
     },
   ],
   packageRules: [
@@ -245,7 +247,7 @@
     // Disabled lookups
     // ---------------------------------------------------------------------
     {
-      description: "Immich machine-learning image is bumped via the immich-app/immich custom manager",
+      description: "Immich machine-learning image is bumped via the Docker Hub mirror custom manager",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/immich-app/immich-machine-learning"],
       enabled: false,
