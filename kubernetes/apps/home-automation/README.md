@@ -25,18 +25,34 @@ Three things about that inventory decided the scope:
 
 ## The Zigbee coordinator is on the network, not on USB
 
-SMLIGHT **SLZB-MR1U** at `192.168.1.22`, SLZB OS `v3.3.1`, `coordMode: 1`, two
-radios on two TCP ports:
+SMLIGHT **SLZB-MR1U** at `192.168.1.22`, SLZB OS `v3.4.6`, Ethernet mode
+(static IP, mask `255.255.254.0`, gateway `192.168.0.1`; eth MAC
+`82:b5:4e:96:9c:04`), two radios on two TCP ports:
 
-| chip | radio | port | baud | used by |
-|---|---|---|---|---|
-| 0 | EFR32MG21 (`ember`) | 6638 | 460800 | nothing |
-| 1 | CC2652P7 (`zstack`) | 7638 | 115200 | **this network** |
+| chip | radio | firmware | port | baud | used by |
+|---|---|---|---|---|---|
+| 0 | EFR32MG21 (`ember`) | `20241105` | 6638 | 460800 | nothing |
+| 1 | CC2652P7 (`zstack`) | `20261124` | 7638 | 115200 | **this network** |
 
-`socket.useMultiClients` is `false` — **one TCP client at a time**. The add-on
-must be stopped before the new Zigbee2MQTT connects, and the new one must be
-stopped before any rollback. A half-open session survives a stopped add-on; if
-the pod logs a refused connection, reboot the SLZB from its web UI.
+**Automatic Zigbee update is off and must stay off.** Flashing the CC2652P7
+wipes its network NVRAM; Zigbee2MQTT then restores it from
+`coordinator_backup.json` (`zigbee-herdsman started (restored)`), which works
+on a solid link but fails half-way over a weak one. On 2026-11-29 the SLZB was
+on WiFi at −82 dBm with auto-update on: it went unreachable, came back with new
+radio firmware, and the restore timed out (`SRSP - ZDO - extNwkInfo`,
+`ECONNRESET`) until it was moved to Ethernet and cold power-cycled. In WiFi
+mode the Ethernet port is disabled entirely and never requests DHCP.
+
+The web UI has no auth; its settings are readable as JSON in the
+`respValuesArr` response header of `GET /api2?action=0&page=N` (0 dashboard,
+1 mode, 2 network, 3 Z2M/ports, 4 security). Do not guess other `action`
+numbers — some are commands such as reboot.
+
+`socket.useMultiClients` was `false` during the migration — **one TCP client
+at a time** — and was `true` after the `v3.4.6` update. The add-on must be
+stopped before the new Zigbee2MQTT connects, and the new one must be stopped
+before any rollback. A half-open session survives a stopped add-on; if the pod
+logs a refused connection, reboot the SLZB from its web UI.
 
 ## MQTT credentials
 
