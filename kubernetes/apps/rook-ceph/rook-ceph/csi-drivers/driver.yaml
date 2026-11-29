@@ -140,7 +140,7 @@ spec:
       logRotator: {}
       plugin:
         limits:
-          cpu: 200m
+          cpu: 1
           memory: 192Mi
         requests:
           cpu: 10m
@@ -175,7 +175,7 @@ spec:
           memory: 48Mi
       provisioner:
         limits:
-          cpu: 100m
+          cpu: 1
           memory: 32Mi
         requests:
           cpu: 5m
