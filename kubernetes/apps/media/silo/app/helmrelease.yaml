@@ -39,7 +39,7 @@ spec:
             image: &image
               # Straight from ghcr.io: registry.nilsit.de's 30s timeout aborts pulls of this image.
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3117@sha256:efc4f358912ca2cbe6dec21e2d482467418934c7f80f1623d24ee42771817cb0
+              tag: build-3149@sha256:2543c7cefb62fae3c9a93d6c3db7473d55b8b9d65c85737213b5ba6110603438
             # Bypasses the image's s6 init, which only starts the bundled PostgreSQL and Redis and needs root.
             command:
               - "/bin/sh"
