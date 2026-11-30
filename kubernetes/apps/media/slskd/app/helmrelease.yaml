@@ -104,7 +104,9 @@ spec:
                   secretKeyRef:
                     name: slskd-vpn
                     key: FIREWALL_VPN_INPUT_PORTS
-              SLSKD_USERNAME: admin
+              # Authentik in front via components/oidc. Every request is then
+              # an Administrator, which 0.26.2 needs to show the options.
+              SLSKD_NO_AUTH: "true"
               # Incomplete next to complete, on one volume: slskd can report a
               # transfer done before a cross-mount move has finished.
               SLSKD_DOWNLOADS_DIR: /media/downloads/soulseek/complete
@@ -127,7 +129,7 @@ spec:
               DOTNET_BUNDLE_EXTRACT_BASE_DIR: /tmp/.net
               TZ: ${TIMEZONE}
             envFrom:
-              # SLSKD_API_KEY, SLSKD_PASSWORD and SLSKD_JWT_KEY.
+              # SLSKD_API_KEY.
               - secretRef:
                   name: slskd-secret
               # SLSKD_SLSK_USERNAME and SLSKD_SLSK_PASSWORD.
@@ -187,9 +189,14 @@ spec:
         annotations:
           gatus.home-operations.com/endpoint: |
             path: /health
+            client:
+              oauth2:
+                token-url: ${AUTHENTIK_URL}/application/o/token/
+                client-id: home-ops-gatus-probe
+                client-secret: $${GATUS_PROBE_CLIENT_SECRET}
+                scopes: ["openid", "profile"]
         hostnames:
           - "slskd.${SECRET_DOMAIN}"
-        # Not behind components/oidc: see the note in ../kustomization.yaml.
         parentRefs:
           - name: envoy-internal
             namespace: network
