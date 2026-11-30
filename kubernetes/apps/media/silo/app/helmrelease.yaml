@@ -316,6 +316,40 @@ spec:
                 # VA-API. Also what places the pod: only the AMD nodes advertise it.
                 squat.ai/dri: 1
 
+      # Pulls the new image onto one node before the rollout, so the
+      # StatefulSet pods fetch it from Spegel instead of all from ghcr.io.
+      prepull:
+        type: job
+        annotations:
+          helm.sh/hook: pre-install,pre-upgrade
+          helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+        job:
+          backoffLimit: 2
+          ttlSecondsAfterFinished: 3600
+        # A node with a 10G port, so the peers pull it from Spegel fast.
+        pod:
+          nodeSelector:
+            home-ops/nic-10g: "true"
+          # The 10G nodes are currently all control plane nodes.
+          tolerations:
+            - key: node-role.kubernetes.io/control-plane
+              operator: Exists
+              effect: NoSchedule
+        containers:
+          app:
+            image: *image
+            command:
+              - "/bin/sh"
+              - "-c"
+              - "true"
+            securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+
     defaultPodOptions:
       # Pins Silo's own S3 traffic to envoy-internal: k8s-gateway also answers with
       # envoy-external, whose WAF would inspect every upload from this pod.
