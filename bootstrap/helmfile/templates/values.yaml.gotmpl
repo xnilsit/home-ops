@@ -13,7 +13,7 @@
       (dict "FLUX_SOURCE_REGISTRY" "registry.nilsit.dev")
       (fromYaml (exec "sops" (list "decrypt" (printf "%s/flux/meta/settings/cluster-secrets.sops.yaml" $root)))).stringData
       (fromYaml (readFile (printf "%s/flux/meta/settings/cluster-settings.yaml" $root))).data -}}
-{{- $out := (fromYaml (readFile (printf "%s/apps/%s/%s/app/helmrelease.yaml" $root .Release.Namespace .Release.Name))).spec.values | toYaml -}}
+{{- $out := (fromYaml (readFile (printf "%s/apps/%s/%s/app/helmrelease.yaml" $root .Release.Namespace .Release.Name))) | dig "spec" "values" dict | toYaml -}}
 {{- range $k, $v := $vars -}}
 {{- $out = $out | replace (printf "${%s}" $k) (toString $v) -}}
 {{- end -}}

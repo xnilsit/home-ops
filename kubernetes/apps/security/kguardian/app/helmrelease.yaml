@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: kguardian
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: kguardian
+    spec:
+      interval: 15m
+      ref:
+        tag: 1.29.2
+      url: oci://ghcr.io/kguardian-dev/charts/kguardian
   interval: 1h
   values:
     # Daily version check-in to the project's endpoint. Nothing here needs it.

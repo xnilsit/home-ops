@@ -11,7 +11,6 @@ resources:
   - ./pvc.yaml
   - ./externalsecret-oidc.yaml
   - ./secret.sops.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
   # Copies the encrypted blobs to Garage.
   - ./mirror.yaml

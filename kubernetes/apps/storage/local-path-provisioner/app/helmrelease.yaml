@@ -4,9 +4,13 @@ kind: HelmRelease
 metadata:
   name: local-path-provisioner
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: local-path-provisioner
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.0.37
+      url: oci://ghcr.io/rancher/local-path-provisioner/charts/local-path-provisioner
   interval: 1h
   values:
     # Any PVC on the local-path StorageClass stays Pending without it.

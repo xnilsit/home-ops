@@ -7,7 +7,6 @@ resources:
   - ./grafanadashboard-querylog.yaml
   - ./grafanadashboard-client-analysis.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
   - ./externalsecret-timescale.yaml
   - ./tcproute.yaml
 components:

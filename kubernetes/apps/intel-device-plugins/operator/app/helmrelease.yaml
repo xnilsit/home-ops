@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: intel-device-plugins-operator
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: intel-device-plugins-operator
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.37.2
+      url: oci://ghcr.io/intel/helm-charts/intel-device-plugins-operator
   interval: 1h
   values:
     manager:

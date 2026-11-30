@@ -5,9 +5,16 @@ kind: HelmRelease
 metadata:
   name: gatus
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: gatus
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.6.1
+      # Not app-template: this chart ships gatus and the gatus-sidecar together, the
+      # sidecar as a native sidecar (an initContainer with restartPolicy: Always), so
+      # the generated config exists before gatus reads it.
+      url: oci://ghcr.io/home-operations/charts/gatus-sidecar
   interval: 1h
   values:
     # The chart name is gatus-sidecar, so Helm's fullname template would call

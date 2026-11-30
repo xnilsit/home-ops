@@ -9,5 +9,4 @@ components:
   - ../../../../components/oidc-probe
 resources:
   - ./externalsecret.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml

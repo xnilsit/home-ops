@@ -6,5 +6,4 @@ components:
   # Provisions the /data PVC (named ${APP}) and snapshots it to the NAS.
   - ../../../../components/kopiur/backup
 resources:
-  - ./ocirepository.yaml
   - ./helmrelease.yaml

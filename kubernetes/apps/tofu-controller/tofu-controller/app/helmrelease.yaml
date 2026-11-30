@@ -5,9 +5,14 @@ kind: HelmRelease
 metadata:
   name: tofu-controller
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: tofu-controller
+    spec:
+      interval: 15m
+      ref:
+        # Chart tags carry no `v` prefix, unlike the images and GitHub releases
+        tag: 0.17.0
+      url: oci://ghcr.io/flux-iac/charts/tofu-controller
   interval: 1h
   values:
     # The Terraform CRs live here, the OCIRepository lives in flux-system.

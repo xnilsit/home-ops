@@ -5,7 +5,6 @@ kind: Kustomization
 resources:
   - ./admin-password.yaml
   - ./externalsecret-oidc.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
 configMapGenerator:
   # The groups and the IdP login rule, loaded on every start.

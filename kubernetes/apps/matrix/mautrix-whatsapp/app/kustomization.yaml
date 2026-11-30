@@ -7,5 +7,4 @@ components:
   - ../../../../components/postgres-database
 resources:
   - ./externalsecret.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml

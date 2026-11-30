@@ -6,7 +6,6 @@ resources:
   - ./envoy.yaml
   - ./grafanadashboard.yaml
   - ./helmrelease.yaml
-  - ./ocirepository.yaml
   - ./podmonitor.yaml
 configMapGenerator:
   - name: envoy-ratelimit-dashboard

@@ -6,7 +6,6 @@ resources:
   - ./ciliumnetworkpolicy.yaml
   - ./objectbucketclaim.yaml
   - ./secret.sops.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
 configMapGenerator:
   - name: home-ops-runner-hook-template

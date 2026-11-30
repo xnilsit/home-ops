@@ -13,7 +13,6 @@ components:
 resources:
   - ./secret.sops.yaml
   - ./consume.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
 patches:
   # Celery and channels run Lua scripts that touch keys they do not declare.

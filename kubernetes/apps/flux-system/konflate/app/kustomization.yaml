@@ -4,6 +4,5 @@ kind: Kustomization
 components:
   - ../../../../components/kopiur/backup
 resources:
-  - ./ocirepository.yaml
   - ./secret.sops.yaml
   - ./helmrelease.yaml

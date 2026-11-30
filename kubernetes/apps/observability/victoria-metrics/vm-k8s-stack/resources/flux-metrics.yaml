@@ -112,6 +112,11 @@ kube-state-metrics:
                     - spec
                     - sourceRef
                     - name
+                  chart_url:
+                    - spec
+                    - chart
+                    - spec
+                    - url
           - groupVersionKind:
               group: source.toolkit.fluxcd.io
               version: v1

@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: silo
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: silo
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.3.0
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
   interval: 1h
   # A transcode node drains its streams for up to SILO_NODE_DRAIN_TIMEOUT before it stops.
   timeout: 30m

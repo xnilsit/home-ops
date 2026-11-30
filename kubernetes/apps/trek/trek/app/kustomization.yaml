@@ -11,5 +11,4 @@ resources:
   - ./externalsecret-garage.yaml
   - ./secret.sops.yaml
   - ./externalsecret-oidc.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
