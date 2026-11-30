@@ -13,4 +13,4 @@ spec:
     - datasourceName: prometheus
       inputName: DS_PROMETHEUS
   # The tag is bumped by the apoci customManager in .renovaterc.json5
-  url: https://git.ow-ops.eu/ow-ops/apoci/raw/tag/v0.0.57/dashboards/apoci.json
+  url: https://git.ow-ops.eu/ow-ops/apoci/raw/tag/v0.0.59/dashboards/apoci.json
