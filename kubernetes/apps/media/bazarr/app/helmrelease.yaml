@@ -28,6 +28,10 @@ spec:
             env:
               BAZARR__PORT: &port 6767
               TZ: ${TIMEZONE}
+            envFrom:
+              # Pins the API key the reconcile CronJob authenticates with.
+              - secretRef:
+                  name: bazarr-secret
             probes:
               liveness:
                 enabled: true
@@ -48,7 +52,7 @@ spec:
                 enabled: true
                 spec:
                   failureThreshold: 30
-            securityContext:
+            securityContext: &securityContext
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: ["ALL"]}
@@ -58,6 +62,45 @@ spec:
                 memory: 256Mi
               limits:
                 memory: 1Gi
+      # Through the API: enables English and German, creates an "English + German"
+      # profile as the default, assigns it to items without one, and adds free
+      # providers. Additive and idempotent; see resources/reconcile.sh.
+      reconcile:
+        type: cronjob
+        cronjob:
+          schedule: "23 * * * *"
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 1
+          backoffLimit: 2
+          activeDeadlineSeconds: 3600
+        containers:
+          app:
+            image:
+              repository: registry.nilsit.de/mirror.gcr.io/alpine/k8s
+              tag: 1.37.3@sha256:13dc944ef9f90986517337e9145e0f25457a825ff2b5c285e06252542326e5aa
+            command:
+              - "bash"
+              - "/scripts/reconcile.sh"
+            env:
+              BAZARR_URL: http://bazarr.media.svc.cluster.local:6767
+              BAZARR_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: bazarr-secret
+                    key: BAZARR_API_KEY
+            envFrom:
+              # OPENSUBTITLESCOM_USERNAME/_PASSWORD and SUBDL_API_KEY. Each provider is
+              # enabled only once its credentials are in this secret.
+              - secretRef:
+                  name: bazarr-providers
+                  optional: true
+            securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 128Mi
     defaultPodOptions:
       securityContext:
         runAsNonRoot: true
@@ -70,6 +113,7 @@ spec:
           type: RuntimeDefault
     service:
       app:
+        controller: bazarr
         ports:
           http:
             port: *port
@@ -97,8 +141,28 @@ spec:
       config:
         # Provisioned by components/kopiur/backup through its Restore populator.
         existingClaim: bazarr
+        advancedMounts:
+          bazarr:
+            app:
+              - path: /config
       # Subtitles are written next to the video files.
       media:
         existingClaim: media
+        advancedMounts:
+          bazarr:
+            app:
+              - path: /media
       tmp:
         type: emptyDir
+        advancedMounts:
+          bazarr:
+            app:
+              - path: /tmp
+      scripts:
+        type: configMap
+        name: bazarr-reconcile
+        advancedMounts:
+          reconcile:
+            app:
+              - path: /scripts
+                readOnly: true
