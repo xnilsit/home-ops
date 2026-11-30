@@ -235,14 +235,6 @@
       },
     },
     {
-      description: "deadvalues Group: the GitHub Action and the mise CLI the workflow reads its version from",
-      groupName: "deadvalues",
-      matchPackageNames: ["guarnz/deadvalues"],
-      group: {
-        commitMessageTopic: "{{{groupName}}} group",
-      },
-    },
-    {
       description: "Paseo Group: every dependency baked into the image, majors included, in one auto-merged PR a week so the image rebuilds once. A bump that breaks the bake fails the image build on main and the cluster keeps the last image",
       groupName: "paseo",
       matchFileNames: ["containers/paseo/**"],
