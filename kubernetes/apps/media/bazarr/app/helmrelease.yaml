@@ -68,7 +68,7 @@ spec:
       reconcile:
         type: cronjob
         cronjob:
-          schedule: "34 * * * *"
+          schedule: "49 * * * *"
           concurrencyPolicy: Forbid
           successfulJobsHistory: 1
           failedJobsHistory: 1
