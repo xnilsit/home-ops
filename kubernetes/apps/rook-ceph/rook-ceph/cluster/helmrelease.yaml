@@ -162,6 +162,9 @@ spec:
           # Alerts and silences pages. Rules come from prometheusEndpoint above:
           # vmsingle proxies /api/v1/rules to vmalert.
           mgr/dashboard/ALERTMANAGER_API_HOST: http://vmalertmanager-vmetrics.observability.svc.cluster.local:9093
+          # Per-image ceph_rbd_* series for the Block dashboards. Every image
+          # lives here; ceph-blockpool-hdd only holds their data objects.
+          mgr/prometheus/rbd_stats_pools: ceph-blockpool
         client:
           rgw_realm: ceph-objectstore
           rgw_zonegroup: ceph-objectstore

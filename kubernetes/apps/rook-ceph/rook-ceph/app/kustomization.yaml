@@ -17,6 +17,12 @@ configMapGenerator:
         # The JSON is full of $__rate_interval and ${datasource}, which the
         # inherited postBuild.substituteFrom would replace with nothing.
         kustomize.toolkit.fluxcd.io/substitute: disabled
+  - name: ceph-cephfs-dashboard
+    files:
+      - cephfs.json=./dashboards/cephfs.json
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/substitute: disabled
 generatorOptions:
   # The GrafanaDashboard references this ConfigMap by name.
   disableNameSuffixHash: true

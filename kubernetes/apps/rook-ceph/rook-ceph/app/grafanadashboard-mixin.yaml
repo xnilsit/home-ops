@@ -131,7 +131,17 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/cephfsdashboard.json
+  # Vendored from v21.2.0 cephfsdashboard.json, NOT bumped by Renovate - re-pull
+  # it with the cephImage. One change: the datapool variable. Upstream reads
+  # ceph_fs_metadata's data_pools label, which is "14,16" with two data pools;
+  # as one value it matches no pool_id, and Grafana regex-escapes anything
+  # cleverer. This lists the fs's pools by Rook's <fs>-<pool> naming instead.
+  # Regenerate:
+  #   curl -s <upstream url> | jq --indent 2 '(.templating.list[] |
+  #     select(.name=="datapool") | .query.query) = "<query in the file>"'
+  configMapRef:
+    name: ceph-cephfs-dashboard
+    key: cephfs.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
