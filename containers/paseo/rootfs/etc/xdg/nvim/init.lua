@@ -299,7 +299,7 @@ local tools = {
   -- renovate: datasource=npm depName=dockerfile-language-server-nodejs
   { 'dockerfile-language-server', version = '0.15.0' },
   -- renovate: datasource=github-releases depName=mrjosh/helm-ls
-  { 'helm-ls', version = 'v0.5.4' },
+  { 'helm-ls', version = 'v0.5.5' },
   -- renovate: datasource=npm depName=vscode-langservers-extracted
   { 'json-lsp', version = '4.10.0' },
   -- renovate: datasource=github-releases depName=LuaLS/lua-language-server
@@ -341,7 +341,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
-  ['folke/tokyonight.nvim'] = { commit = 'cdc07ac78467a233fd62c493de29a17e0cf2b2b6' },
+  ['folke/tokyonight.nvim'] = { commit = 'd8e9ca64c0b8e574051f14bf1486ecd12b81de89' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/todo-comments.nvim branch=main
   ['folke/todo-comments.nvim'] = { commit = '31e3c38ce9b29781e4422fc0322eb0a21f4e8668' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
@@ -373,7 +373,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
   ['debugloop/telescope-undo.nvim'] = { commit = '928d0c2dc9606e01e2cc547196f48d2eaecf58e5' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter branch=main
-  ['nvim-treesitter/nvim-treesitter'] = { commit = '52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b' },
+  ['nvim-treesitter/nvim-treesitter'] = { commit = 'd3b72927d068ca6d30a7e2abf2eea660a14414a9' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-textobjects branch=main
   ['nvim-treesitter/nvim-treesitter-textobjects'] = { commit = '5c7b0263797dfd1bd6202f2b219f3b53a80b2187' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-context branch=master
