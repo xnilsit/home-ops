@@ -1,0 +1,167 @@
+---
+# The panels the ceph dashboard embeds, looked up by the uid baked into each
+# JSON. Pinned to the cephImage tag in ../cluster/helmrelease.yaml: the mgr
+# ships the same files under /etc/grafana/dashboards/ceph-dashboard, and the
+# frontend only knows the uids of its own release. Renovate bumps both together.
+# Left out: smb and nvmeof, neither runs here. They go to the embed-only
+# Grafana in ./grafana.yaml, not the main one.
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadatasource_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: ceph-dashboard
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  # The ceph dashboard hardcodes var-datasource=Dashboard1 into every iframe
+  # URL, the name cephadm gives its datasource. Same vmsingle as "prometheus".
+  datasource:
+    type: prometheus
+    name: Dashboard1
+    access: proxy
+    isDefault: true
+    url: http://vmsingle-vmetrics.observability.svc.cluster.local:8428
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-cluster
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/ceph-cluster.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-hosts-overview
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/hosts-overview.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-host-details
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/host-details.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-osds-overview
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/osds-overview.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-osd-device-details
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/osd-device-details.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-pool-overview
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/pool-overview.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-pool-detail
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/pool-detail.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-rbd-overview
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/rbd-overview.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-rbd-details
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/rbd-details.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-cephfs
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/cephfsdashboard.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-radosgw-overview
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/radosgw-overview.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-radosgw-detail
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/radosgw-detail.json
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: ceph-mixin-radosgw-sync-overview
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: grafana-ceph
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.0/monitoring/ceph-mixin/dashboards_out/radosgw-sync-overview.json

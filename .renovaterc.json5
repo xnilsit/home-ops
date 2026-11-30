@@ -74,6 +74,16 @@
       datasourceTemplate: "github-releases",
     },
     {
+      description: "ceph-mixin dashboards the ceph dashboard embeds, pinned to the Ceph release; looked up as the image so the bump lands in the cephImage PR",
+      customType: "regex",
+      managerFilePatterns: ["/kubernetes/apps/rook-ceph/rook-ceph/app/grafanadashboard-mixin\\.yaml$/"],
+      matchStrings: [
+        "raw\\.githubusercontent\\.com/ceph/ceph/(?<currentValue>v[^/]+)/",
+      ],
+      depNameTemplate: "quay.io/ceph/ceph",
+      datasourceTemplate: "docker",
+    },
+    {
       description: "Paseo Neovim plugin tags and Mason package versions, Lua's `key = 'value'` spacing is beyond the preset's annotation regex",
       customType: "regex",
       managerFilePatterns: ["/containers/paseo/rootfs/etc/xdg/nvim/init\\.lua$/"],

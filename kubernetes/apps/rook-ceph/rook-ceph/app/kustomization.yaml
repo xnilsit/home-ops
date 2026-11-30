@@ -6,6 +6,8 @@ resources:
   - ./helmrelease.yaml
   - ./secret.sops.yaml
   - ./grafanadashboard.yaml
+  - ./grafana.yaml
+  - ./grafanadashboard-mixin.yaml
 configMapGenerator:
   - name: ceph-rgw-dashboard
     files:

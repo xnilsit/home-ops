@@ -154,6 +154,14 @@ spec:
           # prometheus collect leaks a full pg_dump (~24MiB/min here, OOM at the
           # 2Gi limit in ~80min). Drop once tracker 81794 / ceph#72727 ships.
           mgr_map_cache_enabled: "false" # quote
+          # Embedded Grafana panels, served by the anonymous embed-only Grafana
+          # in ../app/grafana.yaml. The API URL is what the mgr uses to check a
+          # dashboard exists; the frontend URL is the iframe src.
+          mgr/dashboard/GRAFANA_API_URL: http://grafana-ceph-service.rook-ceph.svc.cluster.local:3000
+          mgr/dashboard/GRAFANA_FRONTEND_API_URL: https://grafana-ceph.${CLUSTER_DOMAIN}
+          # Alerts and silences pages. Rules come from prometheusEndpoint above:
+          # vmsingle proxies /api/v1/rules to vmalert.
+          mgr/dashboard/ALERTMANAGER_API_HOST: http://vmalertmanager-vmetrics.observability.svc.cluster.local:9093
         client:
           rgw_realm: ceph-objectstore
           rgw_zonegroup: ceph-objectstore
