@@ -191,6 +191,23 @@ spec:
             cpu: 150m
         selectAllByDefault: true
         scrapeInterval: 20s
+        # The ceph-mixin RGW panels join exporter counters to ceph_rgw_metadata
+        # on instance_id, but the exporter sets it to the daemon suffix ("a",
+        # shared by both gateways) and the mgr to the numeric gid, so nothing
+        # matches. Key both sides by node instead: the metadata's hostname, and
+        # the node in the per-node exporter's pod name.
+        inlineRelabelConfig:
+          - if: ceph_rgw_metadata
+            action: replace
+            sourceLabels:
+              - hostname
+            targetLabel: instance_id
+          - if: '{__name__=~"ceph_rgw_.+", job="rook-ceph-exporter"}'
+            action: replace
+            sourceLabels:
+              - pod
+            regex: rook-ceph-exporter-(.+)-[a-z0-9]+-[a-z0-9]+
+            targetLabel: instance_id
 
     defaultDatasources:
       grafanaOperator:

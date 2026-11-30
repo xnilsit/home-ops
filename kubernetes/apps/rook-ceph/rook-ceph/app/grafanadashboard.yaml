@@ -63,6 +63,8 @@ spec:
   # counters with instance_id="a" (the daemon name suffix) while ceph-mgr
   # publishes the metadata with the numeric global id, so the join matches
   # nothing: 5 of 12 overview panels and all 4 detail panels come out empty.
+  # (vmagent now rewrites both sides to the node name - see inlineRelabelConfig
+  # in vm-k8s-stack - which is what the embedded mixin copies rely on.)
   #
   # The queries here read the exporter alone and identify each gateway by the
   # node of the ceph-exporter reporting it - both pods are
