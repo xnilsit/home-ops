@@ -65,13 +65,16 @@ spec:
       # Through the API: enables English and German, creates an "English + German"
       # profile as the default, assigns it to items without one, and adds free
       # providers. Additive and idempotent; see resources/reconcile.sh.
+      # Post-hook, so Bazarr is already rolled out. It runs on every HelmRelease
+      # install/upgrade only: changing just the script or bazarr-providers does
+      # not re-run it.
       reconcile:
-        type: cronjob
-        cronjob:
-          schedule: "49 * * * *"
-          concurrencyPolicy: Forbid
-          successfulJobsHistory: 1
-          failedJobsHistory: 1
+        type: job
+        annotations:
+          helm.sh/hook: post-install,post-upgrade
+          # Keeps the last run's logs until the next one replaces it.
+          helm.sh/hook-delete-policy: before-hook-creation
+        job:
           backoffLimit: 2
           activeDeadlineSeconds: 3600
         containers:
