@@ -4,10 +4,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 components:
   # Provisions the /app PVC (named ${APP}) and snapshots it to the NAS.
-  # No components/oidc: the web UI sends its own JWT as a bearer token, which
-  # the oauth2 filter strips and passThroughAuthHeader would divert into the
-  # jwt filter. slskd's own login, with the generated password, is the gate.
   - ../../../../components/kopiur/backup
+  # slskd runs with SLSKD_NO_AUTH, so its web UI sends no bearer token of its
+  # own for the oauth2 filter to strip or oidc-probe to divert.
+  - ../../../../components/oidc
+  - ../../../../components/oidc-probe
 resources:
   # AirVPN WireGuard credentials and forwarded port, and the Soulseek account.
   - ./secret.sops.yaml
