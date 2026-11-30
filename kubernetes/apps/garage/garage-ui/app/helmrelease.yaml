@@ -5,9 +5,16 @@ kind: HelmRelease
 metadata:
   name: garage-ui
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: garage-ui
+    spec:
+      interval: 15m
+      # Upstream's own chart rather than app-template: it wires every secret through
+      # a SecretKeySelector and renders the config file, so app-template would mean
+      # rebuilding both by hand.
+      ref:
+        tag: 0.14.0
+      url: oci://ghcr.io/noooste/charts/garage-ui
   interval: 1h
   values:
     # image deliberately unpinned: the chart's appVersion tracks the app it was

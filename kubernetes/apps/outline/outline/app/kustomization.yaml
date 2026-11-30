@@ -12,7 +12,6 @@ resources:
   - ./objectbucketclaim.yaml
   - ./externalsecret-oidc.yaml
   - ./secret.sops.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
 patches:
   # Bull's Lua scripts touch keys they do not declare.

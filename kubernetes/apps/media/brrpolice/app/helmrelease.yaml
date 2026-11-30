@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: brrpolice
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: brrpolice
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.16.5
+      url: oci://ghcr.io/zariel/charts/brrpolice
   interval: 1h
   values:
     image:

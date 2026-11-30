@@ -6,5 +6,4 @@ resources:
   # Also holds the credential zigbee2mqtt reads - see the comment in the file.
   - ./secret.sops.yaml
   - ./pvc.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml

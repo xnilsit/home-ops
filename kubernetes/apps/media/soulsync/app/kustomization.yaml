@@ -7,5 +7,4 @@ components:
   - ../../../../components/kopiur/backup
 resources:
   - ./externalsecret-oidc.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml

@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: barman-cloud-plugin
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: barman-cloud-plugin
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.9.0
+      url: oci://ghcr.io/cloudnative-pg/charts/plugin-barman-cloud
   # Keep the upstream release name so the Deployment is `plugin-barman-cloud`,
   # matching CNPG's docs and troubleshooting steps. The Service stays
   # `barman-cloud` regardless (service.name), which is what the server

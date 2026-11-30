@@ -1,18 +1,4 @@
 ---
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/source.toolkit.fluxcd.io/ocirepository_v1.json
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  name: vm-operator-chart
-spec:
-  interval: 15m
-  layerSelector:
-    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
-    operation: copy
-  ref:
-    tag: 0.69.0
-  url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-operator
----
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -21,9 +7,13 @@ metadata:
   namespace: vm-operator
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: vm-operator-chart
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.69.0
+      url: oci://ghcr.io/victoriametrics/helm-charts/victoria-metrics-operator
   maxHistory: 2
   # CRDs are owned by the vm-operator-crds release.
   driftDetection:

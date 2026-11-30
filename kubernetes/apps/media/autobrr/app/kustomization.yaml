@@ -8,5 +8,4 @@ components:
   - ../../../../components/oidc
   - ../../../../components/oidc-probe
 resources:
-  - ./ocirepository.yaml
   - ./helmrelease.yaml

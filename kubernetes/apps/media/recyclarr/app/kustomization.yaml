@@ -7,7 +7,6 @@ components:
   - ../../../../components/kopiur/backup
 resources:
   - ./externalsecret.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
 configMapGenerator:
   - name: recyclarr-config

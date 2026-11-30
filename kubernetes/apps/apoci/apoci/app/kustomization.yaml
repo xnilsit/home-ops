@@ -7,7 +7,6 @@ components:
   - ../../../../components/postgres-shared
 resources:
   - ./secret.sops.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
   - ./httproute-webfinger.yaml
   - ./backendtrafficpolicy.yaml

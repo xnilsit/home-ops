@@ -9,5 +9,4 @@ resources:
   - ./externalsecret-oidc.yaml
   - ./externalsecret-secret.yaml
   - ./secret.sops.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml

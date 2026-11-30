@@ -5,9 +5,13 @@ kind: HelmRelease
 metadata:
   name: intel-device-plugins-gpu
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: intel-device-plugins-gpu
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.37.2
+      url: oci://ghcr.io/intel/helm-charts/intel-device-plugins-gpu
   interval: 1h
   values:
     name: gpu

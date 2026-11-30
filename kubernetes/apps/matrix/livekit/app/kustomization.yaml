@@ -6,7 +6,6 @@ resources:
   - ./externalsecret.yaml
   - ./certificate.yaml
   - ./node-ip.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
   - ./tlsroute.yaml
 configMapGenerator:

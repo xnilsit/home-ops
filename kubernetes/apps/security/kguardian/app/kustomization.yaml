@@ -27,7 +27,6 @@ patches:
             uri: ${AUTHENTIK_URL}/application/o/home-ops-kguardian/jwks/
 resources:
   - ./secret.sops.yaml
-  - ./ocirepository.yaml
   - ./helmrelease.yaml
   - ./backend.yaml
   - ./httproute.yaml
