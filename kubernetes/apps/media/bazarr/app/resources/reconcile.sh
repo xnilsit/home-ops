@@ -6,8 +6,9 @@ set -euo pipefail
 
 : "${BAZARR_URL:?}" "${BAZARR_API_KEY:?}"
 PROFILE_NAME="English + German"
-# Free providers that need no account and carry English and German.
-FREE_PROVIDERS=(gestdown tvsubtitles yifysubtitles)
+# Free providers that need no account. animetosho covers anime, mostly English
+# tracks pulled from fansub releases.
+FREE_PROVIDERS=(animetosho gestdown tvsubtitles yifysubtitles)
 
 api() {
     curl -fsS --retry 5 --retry-all-errors --retry-delay 10 --max-time 900 \
