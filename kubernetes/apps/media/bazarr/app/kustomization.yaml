@@ -8,4 +8,15 @@ components:
   - ../../../../components/oidc
   - ../../../../components/oidc-probe
 resources:
+  - ./externalsecret.yaml
   - ./helmrelease.yaml
+configMapGenerator:
+  - name: bazarr-reconcile
+    files:
+      - reconcile.sh=./resources/reconcile.sh
+generatorOptions:
+  # Mounted by name from the HelmRelease.
+  disableNameSuffixHash: true
+  annotations:
+    # The script's ${...} are bash, not Flux substitutions.
+    kustomize.toolkit.fluxcd.io/substitute: disabled
