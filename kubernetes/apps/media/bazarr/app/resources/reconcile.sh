@@ -75,6 +75,19 @@ if [[ -n ${SUBDL_API_KEY:-} ]]; then
         updates+=("settings-subdl-api_key=${SUBDL_API_KEY}")
     fi
 fi
+# animetosho maps series to AniDB ids through the AniDB HTTP API, which needs a
+# registered client name. Without it the provider finds almost nothing.
+if [[ -n ${ANIDB_API_CLIENT:-} ]]; then
+    anidb_ver=${ANIDB_API_CLIENT_VER:-1}
+    if [[ $(jq -r '.anidb.api_client' <<<"$settings") != "$ANIDB_API_CLIENT" ]] ||
+        [[ $(jq -r '.anidb.api_client_ver' <<<"$settings") != "$anidb_ver" ]]; then
+        updates+=("settings-anidb-api_client=${ANIDB_API_CLIENT}"
+                  "settings-anidb-api_client_ver=${anidb_ver}"
+                  "settings-animetosho-anidb_api_client=${ANIDB_API_CLIENT}"
+                  "settings-animetosho-anidb_api_client_ver=${anidb_ver}")
+        changed=true
+    fi
+fi
 mapfile -t current < <(jq -r '.general.enabled_providers[]' <<<"$settings")
 mapfile -t merged < <(printf '%s\n' "${current[@]}" "${providers[@]}" | sed '/^$/d' | sort -u)
 if [[ ${#merged[@]} -ne ${#current[@]} ]]; then
