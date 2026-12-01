@@ -90,8 +90,9 @@ spec:
                     name: bazarr-secret
                     key: BAZARR_API_KEY
             envFrom:
-              # OPENSUBTITLESCOM_USERNAME/_PASSWORD and SUBDL_API_KEY. Each provider is
-              # enabled only once its credentials are in this secret.
+              # OPENSUBTITLESCOM_USERNAME/_PASSWORD, SUBDL_API_KEY and
+              # ANIDB_API_CLIENT/_VER. Each provider is enabled only once its
+              # credentials are in this secret.
               - secretRef:
                   name: bazarr-providers
                   optional: true
