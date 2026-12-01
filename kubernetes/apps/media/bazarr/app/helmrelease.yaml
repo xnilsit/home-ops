@@ -28,6 +28,14 @@ spec:
             env:
               BAZARR__PORT: &port 6767
               TZ: ${TIMEZONE}
+              # Silo's arr-webhook autoscan URL, called by /scripts/silo-notify.py
+              # after each subtitle download.
+              SILO_WEBHOOK_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: bazarr-providers
+                    key: SILO_WEBHOOK_URL
+                    optional: true
             envFrom:
               # Pins the API key the reconcile CronJob authenticates with.
               - secretRef:
@@ -163,6 +171,10 @@ spec:
         type: configMap
         name: bazarr-reconcile
         advancedMounts:
+          bazarr:
+            app:
+              - path: /scripts
+                readOnly: true
           reconcile:
             app:
               - path: /scripts
