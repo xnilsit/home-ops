@@ -46,6 +46,10 @@ spec:
             image: *image
             env:
               SOULSYNC_CONFIG_PATH: /app/config/config.json
+              # The Connect listener the player app streams from, under SoulSync's
+              # own *.connect.ssync.net certificate. Also the port it advertises,
+              # so it matches the connect Service below.
+              SOULSYNC_CONNECT_TLS_PORT: "443"
               TZ: ${TIMEZONE}
             probes:
               liveness:
@@ -80,6 +84,17 @@ spec:
               limits:
                 memory: 4Gi
     defaultPodOptions:
+      # SoulSync advertises every address its hostname resolves to as a home
+      # address for the player app. A fixed hostname lets the aliases below add
+      # the connect VIPs next to the pod IPs, which nothing on the LAN can reach.
+      hostname: soulsync
+      hostAliases:
+        - ip: 192.168.1.156
+          hostnames:
+            - soulsync
+        - ip: fd2e:9a41:6b8c:1::156
+          hostnames:
+            - soulsync
       securityContext:
         runAsNonRoot: true
         # The image's own soulsync user, so its entrypoint skips the usermod.
@@ -92,9 +107,26 @@ spec:
           type: RuntimeDefault
     service:
       app:
+        # Kept as plain soulsync now that connect below adds a second Service.
+        forceRename: soulsync
         ports:
           http:
             port: *port
+      # The player app's direct HTTPS, on the LAN only. SoulSync terminates TLS
+      # itself, so this bypasses envoy; the router has no forward for it.
+      connect:
+        controller: soulsync
+        type: LoadBalancer
+        externalTrafficPolicy: Cluster
+        ipFamilyPolicy: RequireDualStack
+        ipFamilies:
+          - "IPv4"
+          - "IPv6"
+        annotations:
+          lbipam.cilium.io/ips: "192.168.1.156,fd2e:9a41:6b8c:1::156"
+        ports:
+          https:
+            port: 443
     route:
       app:
         annotations:
