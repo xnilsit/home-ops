@@ -337,7 +337,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/NMAC427/guess-indent.nvim branch=main
   ['nmac427/guess-indent.nvim'] = { commit = '84a4987ff36798c2fc1169cbaff67960aed9776f' },
   -- renovate: datasource=git-refs depName=https://github.com/lewis6991/gitsigns.nvim branch=main
-  ['lewis6991/gitsigns.nvim'] = { commit = '166c03131e6a3528f692dd89f37668d991f17baa' },
+  ['lewis6991/gitsigns.nvim'] = { commit = '8ea60d7e3a4379bc1700231d4e5c8869175a6967' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
@@ -377,7 +377,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-textobjects branch=main
   ['nvim-treesitter/nvim-treesitter-textobjects'] = { commit = '5c7b0263797dfd1bd6202f2b219f3b53a80b2187' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-context branch=master
-  ['nvim-treesitter/nvim-treesitter-context'] = { commit = '8decd73460d26ef0a0befb745d022dd1fc2c38b8' },
+  ['nvim-treesitter/nvim-treesitter-context'] = { commit = '67f432e59ebddc2a65535b81750cb68e73d11e01' },
   -- renovate: datasource=git-refs depName=https://github.com/kiyoon/treesitter-indent-object.nvim branch=master
   ['kiyoon/treesitter-indent-object.nvim'] = { commit = '35e5037acd7e16fabfb2b3e506b3bbcf123f615e' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-neo-tree/neo-tree.nvim branch=main
