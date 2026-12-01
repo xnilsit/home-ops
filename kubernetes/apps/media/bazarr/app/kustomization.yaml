@@ -15,6 +15,7 @@ configMapGenerator:
   - name: bazarr-reconcile
     files:
       - reconcile.sh=./resources/reconcile.sh
+      - silo-notify.py=./resources/silo-notify.py
 generatorOptions:
   # Mounted by name from the HelmRelease.
   disableNameSuffixHash: true

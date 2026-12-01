@@ -8,6 +8,8 @@ set -euo pipefail
 : "${BAZARR_URL:?}" "${BAZARR_API_KEY:?}"
 PROFILE_NAME="English + German"
 EPISODE_MIN_SCORE=80
+# Runs inside the Bazarr container; the script is mounted from this ConfigMap.
+POSTPROCESSING_CMD="python3 /scripts/silo-notify.py {{episode}}"
 # Free providers that need no account. animetosho_xyz covers anime, mostly
 # English tracks pulled from fansub releases.
 FREE_PROVIDERS=(animetosho_xyz gestdown yifysubtitles)
@@ -71,6 +73,15 @@ if [[ $(jq -r '.general.minimum_score' <<<"$settings") != "$EPISODE_MIN_SCORE" ]
     echo "Setting episode minimum score to ${EPISODE_MIN_SCORE}"
     updates+=("settings-general-minimum_score=${EPISODE_MIN_SCORE}")
     changed=true
+fi
+# Silo does not watch the filesystem; tell it about every new subtitle.
+if [[ $(jq -r '.general.use_postprocessing' <<<"$settings") != true ]] ||
+    [[ $(jq -r '.general.postprocessing_cmd' <<<"$settings") != "$POSTPROCESSING_CMD" ]]; then
+    echo "Setting post-processing command: ${POSTPROCESSING_CMD}"
+    updates+=("settings-general-use_postprocessing=true"
+              "settings-general-use_postprocessing_threshold=false"
+              "settings-general-use_postprocessing_threshold_movie=false"
+              "settings-general-postprocessing_cmd=${POSTPROCESSING_CMD}")
 fi
 
 providers=("${FREE_PROVIDERS[@]}")
