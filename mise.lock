@@ -288,7 +288,6 @@ provenance = "github-attestations"
 version = "0.6.2"
 backend = "github:postfinance/topf"
 specifiers = ["v0.6.2"]
-unsupported_platforms = ["windows-x64"]
 
 [tools."github:postfinance/topf"."platforms.linux-arm64"]
 checksum = "sha256:8f528bd90fc3d173a0a10609dbc1a5001ae002f44fd75c214b5e760aff3f0514"
@@ -745,7 +744,6 @@ url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813177
 version = "1.19.2"
 backend = "aqua:pypa/pipx"
 specifiers = ["1.19.2"]
-unsupported_platforms = ["windows-x64"]
 
 [tools.pipx."platforms.linux-arm64"]
 checksum = "sha256:50c52711edcb3614805b72d254de4bc7dd26347121e67912639215b6f66e74b7"
@@ -787,6 +785,7 @@ url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/802813808"
 version = "2.9.2"
 backend = "pipx:makejinja"
 specifiers = ["2.9.2"]
+uv = { path = ".mise/locks/pipx-makejinja/2.9.2", digest = "sha256:4aef85348d40382058e0e1a0301c2cc5c4127c788b2ac8e534053a31c818ab63" }
 
 [[tools.popeye]]
 version = "0.22.1"
