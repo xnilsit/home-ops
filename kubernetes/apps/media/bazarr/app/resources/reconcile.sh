@@ -7,6 +7,7 @@ set -euo pipefail
 
 : "${BAZARR_URL:?}" "${BAZARR_API_KEY:?}"
 PROFILE_NAME="English + German"
+EPISODE_MIN_SCORE=80
 # Free providers that need no account. animetosho_xyz covers anime, mostly
 # English tracks pulled from fansub releases.
 FREE_PROVIDERS=(animetosho_xyz gestdown yifysubtitles)
@@ -64,6 +65,13 @@ for kind in serie movie; do
         updates+=("settings-general-${kind}_default_enabled=true" "settings-general-${kind}_default_profile=${profile_id}")
     fi
 done
+# Anime releases rarely have subtitles cut for the exact release, which costs
+# them the release-group points of the default 90.
+if [[ $(jq -r '.general.minimum_score' <<<"$settings") != "$EPISODE_MIN_SCORE" ]]; then
+    echo "Setting episode minimum score to ${EPISODE_MIN_SCORE}"
+    updates+=("settings-general-minimum_score=${EPISODE_MIN_SCORE}")
+    changed=true
+fi
 
 providers=("${FREE_PROVIDERS[@]}")
 if [[ -n ${OPENSUBTITLESCOM_USERNAME:-} && -n ${OPENSUBTITLESCOM_PASSWORD:-} ]]; then
