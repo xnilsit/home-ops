@@ -35,7 +35,6 @@ spec:
                   secretKeyRef:
                     name: bazarr-providers
                     key: SILO_WEBHOOK_URL
-                    optional: true
             envFrom:
               # Pins the API key the reconcile CronJob authenticates with.
               - secretRef:
