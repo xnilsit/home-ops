@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
 # Converges Bazarr towards English + German subtitles for the whole library.
 # Additive and idempotent: it never removes profiles, languages or providers
-# set in the UI, and never touches items that already have a profile.
+# set in the UI (except the dead ones in DEAD_PROVIDERS), and never touches
+# items that already have a profile.
 set -euo pipefail
 
 : "${BAZARR_URL:?}" "${BAZARR_API_KEY:?}"
 PROFILE_NAME="English + German"
-# Free providers that need no account. animetosho covers anime, mostly English
-# tracks pulled from fansub releases.
-FREE_PROVIDERS=(animetosho gestdown tvsubtitles yifysubtitles)
+# Free providers that need no account. animetosho_xyz covers anime, mostly
+# English tracks pulled from fansub releases.
+FREE_PROVIDERS=(animetosho_xyz gestdown yifysubtitles)
+# animetosho: feed.animetosho.org no longer resolves, animetosho_xyz replaces it.
+# tvsubtitles: its search endpoint returns 404.
+DEAD_PROVIDERS=(animetosho tvsubtitles)
 
 api() {
     curl -fsS --retry 5 --retry-all-errors --retry-delay 10 --max-time 900 \
@@ -88,9 +92,10 @@ if [[ -n ${ANIDB_API_CLIENT:-} ]]; then
         changed=true
     fi
 fi
-mapfile -t current < <(jq -r '.general.enabled_providers[]' <<<"$settings")
-mapfile -t merged < <(printf '%s\n' "${current[@]}" "${providers[@]}" | sed '/^$/d' | sort -u)
-if [[ ${#merged[@]} -ne ${#current[@]} ]]; then
+mapfile -t current < <(jq -r '.general.enabled_providers[] | select(. != "")' <<<"$settings" | sort -u)
+mapfile -t merged < <(printf '%s\n' "${current[@]}" "${providers[@]}" | sed '/^$/d' | sort -u |
+    grep -vxF -f <(printf '%s\n' "${DEAD_PROVIDERS[@]}"))
+if [[ "${merged[*]}" != "${current[*]}" ]]; then
     echo "Enabling providers: ${merged[*]}"
     updates+=("${merged[@]/#/settings-general-enabled_providers=}")
     changed=true
