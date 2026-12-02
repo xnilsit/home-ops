@@ -22,7 +22,7 @@ ARG TS_VERSION=2.32.2
 # Deployed version, passed by CI; its .so keeps sessions working until ALTER EXTENSION runs
 ARG TS_PREV_VERSION=
 # renovate: datasource=github-releases depName=timescale/timescaledb-toolkit
-ARG TOOLKIT_VERSION=1.29.0
+ARG TOOLKIT_VERSION=1.30.0
 
 USER 0
 
