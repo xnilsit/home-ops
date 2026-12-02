@@ -219,7 +219,7 @@ spec:
         nodes:
           - name: "kube-srv-01"
             devices:
-              - name: "/dev/disk/by-partlabel/r-osd-01" # Samsung PM963 1.92TB SATA
+              - name: "/dev/disk/by-partlabel/r-osd-01" # Samsung PM863a 1.92TB SATA
                 config:
                   deviceClass: flash
           - name: "kube-srv-02"
@@ -229,7 +229,7 @@ spec:
                   deviceClass: flash
           - name: "kube-srv-03"
             devices:
-              - name: "/dev/disk/by-partlabel/r-osd-01" # Samsung PM963 1.92TB SATA
+              - name: "/dev/disk/by-partlabel/r-osd-01" # Samsung PM863a 1.92TB SATA
                 config:
                   deviceClass: flash
         config:
