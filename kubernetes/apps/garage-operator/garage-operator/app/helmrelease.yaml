@@ -11,7 +11,7 @@ spec:
       interval: 15m
       ref:
         # Chart tags carry no `v` prefix, unlike the operator's GitHub releases
-        tag: 0.9.4
+        tag: 0.9.5
       url: oci://ghcr.io/rajsinghtech/charts/garage-operator
   interval: 1h
   values:
