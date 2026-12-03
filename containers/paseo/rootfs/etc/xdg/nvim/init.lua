@@ -337,7 +337,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/NMAC427/guess-indent.nvim branch=main
   ['nmac427/guess-indent.nvim'] = { commit = '84a4987ff36798c2fc1169cbaff67960aed9776f' },
   -- renovate: datasource=git-refs depName=https://github.com/lewis6991/gitsigns.nvim branch=main
-  ['lewis6991/gitsigns.nvim'] = { commit = '8ea60d7e3a4379bc1700231d4e5c8869175a6967' },
+  ['lewis6991/gitsigns.nvim'] = { commit = '68ba77c0a12f4b9527fa74fb6be9a34358a88bf3' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
@@ -347,9 +347,9 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
   ['nvim-lua/plenary.nvim'] = { commit = '74b06c6c75e4eeb3108ec01852001636d85a932b' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-mini/mini.nvim branch=main
-  ['nvim-mini/mini.nvim'] = { commit = '39334e0f4dec24ef159945067e222318392a65c5' },
+  ['nvim-mini/mini.nvim'] = { commit = 'e20f228837f8c18e5df54305f801d85f18142b73' },
   -- renovate: datasource=github-tags depName=lukas-reineke/indent-blankline.nvim
-  ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.0' },
+  ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.1' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason.nvim branch=main
   ['mason-org/mason.nvim'] = { commit = '2a6940af80375532e5e9e7c1f2fc6319a1b7a69d' },
   -- renovate: datasource=github-releases depName=saghen/blink.cmp
@@ -391,7 +391,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/gbprod/yanky.nvim branch=main
   ['gbprod/yanky.nvim'] = { commit = 'edcbe0f6d693b9e7860626094f886a2d79cfe63b' },
   -- renovate: datasource=git-refs depName=https://github.com/neovim/nvim-lspconfig branch=master
-  ['neovim/nvim-lspconfig'] = { commit = '76f4cafc49677a34dc8ad8142b773d78ab4a041e' },
+  ['neovim/nvim-lspconfig'] = { commit = '06aa01dd2fbc5ae0b0da17789c04d1a2c793e731' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason-lspconfig.nvim branch=main
   ['mason-org/mason-lspconfig.nvim'] = { commit = '761d376b5fbe6b21f659432ffadc1205c660176c' },
   -- renovate: datasource=git-refs depName=https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim branch=main
@@ -401,7 +401,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/j-hui/fidget.nvim branch=main
   ['j-hui/fidget.nvim'] = { commit = '9e0201673e08e997e7cf52afca5565c70bd117f3' },
   -- renovate: datasource=git-refs depName=https://github.com/stevearc/conform.nvim branch=master
-  ['stevearc/conform.nvim'] = { commit = '016802de402556da54c36bd7359b441266b01cdd' },
+  ['stevearc/conform.nvim'] = { commit = '3b3a6a296e1bb25ae31d7f41db53be7913a3ed82' },
   -- renovate: datasource=git-refs depName=https://github.com/numToStr/Comment.nvim branch=master
   ['numToStr/Comment.nvim'] = { commit = 'e30b7f2008e52442154b66f7c519bfd2f1e32acb' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/trouble.nvim branch=main
