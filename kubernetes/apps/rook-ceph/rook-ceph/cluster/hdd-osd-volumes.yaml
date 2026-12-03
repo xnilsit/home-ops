@@ -18,6 +18,11 @@
 # Capacity is informational only: the OSD takes the whole partition and Ceph
 # weights it by its real size. The PVC asks for 1Ti, so any slot qualifies.
 #
+# Each HDD OSD keeps its RocksDB/WAL (block.db) on the PLP NVMe behind
+# EPHEMERAL: Talos RawVolumeConfig db-0N carves r-db-0N, the db-* PVs at the
+# bottom point at it, and the device set's "metadata" template claims one.
+# Both PVs of an OSD sit on the same node, so any db slot on that node fits.
+#
 # yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
@@ -179,3 +184,157 @@ spec:
               operator: In
               values:
                 - kube-srv-02
+---
+# block.db for the HDD OSDs: 50GiB raw partitions on the PLP NVMe.
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: ceph-osd-db-local
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Retain
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-kube-srv-01-01
+spec:
+  storageClassName: ceph-osd-db-local
+  volumeMode: Block
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 50Gi
+  local:
+    path: /dev/disk/by-partlabel/r-db-01
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - kube-srv-01
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-kube-srv-01-02
+spec:
+  storageClassName: ceph-osd-db-local
+  volumeMode: Block
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 50Gi
+  local:
+    path: /dev/disk/by-partlabel/r-db-02
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - kube-srv-01
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-kube-srv-02-01
+spec:
+  storageClassName: ceph-osd-db-local
+  volumeMode: Block
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 50Gi
+  local:
+    path: /dev/disk/by-partlabel/r-db-01
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - kube-srv-02
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-kube-srv-02-02
+spec:
+  storageClassName: ceph-osd-db-local
+  volumeMode: Block
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 50Gi
+  local:
+    path: /dev/disk/by-partlabel/r-db-02
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - kube-srv-02
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-kube-srv-03-01
+spec:
+  storageClassName: ceph-osd-db-local
+  volumeMode: Block
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 50Gi
+  local:
+    path: /dev/disk/by-partlabel/r-db-01
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - kube-srv-03
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: db-kube-srv-03-02
+spec:
+  storageClassName: ceph-osd-db-local
+  volumeMode: Block
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  capacity:
+    storage: 50Gi
+  local:
+    path: /dev/disk/by-partlabel/r-db-02
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/hostname
+              operator: In
+              values:
+                - kube-srv-03

@@ -271,6 +271,20 @@ spec:
                   resources:
                     requests:
                       storage: 1Ti
+              # block.db (RocksDB + WAL) on the PLP NVMe. The six OSDs that
+              # predate this template got their DB attached offline with
+              # ceph-bluestore-tool bluefs-bdev-new-db + bluefs-bdev-migrate,
+              # since Rook only lays out DB devices when it creates an OSD.
+              - metadata:
+                  name: metadata
+                spec:
+                  storageClassName: ceph-osd-db-local
+                  volumeMode: Block
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 50Gi
       resources:
         mgr:
           limits:

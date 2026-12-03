@@ -6,7 +6,34 @@ provisioning:
   diskSelector:
     match: disk.model == "SAMSUNG MZ1LB960HAJQ-00007"
   minSize: 300GiB
+  # Capped so db-01/db-02 fit behind it on the same PLP NVMe. Talos only
+  # applies this when EPHEMERAL is created, so shrinking an existing one
+  # needs `talosctl reset --system-labels-to-wipe EPHEMERAL`.
+  maxSize: 600GiB
   grow: true
+---
+# RocksDB/WAL (BlueStore block.db) for the HDD OSDs, one per dock slot, on
+# the PLP NVMe behind EPHEMERAL -> /dev/disk/by-partlabel/r-db-0N. Claimed by
+# the "metadata" template of the hdd device set, see
+# kubernetes/apps/rook-ceph/rook-ceph/cluster/hdd-osd-volumes.yaml.
+# The HDD OSDs used 2.5-4.1GiB of RocksDB at ~40% full.
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: db-01
+provisioning:
+  diskSelector:
+    match: disk.model == "SAMSUNG MZ1LB960HAJQ-00007"
+  minSize: 50GiB
+  maxSize: 50GiB
+---
+apiVersion: v1alpha1
+kind: RawVolumeConfig
+name: db-02
+provisioning:
+  diskSelector:
+    match: disk.model == "SAMSUNG MZ1LB960HAJQ-00007"
+  minSize: 50GiB
+  maxSize: 50GiB
 ---
 apiVersion: v1alpha1
 kind: RawVolumeConfig
