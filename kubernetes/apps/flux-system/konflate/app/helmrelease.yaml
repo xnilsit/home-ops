@@ -55,5 +55,6 @@ spec:
         cpu: 50m
         memory: 256Mi
       limits:
-        # Drives GOMEMLIMIT (90%); headroom for a bump that re-renders every app
-        memory: 2Gi
+        # Drives GOMEMLIMIT (90%); headroom for a bump that re-renders every app.
+        # 2Gi was OOM-killed by a PR touching the media namespace kustomization.
+        memory: 4Gi
