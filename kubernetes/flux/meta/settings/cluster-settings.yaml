@@ -8,6 +8,10 @@ metadata:
 data:
   CLUSTER_DOMAIN: &domain nilsit.de
   PERSONAL_DOMAIN: *domain
+  SECRET_DOMAIN: *domain
+  # SECRET_DOMAIN with its dots escaped, for rules that take a regex.
+  SECRET_DOMAIN_REGEX: 'nilsit\.de'
+  TIMEZONE: Europe/Berlin
   # Pinned so CoreDNS can forward the internal domains to k8s-gateway by IP.
   # forward(1) upstreams must be addresses - a Service FQDN cannot be resolved
   # at Corefile parse time. Referenced by both k8s-gateway's service.clusterIP

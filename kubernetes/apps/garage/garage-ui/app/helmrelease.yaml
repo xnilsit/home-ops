@@ -55,7 +55,9 @@ spec:
           existingSecret:
             name: garage-ui-oidc
             key: client-secret
-          issuer_url: ${AUTHENTIK_URL}/application/o/home-ops-garage-ui/
+          # The default only applies where cluster-secrets is unreadable
+          # (konflate): an empty URL fails the chart's ^https?:// schema.
+          issuer_url: ${AUTHENTIK_URL:=https://authentik.example.invalid}/application/o/home-ops-garage-ui/
           # authentik puts group names in the `groups` claim of the profile
           # scope. Membership is already required to reach the app at all, so
           # this is what makes a member a cluster admin rather than a 403.
