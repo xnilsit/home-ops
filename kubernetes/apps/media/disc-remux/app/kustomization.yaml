@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ./helmrelease.yaml
+configMapGenerator:
+  - name: disc-remux
+    files:
+      - disc-remux.sh=./resources/disc-remux.sh
+generatorOptions:
+  # Mounted by name from the HelmRelease.
+  disableNameSuffixHash: true
+  annotations:
+    # The script's ${...} are shell, not Flux substitutions.
+    kustomize.toolkit.fluxcd.io/substitute: disabled

@@ -21,6 +21,7 @@ resources:
   - ./qui/ks.yaml
   - ./cleanrr/ks.yaml
   - ./brrpolice/ks.yaml
+  - ./disc-remux/ks.yaml
 components:
   - ../../flux/components/namespace
 patches:
