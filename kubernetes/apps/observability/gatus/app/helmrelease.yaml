@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.6.1
+        tag: 0.6.2
       # Not app-template: this chart ships gatus and the gatus-sidecar together, the
       # sidecar as a native sidecar (an initContainer with restartPolicy: Always), so
       # the generated config exists before gatus reads it.
