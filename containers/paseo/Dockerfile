@@ -39,7 +39,7 @@ RUN set -eux; \
 FROM ${BASE}
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.336
+ARG CLAUDE_CODE_VERSION=2.1.337
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.37.3
 # renovate: datasource=github-releases depName=fluxcd/flux2
@@ -47,20 +47,20 @@ ARG FLUX_VERSION=v2.10.1
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.106.1
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.2
+ARG MISE_VERSION=v2026.12.3
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.4.4
 # renovate: datasource=npm depName=opencode-with-claude
 ARG OPENCODE_WITH_CLAUDE_VERSION=1.11.3
 # Drives both the Claude Code plugin (repo tag) and @eleboucher/opencode-memini-v2 (same version on npm).
 # renovate: datasource=github-tags depName=eleboucher/memini
-ARG MEMINI_VERSION=v0.7.41
+ARG MEMINI_VERSION=v0.7.42
 # renovate: datasource=git-refs depName=https://github.com/AminBlg/SimpleEnglish branch=main
 ARG SIMPLE_ENGLISH_COMMIT=300432a9e4c473229a7049ab61b8ca2522d9214c
 # renovate: datasource=github-releases depName=helm/helm
 ARG HELM_VERSION=v4.3.2
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh branch=master
-ARG OHMYZSH_COMMIT=0714031cf8da9fcb14662af317de5d4feb93319f
+ARG OHMYZSH_COMMIT=2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
 # renovate: datasource=git-refs depName=https://github.com/djui/alias-tips branch=master
 ARG ALIAS_TIPS_COMMIT=41cb143ccc3b8cc444bf20257276cb43275f65c4
 
