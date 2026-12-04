@@ -12,14 +12,6 @@ data:
   # SECRET_DOMAIN with its dots escaped, for rules that take a regex.
   SECRET_DOMAIN_REGEX: 'nilsit\.de'
   TIMEZONE: Europe/Berlin
-  # Placeholders for the keys in cluster-secrets. Every substituteFrom lists
-  # cluster-secrets after this ConfigMap, and the later source wins, so the
-  # cluster never sees these; konflate, which cannot decrypt the Secret, renders
-  # with them instead of empty strings (an empty AUTHENTIK_URL fails garage-ui's
-  # chart schema).
-  AUTHENTIK_URL: https://authentik.example.invalid
-  SECRET_DOMAIN_ALT: example.invalid
-  TELEGRAM_CHAT_ID: "0"
   # Pinned so CoreDNS can forward the internal domains to k8s-gateway by IP.
   # forward(1) upstreams must be addresses - a Service FQDN cannot be resolved
   # at Corefile parse time. Referenced by both k8s-gateway's service.clusterIP
