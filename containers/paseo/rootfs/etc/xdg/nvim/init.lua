@@ -367,7 +367,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-telescope/telescope-ui-select.nvim branch=master
   ['nvim-telescope/telescope-ui-select.nvim'] = { commit = '6e51d7da30bd139a6950adf2a47fda6df9fa06d2' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-tree/nvim-web-devicons branch=master
-  ['nvim-tree/nvim-web-devicons'] = { commit = '0dc0cfb0c6858041174a53c7aa4adaf65e994b3c' },
+  ['nvim-tree/nvim-web-devicons'] = { commit = '55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e' },
   -- renovate: datasource=git-refs depName=https://github.com/radyz/telescope-gitsigns branch=main
   ['radyz/telescope-gitsigns'] = { commit = 'e568da4b8b6da800bd9274f7b509c0da81fc8615' },
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
