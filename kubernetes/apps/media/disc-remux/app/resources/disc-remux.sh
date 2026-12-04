@@ -161,10 +161,14 @@ remux() { # <disc path>
     "$MAKEMKVCON" -r --noscan --minlength=$MIN_LENGTH mkv "$src" "$title" "$out" </dev/null >/tmp/makemkv.log 2>&1 || rc=$?
     grep '^MSG:' /tmp/makemkv.log | cut -d'"' -f2 | tail -n 5
 
+    # MSG:5036 is "Copy complete. N titles saved.", 5037 the same with "M failed".
+    # The size estimate counts the TrueHD/DTS-HD cores left out above (Dune:
+    # 76 of 95 GB), so the size check only catches a truncated file.
     set -- "$out"/*.mkv
     written=0
     [ ! -f "$1" ] || written=$(stat -c %s "$1")
-    if [ $rc -ne 0 ] || [ $# -ne 1 ] || [ "$written" -lt $((size / 10 * 9)) ]; then
+    if [ $rc -ne 0 ] || [ $# -ne 1 ] || [ "$written" -lt $((size / 2)) ] ||
+        ! grep -q '^MSG:5036,' /tmp/makemkv.log || grep -q '^MSG:5037,' /tmp/makemkv.log; then
         log "$movie: remux failed (exit $rc, $# files, $written of $size bytes)"
         {
             echo "makemkvcon exit $rc, $# files, $written of $size bytes; delete this file to retry."
