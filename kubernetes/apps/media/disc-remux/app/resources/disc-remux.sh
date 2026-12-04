@@ -27,12 +27,13 @@ MAKEMKVCON=/opt/makemkv/bin/makemkvcon
 export HOME=/tmp/home
 mkdir -p "$HOME/.MakeMKV"
 conf=$HOME/.MakeMKV/settings.conf
-# Selection: every track, minus the AC-3/DTS cores MakeMKV splits out of
-# TrueHD/DTS-HD tracks and the 3D MVC video stream.
+# Selection: every track but the 3D MVC video stream. Not -sel:havecore: it
+# matches the TrueHD/DTS-HD tracks themselves (they "have" a core), and
+# dropped every Atmos track from the first two discs.
 cat >"$conf" <<EOF
 app_DataDir = "$HOME/data"
 app_UpdateEnable = "0"
-app_DefaultSelectionString = "+sel:all,-sel:(havecore|mvcvideo)"
+app_DefaultSelectionString = "+sel:all,-sel:mvcvideo"
 EOF
 # The free beta key, rotated monthly on the MakeMKV forum.
 /opt/makemkv/bin/makemkv-update-beta-key "$conf"
@@ -162,8 +163,7 @@ remux() { # <disc path>
     grep '^MSG:' /tmp/makemkv.log | cut -d'"' -f2 | tail -n 5
 
     # MSG:5036 is "Copy complete. N titles saved.", 5037 the same with "M failed".
-    # The size estimate counts the TrueHD/DTS-HD cores left out above (Dune:
-    # 76 of 95 GB), so the size check only catches a truncated file.
+    # The size check only catches a truncated file.
     set -- "$out"/*.mkv
     written=0
     [ ! -f "$1" ] || written=$(stat -c %s "$1")
