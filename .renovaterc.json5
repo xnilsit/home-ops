@@ -261,6 +261,12 @@
       allowedVersions: "<9",
     },
     {
+      description: "MakeMKV 2.0.0 (jlesage/makemkv v26.09.2+) segfaults reading Blu-ray ISOs; disc-remux needs 1.18.x until that is fixed",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["/jlesage/makemkv$/"],
+      allowedVersions: "<26.9.2",
+    },
+    {
       description: "paperless-ngx's tika-client 1.x only speaks the Tika 3 API, Tika 4 dropped /tika/form/text (paperless-ngx#14579)",
       matchDatasources: ["docker"],
       matchPackageNames: ["/apache/tika$/"],

@@ -1,0 +1,84 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: disc-remux
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.3.0
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  interval: 1h
+  values:
+    controllers:
+      # Silo skips Blu-ray/DVD discs; see resources/disc-remux.sh.
+      disc-remux:
+        type: cronjob
+        cronjob:
+          schedule: "23 * * * *"
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 1
+          # A failed disc is marked and skipped, so a retry would only redo
+          # the discs that worked.
+          backoffLimit: 0
+          # A UHD disc takes about an hour on the HDD pool.
+          activeDeadlineSeconds: 43200
+        containers:
+          app:
+            # Only makemkvcon and its key scripts are used, not the GUI. Held
+            # at MakeMKV 1.18.4: 2.0.0 segfaults on ISOs (see .renovaterc.json5).
+            image:
+              repository: registry.nilsit.de/ghcr.io/jlesage/makemkv
+              tag: v26.09.1@sha256:53b2fc19931590bd9d261bc6feead3d6f6aa5a8c1b1b044ddac5cfaed753f83f
+            command:
+              - "sh"
+              - "/scripts/disc-remux.sh"
+            env:
+              TZ: ${TIMEZONE}
+              RADARR_URL: http://radarr.media.svc.cluster.local:7878
+              RADARR_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: radarr-secret
+                    key: RADARR__AUTH__APIKEY
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 500m
+                memory: 512Mi
+              # The CephFS write cache counts against the limit.
+              limits:
+                memory: 4Gi
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        # The media apps' uid, so the MKV stays theirs to rename and delete.
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    persistence:
+      media:
+        existingClaim: media
+        globalMounts:
+          - path: /media
+      scripts:
+        type: configMap
+        name: disc-remux
+        globalMounts:
+          - path: /scripts
+            readOnly: true
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

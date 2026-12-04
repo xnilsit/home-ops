@@ -14,5 +14,5 @@ spec:
     - ReadWriteMany
   resources:
     requests:
-      storage: 3Ti
+      storage: 3584Gi
   storageClassName: ceph-filesystem-hdd
