@@ -37,6 +37,14 @@ spec:
           disabled: true
         CephNodeNetworkPacketDrops:
           disabled: true
+        CephOSDDownHigh: # Default is >= 10%, so a single OSD restart out of 9 pages
+          expr: count by (cluster) (ceph_osd_up == 0) >= 3
+          annotations:
+            summary: 3 or more OSDs are down on cluster {{ .Labels.cluster }}
+            description: >-
+              {{ .Value }} OSDs are down (>= 3). The following OSDs are down:
+              {{- range printf "(ceph_osd_up{cluster='%s'} * on(cluster, ceph_daemon) group_left(hostname) ceph_osd_metadata) == 0" .Labels.cluster | query }}
+              - {{ .Labels.ceph_daemon }} on {{ .Labels.hostname }} {{- end }}
         CephNodeNetworkPacketErrors: # wt0 is netbird's tunnel, not a ceph path
           expr: |
             (
