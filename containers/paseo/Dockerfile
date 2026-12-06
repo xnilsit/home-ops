@@ -1,6 +1,6 @@
 # Paseo daemon with Claude Code and the CLIs agents need against home-ops.
 # renovate: datasource=docker depName=ghcr.io/getpaseo/paseo
-ARG BASE=ghcr.io/getpaseo/paseo:0.19.1@sha256:dea57169c3b9aaa6baab1ba0160aba960c6f1318eb47c7a571a0dad936297067
+ARG BASE=ghcr.io/getpaseo/paseo:0.19.3@sha256:20eb88230e4e4d93211a5cccffb6a74db06ce133d422e1ea286853eabc70cf65
 
 # Neovim with its plugins, LSPs and parsers prebuilt, the final image has neither compilers nor a writable rootfs.
 # Same base as the final stage: Mason's Python venvs link /usr/bin/python3.
@@ -47,7 +47,7 @@ ARG FLUX_VERSION=v2.10.1
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.106.1
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.3
+ARG MISE_VERSION=v2026.12.4
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.4.5
 # renovate: datasource=npm depName=opencode-with-claude
