@@ -22,6 +22,8 @@ resources:
   - ./cleanrr/ks.yaml
   - ./brrpolice/ks.yaml
   - ./disc-remux/ks.yaml
+  # Exec and port-forward for the paseo agents.
+  - ./paseo-rbac.yaml
 components:
   - ../../flux/components/namespace
 patches:
