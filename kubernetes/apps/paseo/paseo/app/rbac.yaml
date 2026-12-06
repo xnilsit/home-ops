@@ -1,7 +1,8 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/clusterrole-v1.json
 # Read everything except Secrets and the core subresources that reach into
-# pods or nodes (exec, attach, portforward, proxy). A new API group must be
+# pods or nodes (exec, attach, portforward, proxy); paseo-debug below grants
+# exec and portforward per namespace. A new API group must be
 # added to the second rule before the agents can see it.
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
@@ -111,3 +112,21 @@ subjects:
   - kind: ServiceAccount
     name: paseo
     namespace: paseo
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/clusterrole-v1.json
+# Exec and port-forward, for debugging apps through their own APIs. Grants
+# nothing alone: each namespace opts in with a RoleBinding to it.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: paseo-debug
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - pods/exec
+      - pods/portforward
+    # get for the WebSocket transport, create for SPDY.
+    verbs:
+      - "get"
+      - "create"
