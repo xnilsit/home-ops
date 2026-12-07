@@ -47,7 +47,7 @@ ARG FLUX_VERSION=v2.10.1
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.106.1
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.4
+ARG MISE_VERSION=v2026.12.5
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.4.5
 # renovate: datasource=npm depName=opencode-with-claude
@@ -58,7 +58,7 @@ ARG MEMINI_VERSION=v0.7.42
 # renovate: datasource=git-refs depName=https://github.com/AminBlg/SimpleEnglish branch=main
 ARG SIMPLE_ENGLISH_COMMIT=300432a9e4c473229a7049ab61b8ca2522d9214c
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=v4.3.2
+ARG HELM_VERSION=v4.3.3
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh branch=master
 ARG OHMYZSH_COMMIT=2dee1cb94f5221de0bc13f4f3fa3680d58207f9e
 # renovate: datasource=git-refs depName=https://github.com/djui/alias-tips branch=master
