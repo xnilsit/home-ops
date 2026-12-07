@@ -34,6 +34,7 @@ spec:
               - "/pvc/data"
               - "/pvc/Playlists"
               - "/media/library/music"
+              - "/media/library/podcasts"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -163,7 +164,8 @@ spec:
               - path: /app/Playlists
                 subPath: Playlists
       # Reads the download clients' folders under the paths they report, and
-      # files into /media/library/music, on the same volume so moves are renames.
+      # files into /media/library/{music,podcasts}, on the same volume so moves
+      # are renames.
       media:
         existingClaim: media
         advancedMounts:
