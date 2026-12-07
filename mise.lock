@@ -238,7 +238,7 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/829691011"
 provenance = "github-attestations"
 
 [[tools."github:nklmilojevic/sofka"]]
-version = "0.42.1"
+version = "0.42.2"
 backend = "github:nklmilojevic/sofka"
 specifiers = ["v0.42.1"]
 
