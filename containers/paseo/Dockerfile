@@ -1,6 +1,6 @@
 # Paseo daemon with Claude Code and the CLIs agents need against home-ops.
 # renovate: datasource=docker depName=ghcr.io/getpaseo/paseo
-ARG BASE=ghcr.io/getpaseo/paseo:0.19.3@sha256:20eb88230e4e4d93211a5cccffb6a74db06ce133d422e1ea286853eabc70cf65
+ARG BASE=ghcr.io/getpaseo/paseo:0.20.0@sha256:9c6a922b871cbc3959281c67ef0a28f105429c7ea7129be25f35092285e2d1c7
 
 # Neovim with its plugins, LSPs and parsers prebuilt, the final image has neither compilers nor a writable rootfs.
 # Same base as the final stage: Mason's Python venvs link /usr/bin/python3.
