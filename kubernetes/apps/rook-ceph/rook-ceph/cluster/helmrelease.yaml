@@ -196,6 +196,15 @@ spec:
         provider: host
         connections:
           requireMsgr2: true
+      placement:
+        # Mon stores fsync on every commit; the control-plane nodes have PLP NVMe.
+        mon:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions:
+                    - key: node-role.kubernetes.io/control-plane
+                      operator: Exists
       security:
         cephx:
           # An aes key can no longer authenticate
