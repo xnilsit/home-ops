@@ -242,7 +242,8 @@ spec:
                   deviceClass: flash
         config:
           osdsPerDevice: "1"
-        # USB HDDs, one OSD per drive. They join as OSDs on PVCs because
+        # USB dock drives, one OSD per drive; SSDs in the dock also get class
+        # hdd from crushDeviceClass. They join as OSDs on PVCs because
         # ceph-volume's inventory rejects USB disks for storage.nodes devices;
         # the local PVs and the reasoning live in ./hdd-osd-volumes.yaml.
         storageClassDeviceSets:

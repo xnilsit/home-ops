@@ -67,9 +67,8 @@ kind: RawVolumeConfig
 name: hdd-01
 provisioning:
   diskSelector:
-    # Seagate ST32000542AS 2TB, serial 5XW00JKV; swap the WWN when it is
-    # replaced with a >=4TB drive
-    match: disk.transport == "usb" && "/dev/disk/by-id/wwn-0x5000c5001662b1eb" in disk.symlinks
+    # Samsung PM863 3.84TB (Dell MZ7LM3T8HCJM00D3), serial S26LNA0H902187
+    match: disk.transport == "usb" && "/dev/disk/by-id/wwn-0x5002538c000a4fca" in disk.symlinks
   # Floor only: with no maxSize the partition fills the disk
   minSize: 1TB
 ---

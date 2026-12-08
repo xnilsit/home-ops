@@ -7,3 +7,5 @@ rules:
   # Samsung PM983
   - ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTRS{model}=="SAMSUNG MZQLB1T9HAJR*", ATTR{queue/write_cache}="write through"
   - ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTRS{model}=="SAMSUNG MZ1LB960HAJQ*", ATTR{queue/write_cache}="write through"
+  # Samsung PM863 3.84TB in the USB docks; the bridge reports model "2115" and rotational=1
+  - ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_WWN}=="0x5002538c000a4fca|0x5002538c000a54eb", ATTR{queue/write_cache}="write through", ATTR{queue/rotational}="0"
