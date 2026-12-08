@@ -337,7 +337,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/NMAC427/guess-indent.nvim branch=main
   ['nmac427/guess-indent.nvim'] = { commit = '84a4987ff36798c2fc1169cbaff67960aed9776f' },
   -- renovate: datasource=git-refs depName=https://github.com/lewis6991/gitsigns.nvim branch=main
-  ['lewis6991/gitsigns.nvim'] = { commit = '3a807e2df9b8cf65997d49d41842d6229b484eed' },
+  ['lewis6991/gitsigns.nvim'] = { commit = '43522561d6c6db677c3fc45c875c9680247eee61' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
@@ -367,7 +367,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-telescope/telescope-ui-select.nvim branch=master
   ['nvim-telescope/telescope-ui-select.nvim'] = { commit = '6e51d7da30bd139a6950adf2a47fda6df9fa06d2' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-tree/nvim-web-devicons branch=master
-  ['nvim-tree/nvim-web-devicons'] = { commit = '55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e' },
+  ['nvim-tree/nvim-web-devicons'] = { commit = 'ff24e6b2dca4468aceb55418aa6938273dadb8eb' },
   -- renovate: datasource=git-refs depName=https://github.com/radyz/telescope-gitsigns branch=main
   ['radyz/telescope-gitsigns'] = { commit = 'e568da4b8b6da800bd9274f7b509c0da81fc8615' },
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
