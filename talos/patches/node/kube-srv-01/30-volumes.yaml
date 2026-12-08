@@ -78,6 +78,6 @@ kind: RawVolumeConfig
 name: hdd-02
 provisioning:
   diskSelector:
-    # Seagate IronWolf Pro ST4000NE0025 4TB, serial ZC19ZZJ5
-    match: disk.transport == "usb" && "/dev/disk/by-id/wwn-0x5000c500b4817cb4" in disk.symlinks
+    # Samsung PM863 3.84TB (Dell MZ7LM3T8HCJM00D3), serial S26LNA0H903500
+    match: disk.transport == "usb" && "/dev/disk/by-id/wwn-0x5002538c000a54eb" in disk.symlinks
   minSize: 1TB
