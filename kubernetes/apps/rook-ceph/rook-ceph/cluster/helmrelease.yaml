@@ -248,6 +248,8 @@ spec:
         # the local PVs and the reasoning live in ./hdd-osd-volumes.yaml.
         storageClassDeviceSets:
           - name: hdd
+            # The srv-02/srv-03 HDD OSDs have primary affinity 0, set by hand
+            # (ceph osd primary-affinity), so the srv-01 SSDs serve hdd reads.
             # Must equal the number of PVs in ./hdd-osd-volumes.yaml: two
             # dock slots on each of the three srv nodes.
             count: 6
