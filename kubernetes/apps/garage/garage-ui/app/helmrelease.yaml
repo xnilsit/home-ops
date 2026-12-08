@@ -13,7 +13,7 @@ spec:
       # a SecretKeySelector and renders the config file, so app-template would mean
       # rebuilding both by hand.
       ref:
-        tag: 0.14.0
+        tag: 0.15.0
       url: oci://ghcr.io/noooste/charts/garage-ui
   interval: 1h
   values:
