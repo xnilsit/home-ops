@@ -60,7 +60,7 @@ spec:
               values:
                 - kube-srv-01
 ---
-# kube-srv-02, dock slot 1: Seagate ST32000542AS 2TB, serial 5XW02GVB
+# kube-srv-02, dock slot 1: Seagate IronWolf Pro ST4000NE0025 4TB, serial ZC19ZZJ5
 # yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
 apiVersion: v1
 kind: PersistentVolume
@@ -73,7 +73,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   capacity:
-    storage: 1800Gi
+    storage: 3600Gi
   local:
     path: /dev/disk/by-partlabel/r-hdd-01
   nodeAffinity:
