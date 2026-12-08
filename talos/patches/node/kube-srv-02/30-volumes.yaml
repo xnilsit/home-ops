@@ -67,9 +67,8 @@ kind: RawVolumeConfig
 name: hdd-01
 provisioning:
   diskSelector:
-    # Seagate ST32000542AS 2TB, serial 5XW02GVB; swap the WWN when it is
-    # replaced with a >=4TB drive
-    match: disk.transport == "usb" && "/dev/disk/by-id/wwn-0x5000c500168ead5a" in disk.symlinks
+    # Seagate IronWolf Pro ST4000NE0025 4TB, serial ZC19ZZJ5
+    match: disk.transport == "usb" && "/dev/disk/by-id/wwn-0x5000c500b4817cb4" in disk.symlinks
   # Floor only: with no maxSize the partition fills the disk
   minSize: 1TB
 ---
