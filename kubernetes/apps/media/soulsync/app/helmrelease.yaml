@@ -45,6 +45,19 @@ spec:
         containers:
           app:
             image: *image
+            # The image's CMD, after cutting the rolling SQLite backups from a
+            # hardcoded 5 to 2: kopiur keeps the history, these only need to
+            # offer a clean recent state. Warns rather than fails if upstream
+            # renames the constant.
+            args:
+              - "sh"
+              - "-c"
+              - >-
+                f=/app/core/automation/handlers/maintenance.py;
+                grep -q '^_MAX_BACKUPS = ' "$f"
+                && sed -i 's/^_MAX_BACKUPS = .*/_MAX_BACKUPS = 2/' "$f"
+                || echo "WARNING: _MAX_BACKUPS not found in $f, keeping upstream backup count";
+                exec gunicorn -c gunicorn.conf.py wsgi:application
             env:
               SOULSYNC_CONFIG_PATH: /app/config/config.json
               # The Connect listener the player app streams from, under SoulSync's
@@ -174,6 +187,33 @@ spec:
               - path: /media
             app:
               - path: /media
+      # The artwork cache and its SQLite index (storage/image_cache under the
+      # working folder by default). Not backed up: every image is re-fetched on
+      # demand. The app caps it at 2 GB itself (image_cache.max_cache_mb).
+      image-cache:
+        type: persistentVolumeClaim
+        # The chart would name a lone PVC "soulsync", the config claim's name.
+        forceRename: soulsync-image-cache
+        storageClass: ceph-block
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        advancedMounts:
+          soulsync:
+            app:
+              - path: /app/storage/image_cache
+      # The player app's offline transcodes, commercials, converted songs and
+      # subtitles, nested over data/player-cache. Not backed up: all of it is
+      # rebuilt from the library on demand.
+      player-cache:
+        type: persistentVolumeClaim
+        forceRename: soulsync-player-cache
+        storageClass: ceph-block
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        advancedMounts:
+          soulsync:
+            app:
+              - path: /app/data/player-cache
       logs:
         type: emptyDir
         advancedMounts:
