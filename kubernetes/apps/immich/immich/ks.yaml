@@ -35,7 +35,7 @@ spec:
     # cannot bind until the repository is connected
     - name: kopiur-repository
       namespace: flux-system
-    # CephFS RWX for the library and the model cache
+    # CephFS RWX: the library on ceph-filesystem-hdd, the model cache on flash
     - name: rook-ceph-cluster
       namespace: flux-system
     - name: envoy-gateway
@@ -46,7 +46,7 @@ spec:
       # Three instances: BullMQ has no retry of its own for a lost master.
       DRAGONFLY_REPLICAS: "3"
       KOPIUR_ACCESSMODES: ReadWriteMany
-      KOPIUR_STORAGECLASS: ceph-filesystem
+      KOPIUR_STORAGECLASS: ceph-filesystem-hdd
       KOPIUR_SNAPSHOTCLASS: csi-ceph-filesystem
       KOPIUR_CAPACITY: 250Gi
       # Every 6h rather than the component's hourly default. H pins a
