@@ -35,7 +35,7 @@ volumeBindingMode: WaitForFirstConsumer
 # OSD's data on it; replacing a drive is a manual, deliberate step.
 reclaimPolicy: Retain
 ---
-# kube-srv-01, dock slot 1: Seagate ST32000542AS 2TB, serial 5XW00JKV
+# kube-srv-01, dock slot 1: Samsung PM863 3.84TB SSD, serial S26LNA0H902187
 # yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
 apiVersion: v1
 kind: PersistentVolume
@@ -48,7 +48,7 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   capacity:
-    storage: 1800Gi
+    storage: 3500Gi
   local:
     path: /dev/disk/by-partlabel/r-hdd-01
   nodeAffinity:
