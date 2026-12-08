@@ -19,6 +19,10 @@ spec:
   policy:
     onMissingSnapshot: Continue
   mover:
+    # A restore reads each chunk once, so a persistent cache only lingers as an
+    # orphaned PVC owned by the Restore - and a full restore overruns it.
+    cache:
+      mode: Ephemeral
     # Pinned, not inherited. A populator has no workload pod to read, and
     # inheritSecurityContextFrom.snapshot holds on MissingRecordedIdentity until
     # a backup exists - which on a fresh repository never happens, because
