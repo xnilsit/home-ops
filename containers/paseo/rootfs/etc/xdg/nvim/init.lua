@@ -337,7 +337,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/NMAC427/guess-indent.nvim branch=main
   ['nmac427/guess-indent.nvim'] = { commit = '84a4987ff36798c2fc1169cbaff67960aed9776f' },
   -- renovate: datasource=git-refs depName=https://github.com/lewis6991/gitsigns.nvim branch=main
-  ['lewis6991/gitsigns.nvim'] = { commit = '43522561d6c6db677c3fc45c875c9680247eee61' },
+  ['lewis6991/gitsigns.nvim'] = { commit = 'c932f605baf74156ecfd2f6de4e498cdb815e310' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
@@ -347,7 +347,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
   ['nvim-lua/plenary.nvim'] = { commit = '74b06c6c75e4eeb3108ec01852001636d85a932b' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-mini/mini.nvim branch=main
-  ['nvim-mini/mini.nvim'] = { commit = '98b42cdb64ca6ab36ec4f5a623f983a9fd579a96' },
+  ['nvim-mini/mini.nvim'] = { commit = '040748f045a874174257a79a5cb3ac3e4d74e3bf' },
   -- renovate: datasource=github-tags depName=lukas-reineke/indent-blankline.nvim
   ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.1' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason.nvim branch=main
@@ -373,7 +373,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
   ['debugloop/telescope-undo.nvim'] = { commit = '928d0c2dc9606e01e2cc547196f48d2eaecf58e5' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter branch=main
-  ['nvim-treesitter/nvim-treesitter'] = { commit = '5cd21b87616e532f40c0dea11ec35b42e3301d17' },
+  ['nvim-treesitter/nvim-treesitter'] = { commit = 'a7250f678e38943f12cd72c6d962ad564626c0aa' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-textobjects branch=main
   ['nvim-treesitter/nvim-treesitter-textobjects'] = { commit = '5c7b0263797dfd1bd6202f2b219f3b53a80b2187' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-context branch=master
@@ -405,7 +405,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/numToStr/Comment.nvim branch=master
   ['numToStr/Comment.nvim'] = { commit = 'e30b7f2008e52442154b66f7c519bfd2f1e32acb' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/trouble.nvim branch=main
-  ['folke/trouble.nvim'] = { commit = 'bd67efe408d4816e25e8491cc5ad4088e708a69a' },
+  ['folke/trouble.nvim'] = { commit = '2013559c707ee997a205b29fb21cdde058bb9ad7' },
   -- renovate: datasource=git-refs depName=https://github.com/danymat/neogen branch=main
   ['danymat/neogen'] = { commit = '23e7e9f883d01289ebd90e98025acc860ea26366' },
 }
