@@ -7,6 +7,8 @@ components:
   - ../../../../components/kopiur/backup
   - ../../../../components/oidc
   - ../../../../components/oidc-probe
+  # Its role and database on media-postgres.
+  - ../../../../components/postgres-database
 resources:
   - ./externalsecret.yaml
   - ./secret.sops.yaml

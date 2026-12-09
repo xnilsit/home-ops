@@ -9,6 +9,7 @@ components:
   - ../../../../components/postgres
 resources:
   - ./database.yaml
+  - ./database-media.yaml
   - ./objectbucketclaim.yaml
   - ./externalsecret-oidc.yaml
   - ./secret.sops.yaml

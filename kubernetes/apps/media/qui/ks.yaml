@@ -12,6 +12,9 @@ spec:
       app.kubernetes.io/name: *app
   path: ./kubernetes/apps/media/qui/app
   dependsOn:
+    # The Cluster its role and database go on
+    - name: media-postgres
+      namespace: flux-system
     # The shared media PVC
     - name: media-storage
       namespace: flux-system
@@ -37,6 +40,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      PG_CLUSTER: media-postgres
       OIDC_HOST: qui.${SECRET_DOMAIN}
       OIDC_ROUTE: *app
   healthChecks:

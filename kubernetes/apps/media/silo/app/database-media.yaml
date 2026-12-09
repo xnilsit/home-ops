@@ -1,0 +1,60 @@
+---
+# Silo's role and database on media-postgres, the shared cluster it is moving
+# to. Not components/postgres-database: its Database would be named `silo`,
+# which ./database.yaml still holds for silo-postgres until the cutover.
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: &secret ${APP}-db
+spec:
+  # 0 freezes the value; see components/postgres-database/externalsecret.yaml.
+  refreshInterval: "0"
+  target:
+    name: *secret
+    template:
+      type: kubernetes.io/basic-auth
+      metadata:
+        labels:
+          # REQUIRED - CNPG's secret informer is filtered on it.
+          cnpg.io/reload: "true"
+      data:
+        username: ${APP}
+        password: "{{ .password }}"
+        uri: postgresql://${APP}:{{ .password }}@media-postgres-rw:5432/${APP}?sslmode=require
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: ClusterGenerator
+          name: password
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: ${APP}
+spec:
+  cluster:
+    name: media-postgres
+  name: ${APP}
+  ensure: present
+  login: true
+  inherit: true
+  passwordSecret:
+    name: ${APP}-db
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: ${APP}-media
+spec:
+  name: ${APP}
+  owner: ${APP}
+  cluster:
+    name: media-postgres
+  # Created by the operator, since the owner role cannot create `vector` itself.
+  extensions:
+    - name: vector
+    - name: citext
+    - name: pg_trgm
