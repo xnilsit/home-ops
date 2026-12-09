@@ -59,6 +59,11 @@ spec:
                 || echo "WARNING: _MAX_BACKUPS not found in $f, keeping upstream backup count";
                 exec gunicorn -c gunicorn.conf.py wsgi:application
             env:
+              # glibc gives each of the worker's ~200 threads (32 gunicorn plus
+              # download, metadata and enrichment workers) its own malloc arena,
+              # up to 8 per core, and never hands the freed pages back. 127
+              # arenas held 3.1 of 3.6 GiB when it was OOMKilled at 4Gi.
+              MALLOC_ARENA_MAX: "2"
               SOULSYNC_CONFIG_PATH: /app/config/config.json
               # The Connect listener the player app streams from, under SoulSync's
               # own *.connect.ssync.net certificate. Also the port it advertises,
@@ -94,7 +99,7 @@ spec:
             resources:
               requests:
                 cpu: 100m
-                memory: 512Mi
+                memory: 1Gi
               limits:
                 memory: 4Gi
     defaultPodOptions:
