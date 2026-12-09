@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/rolebinding-rbac-v1.json
+# Suspend, resume and reconcile the app Kustomizations. Here, not with paseo:
+# its Flux Kustomization moves every namespaced object into paseo.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: paseo-operate
+  namespace: flux-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: paseo-operate
+subjects:
+  - kind: ServiceAccount
+    name: paseo
+    namespace: paseo

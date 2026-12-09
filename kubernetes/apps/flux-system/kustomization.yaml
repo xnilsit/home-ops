@@ -10,3 +10,5 @@ resources:
   - ./flux-instance/ks.yaml
   - ./flux-operator/ks.yaml
   - ./konflate/ks.yaml
+  # Lets the paseo agents suspend and resume app Kustomizations.
+  - ./paseo-rbac.yaml
