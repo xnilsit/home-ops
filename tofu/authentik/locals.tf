@@ -117,6 +117,24 @@ locals {
       ]
     }
 
+    # No components/oidc: Miru signs in through its own OIDC, and its PWA
+    # cannot follow a gateway redirect.
+    miru = {
+      display_name = "Miru"
+      app_group    = "media"
+      description  = "Playback statistics for Silo."
+      hostnames    = ["miru.${var.domain}"]
+      icon         = "https://raw.githubusercontent.com/hononeko/miru/main/web/static/favicon.svg"
+      # silo-admin is also Miru's OIDC_ADMIN_GROUPS, silo its OIDC_USER_GROUPS.
+      groups = ["silo", "silo-admin"]
+      # Miru reads the groups claim from the id token.
+      include_claims_in_id_token = true
+      gateway_callback           = false
+      extra_redirect_uris = [
+        "https://miru.${var.domain}/api/v1/auth/oidc/callback",
+      ]
+    }
+
     # No components/oidc: SoulSync runs its own OIDC sign-in, configured in its
     # UI from the soulsync-oidc Secret.
     soulsync = {

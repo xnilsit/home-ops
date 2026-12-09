@@ -1,0 +1,56 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app media-postgres
+  namespace: flux-system
+spec:
+  targetNamespace: &namespace media
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  path: ./kubernetes/apps/media/postgres/app
+  dependsOn:
+    - name: cloudnative-pg
+      namespace: flux-system
+    # The Cluster references the barman plugin
+    - name: barman-cloud-plugin
+      namespace: flux-system
+    # Owns the GarageCluster handle and the grant the backup bucket and key use
+    - name: garage
+      namespace: flux-system
+  postBuild:
+    substitute:
+      # Names the Cluster media-postgres. Each app in media gets its own role
+      # and database on it through components/postgres-database; the initdb
+      # database named after this is left unused.
+      APP: media
+      PG_STORAGE_SIZE: 20Gi
+      # Silo's query load: it was OOM-killed at the 1Gi default on its own cluster.
+      PG_MEMORY_LIMIT: 3Gi
+      PG_MEMORY_REQUEST: 768Mi
+      PG_SHARED_BUFFERS: 512MB
+      PG_EFFECTIVE_CACHE_SIZE: 1536MB
+      PG_BACKUP_CRON: "0 15 4 * * *"
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
+      PG_IMAGE_TAG: 18.7-minimal-trixie
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)-18-trixie$
+      PGVECTOR_IMAGE_TAG: 0.8.7-202612071507-18-trixie
+  healthChecks:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      name: media-postgres
+      namespace: *namespace
+  healthCheckExprs:
+    - apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
+  prune: true
+  sourceRef:
+    kind: OCIRepository
+    name: flux-system
+  wait: false
+  interval: 1h
+  timeout: 30m
