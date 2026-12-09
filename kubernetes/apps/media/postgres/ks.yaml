@@ -28,10 +28,10 @@ spec:
       APP: media
       PG_STORAGE_SIZE: 20Gi
       # Silo's query load: it was OOM-killed at the 1Gi default on its own cluster.
-      PG_MEMORY_LIMIT: 3Gi
-      PG_MEMORY_REQUEST: 768Mi
-      PG_SHARED_BUFFERS: 512MB
-      PG_EFFECTIVE_CACHE_SIZE: 1536MB
+      PG_MEMORY_LIMIT: 4Gi
+      PG_MEMORY_REQUEST: 1Gi
+      PG_SHARED_BUFFERS: 768MB
+      PG_EFFECTIVE_CACHE_SIZE: 2GB
       PG_BACKUP_CRON: "0 15 4 * * *"
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
       PG_IMAGE_TAG: 18.7-minimal-trixie
