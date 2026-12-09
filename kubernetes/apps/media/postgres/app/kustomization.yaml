@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  # Archived to Garage. Add ../postgres-recovery once the first backup exists.
+  - ../../../../components/postgres
+patches:
+  - patch: |-
+      apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      metadata:
+        name: ${APP}-postgres
+      spec:
+        postgresql:
+          extensions:
+            # Silo's vector column. CNPG's own image, so the flat /lib + /share
+            # layout its defaults expect.
+            - name: pgvector
+              image:
+                reference: ghcr.io/cloudnative-pg/pgvector:${PGVECTOR_IMAGE_TAG}
