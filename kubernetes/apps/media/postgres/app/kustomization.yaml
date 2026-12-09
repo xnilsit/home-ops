@@ -13,6 +13,10 @@ patches:
         name: ${APP}-postgres
       spec:
         postgresql:
+          parameters:
+            # Silo and Miru alone hold ~35 at rest, and Silo opens more under load
+            # and while its replicas roll.
+            max_connections: "200"
           extensions:
             # Silo's vector column. CNPG's own image, so the flat /lib + /share
             # layout its defaults expect.
