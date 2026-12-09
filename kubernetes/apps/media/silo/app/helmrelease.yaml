@@ -75,7 +75,7 @@ spec:
               DATABASE_URL:
                 valueFrom:
                   secretKeyRef:
-                    name: silo-postgres-app
+                    name: silo-db
                     key: uri
               DRAGONFLY_PASSWORD:
                 valueFrom:

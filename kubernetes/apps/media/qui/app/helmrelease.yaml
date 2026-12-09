@@ -18,7 +18,7 @@ spec:
       qui:
         annotations:
           reloader.stakater.com/auto: "true"
-        # SQLite on an RWO volume.
+        # The /config volume is RWO.
         strategy: Recreate
         containers:
           app:
@@ -36,6 +36,13 @@ spec:
               QUI__METRICS_ENABLED: "true"
               QUI__METRICS_HOST: 0.0.0.0
               QUI__METRICS_PORT: &metricsPort 9074
+              # Postgres on media-postgres.
+              QUI__DATABASE_ENGINE: postgres
+              QUI__DATABASE_DSN:
+                valueFrom:
+                  secretKeyRef:
+                    name: qui-db
+                    key: uri
               TZ: ${TIMEZONE}
             envFrom:
               - secretRef:
