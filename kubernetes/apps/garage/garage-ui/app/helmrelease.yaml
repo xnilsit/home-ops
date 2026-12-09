@@ -47,6 +47,11 @@ spec:
         # carries bucket counts, request rates and sizes - no object data, no
         # keys - and the Service is not routed.
         metrics_public: true
+        # The chart enables a local admin/admin login by default and renders a
+        # Secret for it. authentik is the only way in; OIDC alone keeps the auth
+        # middleware enforcing.
+        admin:
+          enabled: false
         oidc:
           enabled: true
           provider_name: authentik
