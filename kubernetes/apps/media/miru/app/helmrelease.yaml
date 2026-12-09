@@ -10,150 +10,92 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 5.3.0
-      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+        # Released together with the image, so this tag is also the app version.
+        tag: 2.2.1
+      url: oci://ghcr.io/hononeko/charts/miru
   interval: 1h
   values:
-    controllers:
-      miru:
-        annotations:
-          reloader.stakater.com/auto: "true"
-        containers:
-          app:
-            image:
-              repository: registry.nilsit.de/ghcr.io/hononeko/miru
-              tag: 2.2.1@sha256:32cca428a9671a0b5ba27e90ad9cd00de49a869335a046ab2f85fa0efe2abd60
-            env:
-              MIRU_PORT: &port 8080
-              TZ: ${TIMEZONE}
-              DB_ENGINE: postgres
-              # require encrypts without verifying CNPG's self-signed serving cert.
-              DATABASE_URL: jdbc:postgresql://media-postgres-rw:5432/miru?sslmode=require
-              DATABASE_USER:
-                valueFrom:
-                  secretKeyRef:
-                    name: miru-db
-                    key: username
-              DATABASE_PASSWORD:
-                valueFrom:
-                  secretKeyRef:
-                    name: miru-db
-                    key: password
-              # Silo is added in Admin > Servers, with an API key created in
-              # Silo. Saved encrypted with MIRU_ENCRYPTION_KEY from miru-secret.
-              AUTH_MODE: oidc
-              OIDC_ISSUER_URL: ${AUTHENTIK_URL}/application/o/home-ops-miru/
-              OIDC_CLIENT_ID: home-ops-miru
-              OIDC_CLIENT_SECRET:
-                valueFrom:
-                  secretKeyRef:
-                    name: miru-oidc
-                    key: client-secret
-              OIDC_REDIRECT_URI: https://miru.${SECRET_DOMAIN}/api/v1/auth/oidc/callback
-              OIDC_POST_LOGOUT_REDIRECT_URI: https://miru.${SECRET_DOMAIN}/login
-              OIDC_DISPLAY_NAME: authentik
-              # authentik puts groups in the profile scope.
-              OIDC_SCOPES: openid profile email
-              # The same groups that get into Silo.
-              OIDC_ADMIN_GROUPS: silo-admin
-              OIDC_USER_GROUPS: silo
-              # Envoy is the only hop in front, so its X-Forwarded-For names the client.
-              MIRU_TRUST_PROXY_HEADERS: "true"
-              # Renovate does that.
-              UPDATE_CHECK_ENABLED: "false"
-              METRICS_ENABLED: "true"
-              METRICS_PORT: &metricsPort 9090
-              LOG_LEVEL: INFO
-            envFrom:
-              # AUTH_SESSION_SECRET, MIRU_ENCRYPTION_KEY
-              - secretRef:
-                  name: miru-secret
-            probes:
-              liveness:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /healthz
-                    port: *port
-                  periodSeconds: 30
-                  timeoutSeconds: 5
-                  failureThreshold: 5
-              readiness:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /readyz
-                    port: *port
-                  timeoutSeconds: 5
-                  failureThreshold: 3
-              # JVM start plus the Flyway migrations.
-              startup:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /healthz
-                    port: *port
-                  periodSeconds: 5
-                  failureThreshold: 60
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities: {drop: ["ALL"]}
-            resources:
-              requests:
-                cpu: 50m
-                memory: 384Mi
-              limits:
-                memory: 1Gi
-    defaultPodOptions:
-      securityContext:
-        runAsNonRoot: true
-        # The image's own user, which owns /data.
-        runAsUser: 10001
-        runAsGroup: 10001
-        fsGroup: 10001
-        fsGroupChangePolicy: OnRootMismatch
-        seccompProfile:
-          type: RuntimeDefault
-    service:
-      app:
-        ports:
-          http:
-            port: *port
-          metrics:
-            port: *metricsPort
-    serviceMonitor:
-      app:
-        endpoints:
-          - port: metrics
-    route:
-      app:
-        annotations:
-          gatus.home-operations.com/endpoint: |
-            path: /healthz
-        hostnames:
-          - "miru.${SECRET_DOMAIN}"
-        # Not behind components/oidc: Miru signs in through its own OIDC, and
-        # the PWA cannot follow a gateway redirect.
-        parentRefs:
-          - name: envoy-internal
-            namespace: network
-            sectionName: https
-        rules:
-          - backendRefs:
-              - identifier: app
-                port: *port
+    podAnnotations:
+      reloader.stakater.com/auto: "true"
+    image:
+      repository: registry.nilsit.de/ghcr.io/hononeko/miru
+      tag: 2.2.1
+      digest: sha256:32cca428a9671a0b5ba27e90ad9cd00de49a869335a046ab2f85fa0efe2abd60
+    # AUTH_SESSION_SECRET and MIRU_ENCRYPTION_KEY. The database and OIDC
+    # passwords come from their own Secrets through extraEnv below.
+    existingSecret: miru-secret
+    server:
+      # Envoy is the only hop in front, so its X-Forwarded-For names the client.
+      trustProxyHeaders: true
+    database:
+      engine: postgres
+      postgres:
+        # require encrypts without verifying CNPG's self-signed serving cert.
+        url: jdbc:postgresql://media-postgres-rw:5432/miru?sslmode=require
+        user: miru
+    auth:
+      mode: oidc
+      allowLocalLogin: false
+      oidc:
+        enabled: true
+        issuerUrl: ${AUTHENTIK_URL}/application/o/home-ops-miru/
+        clientId: home-ops-miru
+        redirectUri: https://miru.${SECRET_DOMAIN}/api/v1/auth/oidc/callback
+        postLogoutRedirectUri: https://miru.${SECRET_DOMAIN}/login
+        displayName: authentik
+        # authentik puts groups in the profile scope.
+        scopes: openid,profile,email
+        # The same groups that get into Silo.
+        adminGroups: silo-admin
+        userGroups: silo
+    # Silo is added in Admin > Servers with an API key created in Silo, and
+    # saved encrypted with MIRU_ENCRYPTION_KEY.
+    extraEnv:
+      - name: TZ
+        value: ${TIMEZONE}
+      - name: DATABASE_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: miru-db
+            key: password
+      - name: OIDC_CLIENT_SECRET
+        valueFrom:
+          secretKeyRef:
+            name: miru-oidc
+            key: client-secret
+    # Renovate does that.
+    updateCheck:
+      enabled: false
+    # Everything is in Postgres; /data only holds the artwork disk cache.
     persistence:
-      # The artwork disk cache; everything else is in Postgres.
-      data:
-        type: emptyDir
-        sizeLimit: 5Gi
-        globalMounts:
-          - path: /data
-      tmp:
-        type: emptyDir
-        globalMounts:
-          - path: /tmp
+      enabled: false
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+      grafanaOperator:
+        enabled: true
+        # The Grafana instance lives in observability.
+        allowCrossNamespaceImport: true
+        instanceSelector:
+          matchLabels:
+            dashboards: grafana
+    httpRoute:
+      enabled: true
+      annotations:
+        gatus.home-operations.com/endpoint: |
+          path: /healthz
+      # Not behind components/oidc: Miru signs in through its own OIDC, and
+      # the PWA cannot follow a gateway redirect.
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
+      hostnames:
+        - "miru.${SECRET_DOMAIN}"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 384Mi
+      limits:
+        memory: 1Gi
