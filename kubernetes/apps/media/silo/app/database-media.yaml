@@ -1,7 +1,7 @@
 ---
-# Silo's role and database on media-postgres, the shared cluster it is moving
-# to. Not components/postgres-database: its Database would be named `silo`,
-# which ./database.yaml still holds for silo-postgres until the cutover.
+# Silo's role and database on media-postgres. Not components/postgres-database:
+# the Database CR is `silo-media` because `silo` was held by the silo-postgres
+# one during the move, and renaming it now would only churn the CR.
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret

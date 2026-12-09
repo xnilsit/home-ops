@@ -5,10 +5,7 @@ kind: Kustomization
 components:
   # Dedicated Dragonfly (${APP}-dragonfly) for pub/sub, cache and Watch Party, snapshotted to Garage.
   - ../../../../components/dragonfly
-  # Archived to Garage.
-  - ../../../../components/postgres
 resources:
-  - ./database.yaml
   - ./database-media.yaml
   - ./objectbucketclaim.yaml
   - ./externalsecret-oidc.yaml
@@ -24,15 +21,3 @@ patches:
     target:
       group: dragonflydb.io
       kind: Dragonfly
-  - patch: |-
-      apiVersion: postgresql.cnpg.io/v1
-      kind: Cluster
-      metadata:
-        name: ${APP}-postgres
-      spec:
-        postgresql:
-          extensions:
-            # CNPG's own image, so the flat /lib + /share layout its defaults expect.
-            - name: pgvector
-              image:
-                reference: ghcr.io/cloudnative-pg/pgvector:${PGVECTOR_IMAGE_TAG}
