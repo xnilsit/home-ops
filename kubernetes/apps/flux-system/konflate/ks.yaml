@@ -10,7 +10,9 @@ spec:
   postBuild:
     substitute:
       APP: konflate
-      KOPIUR_CAPACITY: 5Gi
+      # konflate 0.7.0 never prunes its flate source cache (/var/cache/konflate/oci),
+      # which has grown ~500MB/day since the upgrade. Headroom until upstream GCs it.
+      KOPIUR_CAPACITY: 20Gi
       KOPIUR_PUID: "65532"
       KOPIUR_PGID: "65532"
   prune: true
