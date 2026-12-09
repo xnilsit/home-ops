@@ -20,7 +20,6 @@ spec:
     image:
       repository: registry.nilsit.de/ghcr.io/hononeko/miru
       tag: 2.2.1@sha256:32cca428a9671a0b5ba27e90ad9cd00de49a869335a046ab2f85fa0efe2abd60
-      digest: sha256:32cca428a9671a0b5ba27e90ad9cd00de49a869335a046ab2f85fa0efe2abd60
     # AUTH_SESSION_SECRET and MIRU_ENCRYPTION_KEY. The database and OIDC
     # passwords come from their own Secrets through extraEnv below.
     existingSecret: miru-secret
