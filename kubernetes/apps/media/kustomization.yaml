@@ -22,7 +22,7 @@ resources:
   - ./cleanrr/ks.yaml
   - ./brrpolice/ks.yaml
   - ./disc-remux/ks.yaml
-  # Exec and port-forward for the paseo agents.
+  # Exec, port-forward, and the workload operations for the paseo agents.
   - ./paseo-rbac.yaml
 components:
   - ../../flux/components/namespace

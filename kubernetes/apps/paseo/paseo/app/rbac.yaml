@@ -130,3 +130,49 @@ rules:
     verbs:
       - "get"
       - "create"
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/clusterrole-v1.json
+# Hands-on operations: pausing Flux, scaling a workload down and running a
+# one-off Job against its volume (e.g. a database migration). Grants nothing
+# alone: each namespace opts in with a RoleBinding to it.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: paseo-operate
+rules:
+  - apiGroups:
+      - kustomize.toolkit.fluxcd.io
+    resources:
+      - kustomizations
+    # suspend/resume and the reconcile.fluxcd.io/requestedAt annotation.
+    verbs:
+      - "patch"
+  - apiGroups:
+      - helm.toolkit.fluxcd.io
+    resources:
+      - helmreleases
+    verbs:
+      - "patch"
+  - apiGroups:
+      - apps
+    resources:
+      - deployments
+      - deployments/scale
+      - statefulsets
+      - statefulsets/scale
+    verbs:
+      - "patch"
+      - "update"
+  - apiGroups:
+      - batch
+    resources:
+      - jobs
+    verbs:
+      - "create"
+      - "delete"
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+    verbs:
+      - "delete"
