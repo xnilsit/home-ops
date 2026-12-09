@@ -18,7 +18,7 @@ spec:
       sonarr:
         annotations:
           reloader.stakater.com/auto: "true"
-        # SQLite on an RWO volume.
+        # The /config volume is RWO.
         strategy: Recreate
         initContainers:
           # Sonarr can only pick a root folder that already exists.
@@ -49,6 +49,20 @@ spec:
               SONARR__LOG__DBENABLED: "False"
               SONARR__LOG__LEVEL: info
               SONARR__SERVER__PORT: &port 8989
+              # Postgres on media-postgres; the log database stays off (LOG__DBENABLED).
+              SONARR__POSTGRES__HOST: media-postgres-rw
+              SONARR__POSTGRES__PORT: "5432"
+              SONARR__POSTGRES__MAINDB: sonarr
+              SONARR__POSTGRES__USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: sonarr-db
+                    key: username
+              SONARR__POSTGRES__PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: sonarr-db
+                    key: password
               TZ: ${TIMEZONE}
             envFrom:
               - secretRef:

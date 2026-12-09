@@ -18,7 +18,7 @@ spec:
       prowlarr:
         annotations:
           reloader.stakater.com/auto: "true"
-        # SQLite on an RWO volume.
+        # The /config volume is RWO.
         strategy: Recreate
         containers:
           app:
@@ -34,6 +34,20 @@ spec:
               PROWLARR__LOG__DBENABLED: "False"
               PROWLARR__LOG__LEVEL: info
               PROWLARR__SERVER__PORT: &port 9696
+              # Postgres on media-postgres; the log database stays off (LOG__DBENABLED).
+              PROWLARR__POSTGRES__HOST: media-postgres-rw
+              PROWLARR__POSTGRES__PORT: "5432"
+              PROWLARR__POSTGRES__MAINDB: prowlarr
+              PROWLARR__POSTGRES__USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: prowlarr-db
+                    key: username
+              PROWLARR__POSTGRES__PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: prowlarr-db
+                    key: password
               TZ: ${TIMEZONE}
             envFrom:
               - secretRef:

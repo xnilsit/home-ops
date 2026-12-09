@@ -18,7 +18,7 @@ spec:
       autobrr:
         annotations:
           reloader.stakater.com/auto: "true"
-        # SQLite on an RWO volume.
+        # The /config volume is RWO.
         strategy: Recreate
         containers:
           app:
@@ -41,6 +41,22 @@ spec:
               AUTOBRR__METRICS_PORT: &metricsPort 9074
               AUTOBRR__CHECK_FOR_UPDATES: "false"
               AUTOBRR__LOG_LEVEL: INFO
+              # Postgres on media-postgres.
+              AUTOBRR__DATABASE_TYPE: postgres
+              AUTOBRR__POSTGRES_HOST: media-postgres-rw
+              AUTOBRR__POSTGRES_PORT: "5432"
+              AUTOBRR__POSTGRES_DATABASE: autobrr
+              AUTOBRR__POSTGRES_SSLMODE: require
+              AUTOBRR__POSTGRES_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: autobrr-db
+                    key: username
+              AUTOBRR__POSTGRES_PASS:
+                valueFrom:
+                  secretKeyRef:
+                    name: autobrr-db
+                    key: password
               TZ: ${TIMEZONE}
             probes:
               liveness:

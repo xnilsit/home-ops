@@ -18,7 +18,7 @@ spec:
       bazarr:
         annotations:
           reloader.stakater.com/auto: "true"
-        # SQLite on an RWO volume.
+        # The /config volume is RWO.
         strategy: Recreate
         containers:
           app:
@@ -27,6 +27,23 @@ spec:
               tag: 1.6.2@sha256:6c40dfa683f767d28d1dc502837ed0a5a57682a84231f03e704e2b3f61b25a46
             env:
               BAZARR__PORT: &port 6767
+              # Postgres on media-postgres.
+              POSTGRES_ENABLED: "true"
+              POSTGRES_HOST: media-postgres-rw
+              POSTGRES_PORT: "5432"
+              POSTGRES_DATABASE: bazarr
+              POSTGRES_USERNAME:
+                valueFrom:
+                  secretKeyRef:
+                    name: bazarr-db
+                    key: username
+              POSTGRES_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: bazarr-db
+                    key: password
+              # libpq otherwise looks for a client cert under the read-only home.
+              PGSSLCERT: /tmp/postgresql.crt
               TZ: ${TIMEZONE}
               # Silo's arr-webhook autoscan URL, called by /scripts/silo-notify.py
               # after each subtitle download.
