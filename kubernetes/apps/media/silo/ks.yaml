@@ -12,7 +12,7 @@ spec:
       app.kubernetes.io/name: *app
   path: ./kubernetes/apps/media/silo/app
   dependsOn:
-    # The Cluster its new role and database go on
+    # The Cluster its role and database go on
     - name: media-postgres
       namespace: flux-system
     # Mints the role password
@@ -39,10 +39,7 @@ spec:
     # Owns the store the snapshot credentials are pulled through
     - name: external-secrets-stores-garage
       namespace: flux-system
-    # The Cluster references the barman plugin
-    - name: barman-cloud-plugin
-      namespace: flux-system
-    # Backup bucket and key for the Cluster, and the Dragonfly snapshot credentials
+    # The Dragonfly snapshot bucket and credentials
     - name: garage
       namespace: flux-system
     - name: dragonfly-operator
@@ -60,17 +57,10 @@ spec:
     substitute:
       APP: *app
       DRAGONFLY_REPLICAS: "2"
-      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-      PG_IMAGE_TAG: 18.7-minimal-trixie
-      # OOM-killed at the 1Gi default under Silo's heavy query load.
-      PG_MEMORY_LIMIT: 2Gi
-      PG_MEMORY_REQUEST: 512Mi
-      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)-18-trixie$
-      PGVECTOR_IMAGE_TAG: 0.8.7-202612071507-18-trixie
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
-      kind: Cluster
-      name: silo-postgres
+      kind: Database
+      name: silo-media
       namespace: media
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
@@ -81,10 +71,6 @@ spec:
       name: *app
       namespace: media
   healthCheckExprs:
-    - apiVersion: postgresql.cnpg.io/v1
-      kind: Cluster
-      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
-      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
       current: has(status.phase) && status.phase in ['Ready', 'ready']
