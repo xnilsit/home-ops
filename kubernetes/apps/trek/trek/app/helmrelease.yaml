@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 5.3.0
+        tag: 5.4.0
       # app-template, not the upstream trek chart: that one is a plain HTTP Helm
       # repo, renders an Ingress rather than an HTTPRoute, and ships no probes or
       # securityContext.
