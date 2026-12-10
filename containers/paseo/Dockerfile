@@ -7,7 +7,7 @@ ARG BASE=ghcr.io/getpaseo/paseo:0.20.3@sha256:209528e2e725895c05de3948cc78e517f2
 FROM ${BASE} AS nvim
 
 # renovate: datasource=github-releases depName=neovim/neovim
-ARG NEOVIM_VERSION=v0.12.7
+ARG NEOVIM_VERSION=v0.13.0
 
 USER root
 
