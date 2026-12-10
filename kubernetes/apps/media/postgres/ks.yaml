@@ -36,7 +36,7 @@ spec:
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
       PG_IMAGE_TAG: 18.7-minimal-trixie
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)-18-trixie$
-      PGVECTOR_IMAGE_TAG: 0.8.7-202612071507-18-trixie
+      PGVECTOR_IMAGE_TAG: 0.8.7-202612101312-18-trixie
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
