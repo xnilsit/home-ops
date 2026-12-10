@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: v1.8.0
+        tag: v1.9.0
       url: oci://ghcr.io/dragonflydb/dragonfly-operator/helm/dragonfly-operator
   interval: 1h
   values:
