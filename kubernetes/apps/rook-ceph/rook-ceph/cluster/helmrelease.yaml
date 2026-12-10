@@ -146,6 +146,16 @@ spec:
           # took every hdd0 PG inactive. Defaults are 64 files / 0.5 ops per PG.
           mds_max_purge_files: "8" # quote
           mds_max_purge_ops_per_pg: "0.1" # quote
+        osd:
+          # The startup bench lands its 4KiB writes in the NVMe WAL, so the HDD
+          # OSDs measure 480-570 IOPS around the 500 cutoff: some stored a bench
+          # value, others fell back to the 315 default. Pin them all instead.
+          # An OSD only benches while this equals the built-in default, so it
+          # must not be 315; the flash OSDs (and the non-rotational USB PM863s)
+          # keep benching. The per-OSD values the bench had stored override
+          # this and were removed by hand with
+          # ceph config rm osd.N osd_mclock_max_capacity_iops_hdd.
+          osd_mclock_max_capacity_iops_hdd: "300" # quote
         mgr:
           log_max_recent: "100"
           # Umbrella's MgrMapCache never frees an invalidated entry, so every
