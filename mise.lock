@@ -238,50 +238,50 @@ url_api = "https://api.github.com/repos/cli/cli/releases/assets/829691011"
 provenance = "github-attestations"
 
 [[tools."github:nklmilojevic/sofka"]]
-version = "v0.42.2"
+version = "0.44.1"
 backend = "github:nklmilojevic/sofka"
-specifiers = ["v0.42.2"]
+specifiers = ["v0.44.1"]
 
 [tools."github:nklmilojevic/sofka"."platforms.linux-arm64"]
-checksum = "sha256:b5ee6708bbd9af7e57a98c617ae95f8add40fbb8db26ab38ff0f20becf273a23"
-url = "https://github.com/nklmilojevic/sofka/releases/download/v0.42.2/sofka-v0.42.2-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/845979273"
+checksum = "sha256:8ada1894d18e9f971d431641befbd312ffacc4c506638aad5d7e620d7f02d245"
+url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/856465946"
 provenance = "github-attestations"
 
 [tools."github:nklmilojevic/sofka"."platforms.linux-arm64-musl"]
-checksum = "sha256:e861a6a7f0d9391e040f04d15254fcf15390c657862d615a141f65bc3000e8cb"
-url = "https://github.com/nklmilojevic/sofka/releases/download/v0.42.2/sofka-v0.42.2-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/845979271"
+checksum = "sha256:4c1c7fbec3446ea4a21fbbcd405307b4bbbcf03c1e9985c283fb9ed34b531c66"
+url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/856465942"
 provenance = "github-attestations"
 
 [tools."github:nklmilojevic/sofka"."platforms.linux-x64"]
-checksum = "sha256:a7fb33b79586da03679c8e5e61a57a56f704532ef9648e084f4962e21c90a4fa"
-url = "https://github.com/nklmilojevic/sofka/releases/download/v0.42.2/sofka-v0.42.2-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/845979270"
+checksum = "sha256:d23368c4f8086d547cf6419e4eb909dfeac15ad3f1a97a1a33864ca08acf307b"
+url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/856465940"
 provenance = "github-attestations"
 
 [tools."github:nklmilojevic/sofka"."platforms.linux-x64-musl"]
-checksum = "sha256:1ba6074024435bea72134b986f9a61c1f715ff96bf8c717345cc1de0866ebbc3"
-url = "https://github.com/nklmilojevic/sofka/releases/download/v0.42.2/sofka-v0.42.2-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/845979399"
+checksum = "sha256:7ed143aa4c32556a90e9e4f5838e322eb51f3313c42d69ef02346a726104fc7b"
+url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/856466066"
 provenance = "github-attestations"
 
 [tools."github:nklmilojevic/sofka"."platforms.macos-arm64"]
-checksum = "sha256:aeedaa6fbfe8dd9b72452d0325ae4cffe0026f5ab0e79512e7805bd1219f70bd"
-url = "https://github.com/nklmilojevic/sofka/releases/download/v0.42.2/sofka-v0.42.2-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/845979274"
+checksum = "sha256:c41f2e055b7cc9cd2e19480d62cbbadd6f6268f24561f29a78cc9e5a35ce41c5"
+url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/856465939"
 provenance = "github-attestations"
 
 [tools."github:nklmilojevic/sofka"."platforms.macos-x64"]
-checksum = "sha256:2378ebce67aa45a73453d2626f501a35522c3539fb5e71834d23a369373fcb90"
-url = "https://github.com/nklmilojevic/sofka/releases/download/v0.42.2/sofka-v0.42.2-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/845979272"
+checksum = "sha256:b06add501a8aab672175c7ba1aa0e21c5a6fe9ed0175526afb5660973270cc86"
+url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/856465937"
 provenance = "github-attestations"
 
 [tools."github:nklmilojevic/sofka"."platforms.windows-x64"]
-checksum = "sha256:5246839c89746964c46de059ab3da7900e03ba671dcac16d55fd31e4c908cc4f"
-url = "https://github.com/nklmilojevic/sofka/releases/download/v0.42.2/sofka-v0.42.2-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/845979402"
+checksum = "sha256:48bdc8f648686bcc63ca49efc3317a3418a1a1a23ff023c55eda8dbc7362d0f8"
+url = "https://github.com/nklmilojevic/sofka/releases/download/v0.44.1/sofka-v0.44.1-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/nklmilojevic/sofka/releases/assets/856466091"
 provenance = "github-attestations"
 
 [[tools."github:postfinance/topf"]]
