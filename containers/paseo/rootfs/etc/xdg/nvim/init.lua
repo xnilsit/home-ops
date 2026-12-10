@@ -307,7 +307,7 @@ local tools = {
   -- renovate: datasource=github-releases depName=artempyanykh/marksman versioning=loose
   { 'marksman', version = '2026-02-08' },
   -- renovate: datasource=github-releases depName=astral-sh/ruff
-  { 'ruff', version = '0.17.6' },
+  { 'ruff', version = '0.17.7' },
   -- renovate: datasource=npm depName=typescript-language-server
   { 'typescript-language-server', version = '6.1.0' },
   -- renovate: datasource=github-releases depName=tekumara/typos-vscode
@@ -337,7 +337,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/NMAC427/guess-indent.nvim branch=main
   ['nmac427/guess-indent.nvim'] = { commit = '84a4987ff36798c2fc1169cbaff67960aed9776f' },
   -- renovate: datasource=git-refs depName=https://github.com/lewis6991/gitsigns.nvim branch=main
-  ['lewis6991/gitsigns.nvim'] = { commit = 'c932f605baf74156ecfd2f6de4e498cdb815e310' },
+  ['lewis6991/gitsigns.nvim'] = { commit = '18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
@@ -347,7 +347,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
   ['nvim-lua/plenary.nvim'] = { commit = '74b06c6c75e4eeb3108ec01852001636d85a932b' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-mini/mini.nvim branch=main
-  ['nvim-mini/mini.nvim'] = { commit = '040748f045a874174257a79a5cb3ac3e4d74e3bf' },
+  ['nvim-mini/mini.nvim'] = { commit = '76b6d4f51eaa6c0ff9c6ca3e4495076f2cf98316' },
   -- renovate: datasource=github-tags depName=lukas-reineke/indent-blankline.nvim
   ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.1' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason.nvim branch=main
@@ -401,7 +401,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/j-hui/fidget.nvim branch=main
   ['j-hui/fidget.nvim'] = { commit = '9e0201673e08e997e7cf52afca5565c70bd117f3' },
   -- renovate: datasource=git-refs depName=https://github.com/stevearc/conform.nvim branch=master
-  ['stevearc/conform.nvim'] = { commit = '3b3a6a296e1bb25ae31d7f41db53be7913a3ed82' },
+  ['stevearc/conform.nvim'] = { commit = 'a4938f667f36de219b97becb363c6d2296150ef2' },
   -- renovate: datasource=git-refs depName=https://github.com/numToStr/Comment.nvim branch=master
   ['numToStr/Comment.nvim'] = { commit = 'e30b7f2008e52442154b66f7c519bfd2f1e32acb' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/trouble.nvim branch=main
