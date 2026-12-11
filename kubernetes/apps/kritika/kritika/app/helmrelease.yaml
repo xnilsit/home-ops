@@ -49,9 +49,12 @@ spec:
           # EUR per million tokens; the API reports no cost.
           pricing:
             zai-org/GLM-5.3-Flash: {input: 0.1, output: 0.4, cacheRead: 0.025}
-            BAAI/bge-m3: {input: 0.01}
+        # Embeddings only: kritika always sends `dimensions`, which Hetzner's BGE M3 refuses.
+        openrouter:
+          type: openrouter
+          apiKey: {env: OPENROUTER_API_KEY}
       embedding:
-        model: hetzner/BAAI/bge-m3
+        model: openrouter/qwen/qwen3-embedding-8b
         dims: 1024
       review:
         model: hetzner/zai-org/GLM-5.3-Flash
