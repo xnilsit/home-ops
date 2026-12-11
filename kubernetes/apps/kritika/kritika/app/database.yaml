@@ -9,6 +9,10 @@ spec:
   owner: ${APP}
   cluster:
     name: ${APP}-postgres
+  # PUBLIC has no CONNECT here; kritika's migrations grant kritika_app the rest.
+  permissions:
+    connect:
+      - name: kritika_app
   # Created by the operator as superuser, so the owner role never needs it.
   extensions:
     - name: vector
