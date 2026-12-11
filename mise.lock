@@ -787,7 +787,7 @@ url_api = "https://api.github.com/repos/pypa/pipx/releases/assets/862159134"
 version = "2.9.2"
 backend = "pipx:makejinja"
 specifiers = ["2.9.2"]
-uv = { path = ".mise/locks/pipx-makejinja/2.9.2", digest = "sha256:69565b515cf11e8e44b4d4fa4713fb6332f1b94ccefef508c07ae7e957982eac" }
+uv = { path = ".mise/locks/pipx-makejinja/2.9.2", digest = "sha256:4aef85348d40382058e0e1a0301c2cc5c4127c788b2ac8e534053a31c818ab63" }
 
 [[tools.popeye]]
 version = "0.22.1"
