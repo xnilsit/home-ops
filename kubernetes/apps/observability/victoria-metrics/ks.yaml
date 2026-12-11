@@ -18,7 +18,7 @@ spec:
     substitute:
       # The vmsingle TSDB volume, not the whole stack - fullnameOverride: vmetrics
       APP: vmetrics
-      KOPIUR_CAPACITY: 50Gi
+      KOPIUR_CAPACITY: 60Gi
       # useStrictSecurity runs vmsingle as nobody
       KOPIUR_PUID: "65534"
       KOPIUR_PGID: "65534"
