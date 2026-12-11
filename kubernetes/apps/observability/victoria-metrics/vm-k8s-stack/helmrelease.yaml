@@ -268,7 +268,9 @@ spec:
                 - action: drop
                   sourceLabels:
                     - "__name__"
-                  regex: (apiserver_request_duration_seconds|apiserver_request_body_size_bytes|apiserver_response_sizes|apiserver_watch_events_sizes|apiserver_watch_list_duration_seconds|apiserver_watch_cache_read_wait_seconds|apiserver_admission_controller_admission_duration_seconds|etcd_request_duration_seconds)_bucket
+                  regex: (apiserver_request_duration_seconds|apiserver_request_body_size_bytes|apiserver_response_sizes|apiserver_watch_events_sizes|apiserver_watch_list_duration_seconds|apiserver_watch_cache_read_wait_seconds|apiserver_admission_controller_admission_duration_seconds|apiserver_admission_webhook_admission_duration_seconds|apiserver_watch_events_dispatch_duration_seconds|apiserver_storage_list_duration_seconds|apiserver_watch_cache_initialization_duration_seconds|informer_processing_latency_seconds|etcd_request_duration_seconds)_bucket
+                  # apiserver_request_sli_duration_seconds_bucket stays: the
+                  # availability/burnrate rules and the apiserver dashboard read it.
 
     kubeControllerManager:
       enabled: true
