@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.16.6
+        tag: 0.16.7
       url: oci://ghcr.io/zariel/charts/brrpolice
   interval: 1h
   values:
