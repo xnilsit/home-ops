@@ -49,10 +49,7 @@ spec:
           # EUR per million tokens; the API reports no cost.
           pricing:
             zai-org/GLM-5.3-Flash: {input: 0.1, output: 0.4, cacheRead: 0.025}
-            BAAI/bge-m3: {input: 0.01}
-      embedding:
-        model: hetzner/BAAI/bge-m3
-        dims: 1024
+      # No embedding: kritika always sends `dimensions`, which Hetzner's BGE M3 refuses.
       review:
         model: hetzner/zai-org/GLM-5.3-Flash
         # GLM 5.3 Flash takes low, high or max, and defaults to max.
