@@ -45,7 +45,7 @@ ARG KUBECTL_VERSION=v1.37.4
 # renovate: datasource=github-releases depName=fluxcd/flux2
 ARG FLUX_VERSION=v2.10.2
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=v2.106.1
+ARG GH_VERSION=v2.107.0
 # renovate: datasource=github-releases depName=jdx/mise
 ARG MISE_VERSION=v2026.12.6
 # renovate: datasource=npm depName=@opencode/cli
@@ -60,7 +60,7 @@ ARG SIMPLE_ENGLISH_COMMIT=300432a9e4c473229a7049ab61b8ca2522d9214c
 # renovate: datasource=github-releases depName=helm/helm
 ARG HELM_VERSION=v4.3.3
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh branch=master
-ARG OHMYZSH_COMMIT=ee24ce51c7b898718ec5a250ce48f5a88ed01568
+ARG OHMYZSH_COMMIT=8e3f188f0163b652e8c899bc47aae5ba66cfce45
 # renovate: datasource=git-refs depName=https://github.com/djui/alias-tips branch=master
 ARG ALIAS_TIPS_COMMIT=41cb143ccc3b8cc444bf20257276cb43275f65c4
 
