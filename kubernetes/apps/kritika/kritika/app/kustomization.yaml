@@ -1,0 +1,38 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  # Archived to Garage.
+  - ../../../../components/postgres
+resources:
+  # Must precede the DatabaseRole, which cannot create a role without its password.
+  - ./externalsecret-db.yaml
+  - ./databaserole.yaml
+  - ./database.yaml
+  - ./externalsecret-admin.yaml
+  - ./externalsecret-oidc.yaml
+  - ./secret.sops.yaml
+  - ./helmrelease.yaml
+patches:
+  # vchord needs pgvector's `vector` type, and must be preloaded.
+  - patch: |-
+      apiVersion: postgresql.cnpg.io/v1
+      kind: Cluster
+      metadata:
+        name: ${APP}-postgres
+      spec:
+        postgresql:
+          shared_preload_libraries:
+            - "vchord.so"
+          extensions:
+            - name: pgvector
+              image:
+                reference: ghcr.io/cloudnative-pg/pgvector:${PGVECTOR_IMAGE_TAG}
+            - name: vchord
+              image:
+                reference: ghcr.io/tensorchord/vchord-scratch:${VCHORD_IMAGE_TAG}
+              dynamic_library_path:
+                - /usr/lib/postgresql/18/lib
+              extension_control_path:
+                - /usr/share/postgresql/18/

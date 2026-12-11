@@ -1,0 +1,133 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kritika
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.0.132
+      url: oci://ghcr.io/home-operations/charts/kritika
+  interval: 1h
+  values:
+    deploymentAnnotations:
+      reloader.stakater.com/auto: "true"
+    config:
+      webUrl: https://kritika.${SECRET_DOMAIN}
+      auth:
+        admin:
+          password: {env: ADMIN_PASSWORD}
+        oidc:
+          name: authentik
+          issuer: ${AUTHENTIK_URL}/application/o/home-ops-kritika/
+          clientId: {env: OIDC_CLIENT_ID}
+          clientSecret: {env: OIDC_CLIENT_SECRET}
+          scopes:
+            - openid
+            - email
+            - profile
+          rolesClaim: groups
+          roleMappingExpr: '"home-ops" in roles ? "admin" : ""'
+      apps:
+        # Webhook path /hooks/github.
+        github:
+          accounts:
+            - xnilsit
+          clientId: {env: GITHUB_APP_CLIENT_ID}
+          privateKey: {env: GITHUB_APP_PRIVATE_KEY}
+          webhookSecret: {env: GITHUB_APP_WEBHOOK_SECRET}
+      providers:
+        hetzner:
+          type: openai
+          baseUrl: https://inference.hetzner.com/v1
+          apiKey: {env: HETZNER_INFERENCE_TOKEN}
+          retries: 2
+          # EUR per million tokens; the API reports no cost.
+          pricing:
+            zai-org/GLM-5.3-Flash: {input: 0.1, output: 0.4, cacheRead: 0.025}
+            BAAI/bge-m3: {input: 0.01}
+      embedding:
+        model: hetzner/BAAI/bge-m3
+        dims: 1024
+      review:
+        model: hetzner/zai-org/GLM-5.3-Flash
+        # GLM 5.3 Flash takes low, high or max, and defaults to max.
+        effort: high
+      trigger:
+        # A burst of Renovate rebases gets one review.
+        settle: 2m
+        include:
+          - name: own
+            expr: pr.author == "xnilsit"
+          # Renovate writes this line into every PR body it will merge itself.
+          - name: renovate-manual
+            expr: 'pr.bot && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")'
+        exclude:
+          - name: draft
+            expr: pr.draft
+    envFrom:
+      # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET, HETZNER_INFERENCE_TOKEN
+      - secretRef:
+          name: kritika-secret
+      # ADMIN_PASSWORD
+      - secretRef:
+          name: kritika-admin
+    env:
+      OIDC_CLIENT_ID:
+        valueFrom:
+          secretKeyRef: {name: &oidcSecret kritika-oidc, key: client-id}
+      OIDC_CLIENT_SECRET:
+        valueFrom:
+          secretKeyRef: {name: *oidcSecret, key: client-secret}
+    database:
+      # CNPG's own secret for the initdb owner, which runs migrations.
+      owner:
+        existingSecret: kritika-postgres-app
+      app:
+        existingSecret: kritika-app-db
+        role: kritika_app
+    runner:
+      podTemplate:
+        spec:
+          # Runners parse untrusted repository content and run what the model asks.
+          runtimeClassName: gvisor
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 2Gi
+    networkPolicy:
+      postgres:
+        podSelector:
+          cnpg.io/cluster: kritika-postgres
+    httpRoute:
+      enabled: true
+      # Public for GitHub's webhooks; the dashboard signs in through authentik.
+      parentRefs:
+        - name: envoy-external
+          namespace: network
+          sectionName: https
+      hostnames:
+        - "kritika.${SECRET_DOMAIN}"
+    resources:
+      requests:
+        cpu: 50m
+        memory: 256Mi
+      limits:
+        memory: 1Gi
+    monitoring:
+      serviceMonitor:
+        enabled: true
+      prometheusRule:
+        enabled: true
+      dashboards:
+        enabled: true
+        grafanaOperator:
+          enabled: true
+          matchLabels:
+            dashboards: grafana

@@ -1,0 +1,16 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: ${APP}-app
+spec:
+  # kritika's row-level-security role: must own nothing, so not the initdb owner.
+  cluster:
+    name: ${APP}-postgres
+  name: kritika_app
+  ensure: present
+  login: true
+  passwordSecret:
+    name: ${APP}-app-db
+  databaseRoleReclaimPolicy: retain
