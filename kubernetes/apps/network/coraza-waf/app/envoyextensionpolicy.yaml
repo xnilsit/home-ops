@@ -56,8 +56,8 @@ spec:
             SecRule REMOTE_ADDR "@ipMatch 192.168.0.0/23,fd2e:9a41:6b8c:1::/64"
             "id:10001,phase:1,pass,nolog,ctl:ruleEngine=Off,skipAfter:END-LAN-EXEMPT"
 
-          # Exempts GitHub's webhook senders on the two receiver hosts only.
-          # Both receivers verify an HMAC signature of their own.
+          # Exempts GitHub's webhook senders on the receiver hosts only.
+          # Each receiver verifies an HMAC signature of its own.
           # The list is the `hooks` array of https://api.github.com/meta.
           # ctl goes on the last rule of the chain: coraza runs a starter's
           # non-disruptive actions on the starter's own match.
@@ -66,7 +66,7 @@ spec:
             SecRule REMOTE_ADDR "@ipMatch 9.234.106.48/28,9.234.98.160/28,9.234.98.176/28,192.30.252.0/22,185.199.108.0/22,140.82.112.0/20,143.55.64.0/20,2a0a:a440::/29,2606:50c0::/32"
             "id:10003,phase:1,pass,nolog,chain,skipAfter:END-LAN-EXEMPT"
           - >-
-            SecRule REQUEST_HEADERS:Host "@rx ^(?:konflate|flux-webhook)\.${SECRET_DOMAIN_REGEX}(?::\d+)?$"
+            SecRule REQUEST_HEADERS:Host "@rx ^(?:konflate|flux-webhook|kritika)\.${SECRET_DOMAIN_REGEX}(?::\d+)?$"
             "t:none,ctl:ruleEngine=Off"
 
           # Exempts in-cluster pods on the registry host, for the CI image
