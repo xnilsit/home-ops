@@ -106,8 +106,11 @@ locals {
       hostnames    = ["kritika.${var.domain}"]
       icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/github.svg"
       # Also what kritika's roleMappingExpr maps to admin.
-      groups           = ["home-ops"]
-      gateway_callback = false
+      groups = ["home-ops"]
+      # kritika takes preferred_username, name and email from the id token
+      # alone; only the roles claim also reads userinfo.
+      include_claims_in_id_token = true
+      gateway_callback           = false
       extra_redirect_uris = [
         "https://kritika.${var.domain}/auth/callback/oidc",
       ]
