@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: ${APP}
+spec:
+  name: ${APP}
+  owner: ${APP}
+  cluster:
+    name: ${APP}-postgres
+  # Created by the operator as superuser, so the owner role never needs it.
+  extensions:
+    - name: vector
+      ensure: present
+    - name: vchord
+      ensure: present

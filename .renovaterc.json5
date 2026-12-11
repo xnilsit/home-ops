@@ -371,6 +371,11 @@
       automerge: false,
     },
     {
+      description: "Never auto-merge kritika, 0ver releases can change its configuration",
+      matchPackageNames: ["/home-operations/charts/kritika/"],
+      automerge: false,
+    },
+    {
       description: "Never auto-merge the authentik provider, it writes to a shared authentik and needs `tofu providers lock` plus a plan",
       matchDatasources: ["terraform-provider"],
       matchPackageNames: ["goauthentik/authentik"],

@@ -99,6 +99,20 @@ locals {
       ]
     }
 
+    # No components/oidc: GitHub posts webhooks to the same host.
+    kritika = {
+      display_name = "kritika"
+      description  = "AI pull request reviews."
+      hostnames    = ["kritika.${var.domain}"]
+      icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/github.svg"
+      # Also what kritika's roleMappingExpr maps to admin.
+      groups           = ["home-ops"]
+      gateway_callback = false
+      extra_redirect_uris = [
+        "https://kritika.${var.domain}/auth/callback/oidc",
+      ]
+    }
+
     # No components/oidc: the TV and Jellyfin-compatible apps cannot follow a
     # gateway redirect, so Silo signs in through its OIDC plugin.
     silo = {
