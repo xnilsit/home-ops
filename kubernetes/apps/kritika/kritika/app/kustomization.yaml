@@ -10,7 +10,6 @@ resources:
   - ./externalsecret-db.yaml
   - ./databaserole.yaml
   - ./database.yaml
-  - ./externalsecret-admin.yaml
   - ./externalsecret-oidc.yaml
   - ./secret.sops.yaml
   - ./helmrelease.yaml

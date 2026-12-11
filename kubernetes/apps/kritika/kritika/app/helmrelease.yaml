@@ -19,8 +19,7 @@ spec:
     config:
       webUrl: https://kritika.${SECRET_DOMAIN}
       auth:
-        admin:
-          password: {env: ADMIN_PASSWORD}
+        # No admin password, so no password form: authentik is the only way in.
         oidc:
           name: authentik
           issuer: ${AUTHENTIK_URL}/application/o/home-ops-kritika/
@@ -73,9 +72,6 @@ spec:
       # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET, HETZNER_INFERENCE_TOKEN
       - secretRef:
           name: kritika-secret
-      # ADMIN_PASSWORD
-      - secretRef:
-          name: kritika-admin
     env:
       OIDC_CLIENT_ID:
         valueFrom:
