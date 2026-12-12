@@ -11,7 +11,7 @@ spec:
       interval: 15m
       ref:
         # Released together with the image, so this tag is also the app version.
-        tag: 2.2.1
+        tag: 2.3.0
       url: oci://ghcr.io/hononeko/charts/miru
   interval: 1h
   values:
