@@ -176,3 +176,43 @@ rules:
       - pods
     verbs:
       - "delete"
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/role-rbac-v1.json
+# kubectl debug node/<name> --profile=sysadmin, for host-level debugging
+# (dmesg, /host/dev, /host/var/log). PodSecurity admission is off, so pod
+# create here is root on any node: scoped to the paseo namespace only.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: paseo-node-debug
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - pods
+    verbs:
+      - "create"
+      - "delete"
+  - apiGroups:
+      - ""
+    resources:
+      - pods/attach
+      - pods/exec
+    # get for the WebSocket transport, create for SPDY.
+    verbs:
+      - "get"
+      - "create"
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/rolebinding-rbac-v1.json
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: paseo-node-debug
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: paseo-node-debug
+subjects:
+  - kind: ServiceAccount
+    name: paseo
+    namespace: paseo
