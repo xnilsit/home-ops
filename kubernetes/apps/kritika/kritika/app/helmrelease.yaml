@@ -71,6 +71,8 @@ spec:
         exclude:
           - name: draft
             expr: pr.draft
+          - name: silo-image
+            expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
     envFrom:
       # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET, HETZNER_INFERENCE_TOKEN
       - secretRef:
