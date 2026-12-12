@@ -285,6 +285,12 @@
       allowedVersions: "<4",
     },
     {
+      description: "lk-jwt-service 0.11 only runs as an appservice and checks room membership through MSC4502 /is_joined on the homeserver, which continuwuity does not implement",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["/element-hq/lk-jwt-service$/"],
+      allowedVersions: "<0.11",
+    },
+    {
       description: "PostgreSQL majors are a planned per-cluster pg_upgrade: the timescaledb, pgvector and vchord images are built per major, and vaultwarden-postgres replicates rra.team, which has to move first",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
