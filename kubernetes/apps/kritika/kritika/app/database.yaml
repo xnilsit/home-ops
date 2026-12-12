@@ -16,6 +16,8 @@ spec:
   # Created by the operator as superuser, so the owner role never needs it.
   extensions:
     - name: vector
+      # Renovate keeps this with PGVECTOR_IMAGE_TAG; see .renovaterc.json5.
+      version: "1.0.0"
       ensure: present
     - name: vchord
       ensure: present

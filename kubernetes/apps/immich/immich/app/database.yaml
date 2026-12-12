@@ -12,6 +12,8 @@ spec:
   extensions:
     # Order matters only for vchord, which needs pgvector's `vector` type.
     - name: vector
+      # Renovate keeps this with PGVECTOR_IMAGE_TAG; see .renovaterc.json5.
+      version: "1.0.0"
     - name: vchord
     # earthdistance's dependency; both ship with the operand image.
     - name: cube

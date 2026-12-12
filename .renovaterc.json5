@@ -47,6 +47,18 @@
       versioningTemplate: "{{{versioning}}}",
     },
     {
+      description: "pgvector extension version in CNPG Database CRs, looked up as the extension image so it lands in the same PR as PGVECTOR_IMAGE_TAG. CNPG only runs ALTER EXTENSION ... UPDATE when the version changes",
+      customType: "regex",
+      managerFilePatterns: ["/kubernetes/apps/.+/database[^/]*\\.yaml$/"],
+      matchStrings: [
+        "- name: vector\\n(\\s*#[^\\n]*\\n)*\\s+version: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\"",
+      ],
+      depNameTemplate: "ghcr.io/cloudnative-pg/pgvector",
+      datasourceTemplate: "docker",
+      versioningTemplate: "semver",
+      extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-\\d+-18-trixie$",
+    },
+    {
       description: "Commit pins annotated with the branch they track, which the preset's annotation regex does not match",
       customType: "regex",
       managerFilePatterns: ["/(^|/)Dockerfile$/", "/containers/paseo/rootfs/etc/xdg/nvim/init\\.lua$/"],
