@@ -29,6 +29,8 @@ AV1_PRESET=${AV1_PRESET:-4}
 AV1_CRF=${AV1_CRF:-23}
 # Grain synthesis for live action; animation gets none.
 AV1_FILM_GRAIN=${AV1_FILM_GRAIN:-8}
+# Threads for x265 and SVT-AV1; defaults to every core the node has.
+ENCODER_THREADS=${ENCODER_THREADS:-$(nproc)}
 GROUP=HomeEnc
 FAILED_SUFFIX=.reencode-failed
 
@@ -138,7 +140,7 @@ encode_hevc() {
     local dv_profile md cll rc frames rpu_frames
     local -a x265=(--input - --y4m --output "$WORK/video.hevc" --no-progress
         --preset "$X265_PRESET" --crf "$X265_CRF" --output-depth 10 --profile main10
-        --no-sao --aq-mode 3 --range limited)
+        --no-sao --aq-mode 3 --range limited --pools "$ENCODER_THREADS")
     [ "$PRIM" = null ] || x265+=(--colorprim "$PRIM")
     [ "$TRC" = null ] || x265+=(--transfer "$TRC")
     [ "$MATRIX" = null ] || x265+=(--colormatrix "$MATRIX")
@@ -215,7 +217,7 @@ encode_av1() {
     progress_logger "$WORK/progress" "$DURATION" &
     rc=0
     nice -n 10 ffmpeg -nostdin -v error -progress "$WORK/progress" -stats_period 30 -i "$SRC" -map 0:V:0 \
-        -map_metadata -1 -map_chapters -1 -fps_mode passthrough \
+        -threads "$ENCODER_THREADS" -map_metadata -1 -map_chapters -1 -fps_mode passthrough \
         "${color[@]}" -c:v libsvtav1 -preset "$AV1_PRESET" -crf "$AV1_CRF" -pix_fmt yuv420p10le \
         -svtav1-params "tune=0:film-grain=$grain" "$WORK/video.mkv" 2>>"$WORK/error.log" || rc=$?
     kill $! 2>/dev/null || true
