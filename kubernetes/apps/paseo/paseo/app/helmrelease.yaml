@@ -28,7 +28,7 @@ spec:
             image:
               repository: registry.nilsit.de/nilsit.de/paseo
               # Rebuilt under the same tag by .github/workflows/paseo-image.yaml, the digest selects the build.
-              tag: 0.21.1@sha256:14aab5c56930e32f587fe43ecba64b030ad2a627eccb6479fbac50ed7b7eff37
+              tag: 0.21.3@sha256:3e791cf1ab3c79f9e2e2dc64c70b53eeba38872d3afe92879b53fb86f8501eb6
             env:
               PASEO_HOSTNAMES: &host "paseo.${SECRET_DOMAIN}"
               # Voice models are re-downloadable, so they stay off the backed-up volume.
