@@ -303,7 +303,7 @@ local tools = {
   -- renovate: datasource=npm depName=vscode-langservers-extracted
   { 'json-lsp', version = '4.10.0' },
   -- renovate: datasource=github-releases depName=LuaLS/lua-language-server
-  { 'lua-language-server', version = '3.19.2' },
+  { 'lua-language-server', version = '3.19.4' },
   -- renovate: datasource=github-releases depName=artempyanykh/marksman versioning=loose
   { 'marksman', version = '2026-02-08' },
   -- renovate: datasource=github-releases depName=astral-sh/ruff
@@ -311,7 +311,7 @@ local tools = {
   -- renovate: datasource=npm depName=typescript-language-server
   { 'typescript-language-server', version = '6.1.0' },
   -- renovate: datasource=github-releases depName=tekumara/typos-vscode
-  { 'typos-lsp', version = 'v0.1.58' },
+  { 'typos-lsp', version = 'v0.1.59' },
   -- renovate: datasource=npm depName=yaml-language-server
   { 'yaml-language-server', version = '2.0.0' },
   -- renovate: datasource=pypi depName=mdformat
@@ -319,7 +319,7 @@ local tools = {
   -- renovate: datasource=npm depName=@fsouza/prettierd
   { 'prettierd', version = '0.29.0' },
   -- renovate: datasource=github-releases depName=JohnnyMorganz/StyLua
-  { 'stylua', version = 'v2.6.0' },
+  { 'stylua', version = 'v2.7.0' },
   -- renovate: datasource=github-releases depName=tamasfe/taplo
   { 'taplo', version = '0.10.0' },
   -- nvim-treesitter's main branch builds parsers with it.
@@ -341,7 +341,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
-  ['folke/tokyonight.nvim'] = { commit = 'd8e9ca64c0b8e574051f14bf1486ecd12b81de89' },
+  ['folke/tokyonight.nvim'] = { commit = 'd22bc9dfa46761758f9e6a92cec6b490a78f49f8' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/todo-comments.nvim branch=main
   ['folke/todo-comments.nvim'] = { commit = '31e3c38ce9b29781e4422fc0322eb0a21f4e8668' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
@@ -373,7 +373,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
   ['debugloop/telescope-undo.nvim'] = { commit = '928d0c2dc9606e01e2cc547196f48d2eaecf58e5' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter branch=main
-  ['nvim-treesitter/nvim-treesitter'] = { commit = 'a7250f678e38943f12cd72c6d962ad564626c0aa' },
+  ['nvim-treesitter/nvim-treesitter'] = { commit = '194492ac65136f5ad94e1815624cc8c2c59851c1' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-textobjects branch=main
   ['nvim-treesitter/nvim-treesitter-textobjects'] = { commit = '5c7b0263797dfd1bd6202f2b219f3b53a80b2187' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-context branch=master
@@ -391,7 +391,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/gbprod/yanky.nvim branch=main
   ['gbprod/yanky.nvim'] = { commit = 'edcbe0f6d693b9e7860626094f886a2d79cfe63b' },
   -- renovate: datasource=git-refs depName=https://github.com/neovim/nvim-lspconfig branch=master
-  ['neovim/nvim-lspconfig'] = { commit = '679e0746bcc04d523235fe5c3af5a11bd5edf75d' },
+  ['neovim/nvim-lspconfig'] = { commit = '6b6f65de414c5e5962ce4f68e2a73bb4affcf334' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason-lspconfig.nvim branch=main
   ['mason-org/mason-lspconfig.nvim'] = { commit = '761d376b5fbe6b21f659432ffadc1205c660176c' },
   -- renovate: datasource=git-refs depName=https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim branch=main
@@ -401,7 +401,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/j-hui/fidget.nvim branch=main
   ['j-hui/fidget.nvim'] = { commit = '9e0201673e08e997e7cf52afca5565c70bd117f3' },
   -- renovate: datasource=git-refs depName=https://github.com/stevearc/conform.nvim branch=master
-  ['stevearc/conform.nvim'] = { commit = 'a4938f667f36de219b97becb363c6d2296150ef2' },
+  ['stevearc/conform.nvim'] = { commit = 'd016443b1275c990cb7b278777e1129ee403191f' },
   -- renovate: datasource=git-refs depName=https://github.com/numToStr/Comment.nvim branch=master
   ['numToStr/Comment.nvim'] = { commit = 'e30b7f2008e52442154b66f7c519bfd2f1e32acb' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/trouble.nvim branch=main
