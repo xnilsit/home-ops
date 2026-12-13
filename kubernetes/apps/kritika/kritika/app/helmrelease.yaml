@@ -57,7 +57,7 @@ spec:
         dims: 1024
       review:
         model: hetzner/zai-org/GLM-5.3-Flash
-        # GLM 5.3 Flash takes low, high or max, and defaults to max.
+        # GLM 5.3 Flash takes low, high or max, and defaults to max; Hetzner treats medium as max.
         effort: high
       trigger:
         # A burst of Renovate rebases gets one review.
@@ -73,6 +73,13 @@ spec:
             expr: pr.draft
           - name: silo-image
             expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
+      tuning:
+        agent:
+          # Room for GLM's reasoning at high effort; 16384 cut steps off before any tool call.
+          maxOutputTokensPerStep: 32768
+        configFile:
+          # A single long step at Hetzner's ~60 tokens/s takes up to ~9m.
+          defaultAgentTimeout: 45m
     envFrom:
       # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET, HETZNER_INFERENCE_TOKEN
       - secretRef:
