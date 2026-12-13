@@ -32,7 +32,7 @@ spec:
             image:
               repository: registry.nilsit.de/nilsit.de/reencode
               # Rebuilt under the same tag by .github/workflows/reencode-image.yaml, the digest selects the build.
-              tag: 3.25.0
+              tag: 3.25.0@sha256:91098cff0e7efa5c1b9b48429e1054b191572e9ab408358563bc067fd05c294e
             command:
               - "bash"
               - "/scripts/reencode.sh"
