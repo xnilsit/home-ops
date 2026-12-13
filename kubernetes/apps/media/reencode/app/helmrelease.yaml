@@ -58,10 +58,12 @@ spec:
               capabilities: {drop: ["ALL"]}
             # The small request gives it the least weight against other pods; the
             # limit keeps 4 of the node's 16 threads free whatever they request.
+            # kube-wrk-01 is ~90% memory-requested (but ~40% used) and cluster-batch
+            # cannot preempt, so a larger memory request leaves the job Pending.
             resources:
               requests:
                 cpu: 100m
-                memory: 4Gi
+                memory: 2Gi
               limits:
                 cpu: 12
                 # The CephFS write cache counts against the limit.
