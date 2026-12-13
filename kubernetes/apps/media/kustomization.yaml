@@ -23,6 +23,7 @@ resources:
   - ./cleanrr/ks.yaml
   - ./brrpolice/ks.yaml
   - ./disc-remux/ks.yaml
+  - ./reencode/ks.yaml
   - ./miru/ks.yaml
   # Exec, port-forward, and the workload operations for the paseo agents.
   - ./paseo-rbac.yaml

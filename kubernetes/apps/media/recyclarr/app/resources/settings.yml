@@ -5,3 +5,13 @@ server:
     enabled: true
     # Time zone from TZ.
     cron: 0 4 * * *
+resource_providers:
+  # The Re-encode custom format, for kubernetes/apps/media/reencode.
+  - name: home-ops-radarr
+    type: custom-formats
+    path: /config/custom-formats/radarr
+    service: radarr
+  - name: home-ops-sonarr
+    type: custom-formats
+    path: /config/custom-formats/sonarr
+    service: sonarr

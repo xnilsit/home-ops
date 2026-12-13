@@ -1,0 +1,16 @@
+{
+  "trash_id": "home-ops-reencode",
+  "name": "Re-encode",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "HomeEnc",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "^(HomeEnc)$"
+      }
+    }
+  ]
+}
