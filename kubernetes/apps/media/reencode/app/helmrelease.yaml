@@ -38,6 +38,8 @@ spec:
               - "/scripts/reencode.sh"
             env:
               TZ: ${TIMEZONE}
+              # x265 threads, matched to the CPU limit so it is not throttled.
+              ENCODER_THREADS: "12"
               RADARR_URL: http://radarr.media.svc.cluster.local:7878
               RADARR_API_KEY:
                 valueFrom:
@@ -54,13 +56,15 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: ["ALL"]}
-            # No CPU limit: the small request keeps its share low when others need the CPU.
+            # The small request gives it the least weight against other pods; the
+            # limit keeps 4 of the node's 16 threads free whatever they request.
             resources:
               requests:
-                cpu: 1
+                cpu: 100m
                 memory: 4Gi
-              # The CephFS write cache counts against the limit.
               limits:
+                cpu: 12
+                # The CephFS write cache counts against the limit.
                 memory: 12Gi
     defaultPodOptions:
       priorityClassName: cluster-batch
@@ -68,11 +72,13 @@ spec:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
-              # The 16-thread Ryzens (kube-srv-02, kube-wrk-01). Keyed off the
-              # amdgpu extension, the only stable label unique to them.
+              # The 16-thread Ryzen worker (kube-wrk-01), away from kube-srv-02's
+              # etcd and Ceph OSDs. amdgpu is the only stable label unique to the Ryzens.
               - matchExpressions:
                   - key: extensions.talos.dev/amdgpu
                     operator: Exists
+                  - key: node-role.kubernetes.io/control-plane
+                    operator: DoesNotExist
       securityContext:
         runAsNonRoot: true
         # The media apps' uid, so the result stays theirs to rename and delete.
