@@ -121,6 +121,12 @@ spec:
           - path: /config/settings.yml
             subPath: settings.yml
             readOnly: true
+          - path: /config/custom-formats/radarr/reencode.json
+            subPath: radarr-reencode.json
+            readOnly: true
+          - path: /config/custom-formats/sonarr/reencode.json
+            subPath: sonarr-reencode.json
+            readOnly: true
       state:
         # Provisioned by components/kopiur/backup through its Restore populator.
         existingClaim: recyclarr

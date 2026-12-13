@@ -1,0 +1,99 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: reencode
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.4.0
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  interval: 1h
+  values:
+    controllers:
+      # Remuxes to x265 (HDR/DV) or AV1 (SDR); see resources/reencode.sh.
+      reencode:
+        type: cronjob
+        cronjob:
+          schedule: "47 * * * *"
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 1
+          # A failed file is marked and skipped, so a retry would only redo the rest.
+          backoffLimit: 0
+          # RUN_BUDGET plus the longest 4K encode.
+          activeDeadlineSeconds: 259200
+        containers:
+          app:
+            image:
+              repository: registry.nilsit.de/nilsit.de/reencode
+              # Rebuilt under the same tag by .github/workflows/reencode-image.yaml, the digest selects the build.
+              tag: 3.25.0
+            command:
+              - "bash"
+              - "/scripts/reencode.sh"
+            env:
+              TZ: ${TIMEZONE}
+              RADARR_URL: http://radarr.media.svc.cluster.local:7878
+              RADARR_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: radarr-secret
+                    key: RADARR__AUTH__APIKEY
+              SONARR_URL: http://sonarr.media.svc.cluster.local:8989
+              SONARR_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: sonarr-secret
+                    key: SONARR__AUTH__APIKEY
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            # No CPU limit: the small request keeps its share low when others need the CPU.
+            resources:
+              requests:
+                cpu: 1
+                memory: 4Gi
+              # The CephFS write cache counts against the limit.
+              limits:
+                memory: 12Gi
+    defaultPodOptions:
+      priorityClassName: cluster-batch
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              # The 16-thread Ryzens (kube-srv-02, kube-wrk-01). Keyed off the
+              # amdgpu extension, the only stable label unique to them.
+              - matchExpressions:
+                  - key: extensions.talos.dev/amdgpu
+                    operator: Exists
+      securityContext:
+        runAsNonRoot: true
+        # The media apps' uid, so the result stays theirs to rename and delete.
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    persistence:
+      media:
+        existingClaim: media
+        globalMounts:
+          - path: /media
+      scripts:
+        type: configMap
+        name: reencode
+        globalMounts:
+          - path: /scripts
+            readOnly: true
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

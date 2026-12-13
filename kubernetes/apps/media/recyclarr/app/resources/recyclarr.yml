@@ -24,6 +24,14 @@ sonarr:
       - trash_id: d1498e7d189fbe6c7110ceaabb7473e6 # WEB-2160p
         reset_unmatched_scores:
           enabled: true
+    custom_formats:
+      # Lifts the HomeEnc encodes past the score cutoff, AV1 and x265 (HD) included.
+      - trash_ids:
+          - home-ops-reencode # Re-encode
+        score: 25000
+        assign_scores_to:
+          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+          - trash_id: d1498e7d189fbe6c7110ceaabb7473e6 # WEB-2160p
 
 radarr:
   movies:
@@ -46,3 +54,10 @@ radarr:
       - trash_id: 64fb5f9858489bdac2af690e27c8f42f # UHD Bluray + WEB
         reset_unmatched_scores:
           enabled: true
+    custom_formats:
+      - trash_ids:
+          - home-ops-reencode # Re-encode
+        score: 25000
+        assign_scores_to:
+          - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
+          - trash_id: 64fb5f9858489bdac2af690e27c8f42f # UHD Bluray + WEB
