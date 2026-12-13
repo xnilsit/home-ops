@@ -102,7 +102,8 @@ arr_refresh() { # <file>
 encoded_name() { # <file name>
     local name
     name=$(sed -E 's/Remux-([0-9]+p)/Bluray-\1/; s/ Remux//; s/[. ][Rr][Ee][Mm][Uu][Xx]//' <<<"$1")
-    if [[ $name =~ -[A-Za-z0-9]+\.mkv$ ]]; then
+    # A group starts with a letter, so a trailing "-1080p" stays part of the name.
+    if [[ $name =~ -[A-Za-z][A-Za-z0-9]*\.mkv$ ]]; then
         echo "${name%-*}-$GROUP.mkv"
     else
         echo "${name%.mkv}-$GROUP.mkv"
