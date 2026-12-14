@@ -23,7 +23,58 @@ spec:
             - "__meta_kubernetes_pod_node_name"
           targetLabel: instance
     prometheusRules:
-      enabled: false
+      enabled: true
+      rules:
+        smartCTLDDeviceTemperature:
+          alert: SmartDeviceHighTemperature
+          expr: smartctl_device_temperature{temperature_type="current"} > 65
+          for: 5m
+          annotations:
+            summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }} has a temperature higher than 65°C
+            description: null
+          labels:
+            severity: critical
+        smartCTLDeviceStatus:
+          alert: SmartDeviceTestFailed
+          expr: (smartctl_device_smart_status != 1 or smartctl_device_status != 1)
+          for: 5m
+          annotations:
+            summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }} did not pass its SMART test
+            description: null
+          labels:
+            severity: critical
+        smartCTLDeviceCriticalWarning:
+          alert: SmartDeviceCriticalWarning
+          for: 5m
+          annotations:
+            summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }} is in a critical state
+            description: null
+          labels:
+            severity: critical
+        smartCTLDeviceMediaErrors:
+          alert: SmartDeviceMediaErrors
+          for: 5m
+          annotations:
+            summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }} has media errors
+            description: null
+          labels:
+            severity: critical
+        smartCTLDeviceAvailableSpareUnderThreshold:
+          alert: SmartDeviceAvailableSpareUnderThreshold
+          for: 5m
+          annotations:
+            summary: Device {{ $labels.device }} on instance {{ $labels.instance }} is under available spare threshold
+            description: null
+          labels:
+            severity: critical
+        smartCTLDInterfaceSlow:
+          alert: SmartDeviceInterfaceSlow
+          for: 5m
+          annotations:
+            summary: Device {{ $labels.device }} on instance {{ $labels.instance }} interface is slower then it should be
+            description: null
+          labels:
+            severity: critical
     image:
       repository: registry.nilsit.de/ghcr.io/prometheus-community/smartctl-exporter
       tag: v0.15.0@sha256:a76e08dbf5db4781fefd1ed81c65ad46ae8d2849dae6b6d3acebcde2fc4e59d6
