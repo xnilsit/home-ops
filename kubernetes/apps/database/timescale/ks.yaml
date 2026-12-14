@@ -59,7 +59,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-timescale
+    name: coupled-timescale
     namespace: flux-system
   wait: true
   interval: 1h
@@ -98,7 +98,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: database-timescale
+    name: coupled-timescale
     namespace: flux-system
   # wait: true makes this Kustomization Ready only once the Job has completed,
   # which is what lets blocky depend on the schema existing.

@@ -17,7 +17,7 @@ spec:
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: network-geoip
+    name: coupled-envoy-gateway
     namespace: flux-system
   # Holds coraza-waf back until the bootstrap Job has filled the volume.
   wait: true

@@ -12,7 +12,15 @@ spec:
   pathPattern: "@oci/kubernetes/apps/{namespace}/{app}"
   artifacts:
     # One artifact per app folder, so a merge only reconciles the apps it touched.
+    # Except kubernetes/components: every artifact carries the whole tree, so a
+    # merge touching any component still reconciles every app.
     # Prefixed with the namespace: matrix/postgres and media/postgres would collide.
+    #
+    # The pattern matches every app folder, so some of these are never read:
+    # rook-ceph-rgw-benchmark has no Kustomization, flux-instance and flux-operator
+    # read the OCIRepository, and the folders listed in the coupled generator
+    # below read their coupled-* artifact. Pointing one of those at its per-app
+    # artifact drops the ordering the coupled one exists for.
     - name: "{namespace}-{app}"
       originRevision: "@oci"
       copy:
@@ -33,7 +41,7 @@ spec:
       name: flux-system
   # App folders that change together and depend on each other. A dependsOn only
   # waits for the dependency to apply the same revision when both read the same
-  # source, so each pair shares one artifact instead of using its per-app one.
+  # source, so each group shares one artifact instead of using its per-app one.
   artifacts:
     # The controller chart carries the CRDs, and the scale set chart must match it.
     - name: coupled-arc
@@ -47,12 +55,26 @@ spec:
           to: "@artifact/kubernetes/components/"
     # The coraza module is loaded from a volume the gateway config mounts. Applied
     # ahead of the gateway, a policy the module cannot load fails the gateway closed.
+    # geoip's bootstrap Job fills the volume the WAF filter reads.
     - name: coupled-envoy-gateway
       originRevision: "@oci"
       copy:
         - from: "@oci/kubernetes/apps/network/envoy-gateway/**"
           to: "@artifact/kubernetes/apps/network/envoy-gateway/"
+        - from: "@oci/kubernetes/apps/network/geoip/**"
+          to: "@artifact/kubernetes/apps/network/geoip/"
         - from: "@oci/kubernetes/apps/network/coraza-waf/**"
           to: "@artifact/kubernetes/apps/network/coraza-waf/"
+        - from: "@oci/kubernetes/components/**"
+          to: "@artifact/kubernetes/components/"
+    # blocky's query log writes to the log_entries hypertable timescale-bootstrap
+    # pre-creates, so blocky must not apply before that Job has re-run.
+    - name: coupled-timescale
+      originRevision: "@oci"
+      copy:
+        - from: "@oci/kubernetes/apps/database/timescale/**"
+          to: "@artifact/kubernetes/apps/database/timescale/"
+        - from: "@oci/kubernetes/apps/network/blocky/**"
+          to: "@artifact/kubernetes/apps/network/blocky/"
         - from: "@oci/kubernetes/components/**"
           to: "@artifact/kubernetes/components/"

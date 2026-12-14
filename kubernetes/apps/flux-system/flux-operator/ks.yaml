@@ -62,9 +62,10 @@ spec:
       failed: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'False'))
       current: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'True'))
   prune: true
+  # Same source as flux-operator, which owns the HTTPRoute this attaches to.
   sourceRef:
-    kind: ExternalArtifact
-    name: flux-system-flux-operator
+    kind: OCIRepository
+    name: flux-system
     namespace: flux-system
   targetNamespace: flux-system
   # wait: false, since wait: true would ignore the healthCheckExprs above.
