@@ -78,3 +78,23 @@ spec:
           to: "@artifact/kubernetes/apps/network/blocky/"
         - from: "@oci/kubernetes/components/**"
           to: "@artifact/kubernetes/components/"
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/source.extensions.fluxcd.io/artifactgenerator_v1beta1.json
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: components
+spec:
+  sources:
+    - alias: oci
+      kind: OCIRepository
+      name: flux-system
+  # Sources for the Kustomizations that components create in the consuming app's
+  # namespace, so they only reconcile when their own folder changes.
+  artifacts:
+    # The ${APP}-pg-shared Kustomization from components/postgres-shared.
+    - name: component-postgres-shared
+      originRevision: "@oci"
+      copy:
+        - from: "@oci/kubernetes/components/postgres-shared/database/**"
+          to: "@artifact/kubernetes/components/postgres-shared/database/"

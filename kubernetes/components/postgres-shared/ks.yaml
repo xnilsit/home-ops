@@ -42,8 +42,8 @@ spec:
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: component-postgres-shared
     # Explicit: this object is created under the consuming app's namespace, not
     # in flux-system, so the source reference crosses a namespace.
     namespace: flux-system
