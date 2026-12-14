@@ -41,18 +41,24 @@ spec:
           annotations:
             summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }} did not pass its SMART test
             description: null
+          labels:
+            severity: critical
         smartCTLDeviceCriticalWarning:
           alert: SmartDeviceCriticalWarning
           for: 5m
           annotations:
             summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }} is in a critical state
             description: null
+          labels:
+            severity: critical
         smartCTLDeviceMediaErrors:
           alert: SmartDeviceMediaErrors
           for: 5m
           annotations:
             summary: Mounted drive {{ $labels.device }} on device {{ $labels.instance }} has media errors
             description: null
+          labels:
+            severity: critical
         smartCTLDeviceAvailableSpareUnderThreshold:
           alert: SmartDeviceAvailableSpareUnderThreshold
           for: 5m
