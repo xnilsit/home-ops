@@ -23,6 +23,7 @@ spec:
         - kustomize-controller
         - helm-controller
         - notification-controller
+        - source-watcher
       sync:
         kind: OCIRepository
         # Published by .github/workflows/publish.yaml. Bootstrap points this at the federated copy on registry.nilsit.dev.
