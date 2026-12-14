@@ -26,6 +26,13 @@ spec:
       verifyImages: true
       closedPrMax: 250
       closedPrTtl: 2160h
+      # Each diff renders base and head in one flate run, and the default
+      # reconcile concurrency is NumCPU*4: 64 on kube-srv-02. A cold full-repo
+      # render peaks at ~2.9GB there against ~1.6GB at 16, for ~8% more time,
+      # and two at once OOM-killed the 4Gi pod.
+      renderConcurrency: "16"
+      # Auto is 4 without a CPU limit; two full-repo renders already fill 4Gi.
+      maxDiffConcurrency: 2
     secret:
       existingSecret: konflate-secret
     httpRoute:
@@ -53,7 +60,8 @@ spec:
     resources:
       requests:
         cpu: 50m
-        memory: 256Mi
+        # Idles at ~600Mi and spikes past 1.5Gi on every render.
+        memory: 1Gi
       limits:
         # Drives GOMEMLIMIT (90%); headroom for a bump that re-renders every app.
         # 2Gi was OOM-killed by a PR touching the media namespace kustomization.
