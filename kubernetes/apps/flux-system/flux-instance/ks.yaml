@@ -16,6 +16,8 @@ spec:
       - name: cluster-secrets
         kind: Secret
   prune: true
+  # Reads the OCIRepository, not an ExternalArtifact: source-watcher runs from this
+  # FluxInstance, so a broken one can still be fixed from Git.
   sourceRef:
     kind: OCIRepository
     name: flux-system

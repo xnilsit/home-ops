@@ -13,8 +13,9 @@ spec:
   path: ./kubernetes/apps/observability/smartctl-exporter/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-smartctl-exporter
+    namespace: flux-system
   wait: false
   interval: 30m
   timeout: 5m

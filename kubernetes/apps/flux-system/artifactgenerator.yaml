@@ -1,0 +1,58 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/source.extensions.fluxcd.io/artifactgenerator_v1beta1.json
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: apps
+spec:
+  sources:
+    - alias: oci
+      kind: OCIRepository
+      name: flux-system
+  pathPattern: "@oci/kubernetes/apps/{namespace}/{app}"
+  artifacts:
+    # One artifact per app folder, so a merge only reconciles the apps it touched.
+    # Prefixed with the namespace: matrix/postgres and media/postgres would collide.
+    - name: "{namespace}-{app}"
+      originRevision: "@oci"
+      copy:
+        - from: "@oci/kubernetes/apps/{namespace}/{app}/**"
+          to: "@artifact/kubernetes/apps/{namespace}/{app}/"
+        - from: "@oci/kubernetes/components/**"
+          to: "@artifact/kubernetes/components/"
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/source.extensions.fluxcd.io/artifactgenerator_v1beta1.json
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: coupled
+spec:
+  sources:
+    - alias: oci
+      kind: OCIRepository
+      name: flux-system
+  # App folders that change together and depend on each other. A dependsOn only
+  # waits for the dependency to apply the same revision when both read the same
+  # source, so each pair shares one artifact instead of using its per-app one.
+  artifacts:
+    # The controller chart carries the CRDs, and the scale set chart must match it.
+    - name: coupled-arc
+      originRevision: "@oci"
+      copy:
+        - from: "@oci/kubernetes/apps/actions-runner-system/actions-runner-controller/**"
+          to: "@artifact/kubernetes/apps/actions-runner-system/actions-runner-controller/"
+        - from: "@oci/kubernetes/apps/actions-runner-system/home-ops-runner/**"
+          to: "@artifact/kubernetes/apps/actions-runner-system/home-ops-runner/"
+        - from: "@oci/kubernetes/components/**"
+          to: "@artifact/kubernetes/components/"
+    # The coraza module is loaded from a volume the gateway config mounts. Applied
+    # ahead of the gateway, a policy the module cannot load fails the gateway closed.
+    - name: coupled-envoy-gateway
+      originRevision: "@oci"
+      copy:
+        - from: "@oci/kubernetes/apps/network/envoy-gateway/**"
+          to: "@artifact/kubernetes/apps/network/envoy-gateway/"
+        - from: "@oci/kubernetes/apps/network/coraza-waf/**"
+          to: "@artifact/kubernetes/apps/network/coraza-waf/"
+        - from: "@oci/kubernetes/components/**"
+          to: "@artifact/kubernetes/components/"

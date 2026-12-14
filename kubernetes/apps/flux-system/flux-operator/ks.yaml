@@ -11,6 +11,8 @@ spec:
       - name: cluster-secrets
         kind: Secret
   prune: true
+  # Reads the OCIRepository like flux-instance does, so flux-instance still waits
+  # for this to apply the same revision.
   sourceRef:
     kind: OCIRepository
     name: flux-system
@@ -61,8 +63,8 @@ spec:
       current: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'True'))
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: flux-system-flux-operator
     namespace: flux-system
   targetNamespace: flux-system
   # wait: false, since wait: true would ignore the healthCheckExprs above.

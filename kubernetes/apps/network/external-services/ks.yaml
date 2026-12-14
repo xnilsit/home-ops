@@ -19,8 +19,8 @@ spec:
   path: ./kubernetes/apps/network/external-services/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-external-services
     namespace: flux-system
   targetNamespace: network
   wait: false

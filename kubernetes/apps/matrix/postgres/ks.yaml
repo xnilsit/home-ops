@@ -45,8 +45,9 @@ spec:
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: matrix-postgres
+    namespace: flux-system
   wait: false
   interval: 1h
   # Three instances bootstrap serially.

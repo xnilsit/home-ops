@@ -26,8 +26,9 @@ spec:
       name: gpudeviceplugins.deviceplugin.intel.com
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: intel-device-plugins-operator
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 10m

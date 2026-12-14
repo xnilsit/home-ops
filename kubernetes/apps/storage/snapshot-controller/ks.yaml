@@ -16,8 +16,9 @@ spec:
   path: ./kubernetes/apps/storage/snapshot-controller/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-snapshot-controller
+    namespace: flux-system
   wait: false
   interval: 30m
   timeout: 5m

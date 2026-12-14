@@ -22,8 +22,9 @@ spec:
       namespace: network
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-ipv6-prefix-tracker
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 5m

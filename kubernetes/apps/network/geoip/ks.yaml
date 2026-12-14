@@ -16,8 +16,9 @@ spec:
       namespace: flux-system
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-geoip
+    namespace: flux-system
   # Holds coraza-waf back until the bootstrap Job has filled the volume.
   wait: true
   interval: 1h

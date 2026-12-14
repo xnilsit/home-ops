@@ -51,8 +51,9 @@ spec:
       namespace: home-automation
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: home-automation-home-assistant
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 10m

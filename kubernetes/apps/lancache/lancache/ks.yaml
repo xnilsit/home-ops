@@ -29,8 +29,9 @@ spec:
       namespace: lancache
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: lancache-lancache
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 20m

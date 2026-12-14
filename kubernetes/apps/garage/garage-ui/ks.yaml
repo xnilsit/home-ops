@@ -32,8 +32,9 @@ spec:
       namespace: garage
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: garage-garage-ui
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 5m

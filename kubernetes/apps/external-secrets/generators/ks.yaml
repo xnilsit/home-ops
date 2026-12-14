@@ -18,8 +18,9 @@ spec:
   # "applied" as ready and the check would assert nothing dependsOn does not.
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: external-secrets-generators
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 5m

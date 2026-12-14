@@ -10,8 +10,8 @@ spec:
   path: ./kubernetes/apps/observability/blackbox-exporter/lan
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-blackbox-exporter
     namespace: flux-system
   targetNamespace: observability
   wait: false

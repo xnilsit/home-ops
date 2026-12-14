@@ -63,8 +63,9 @@ spec:
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: database-pg-shared
+    namespace: flux-system
   wait: true
   interval: 1h
   # Three instances bootstrap serially and the first one has to pull the operand

@@ -25,8 +25,9 @@ spec:
       name: dragonflies.dragonflydb.io
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: dragonfly-operator-dragonfly-operator
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 15m

@@ -10,8 +10,8 @@ spec:
   path: ./kubernetes/apps/observability/prometheus-adapter/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-prometheus-adapter
     namespace: flux-system
   targetNamespace: observability
   wait: false

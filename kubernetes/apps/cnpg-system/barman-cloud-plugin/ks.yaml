@@ -31,8 +31,9 @@ spec:
       name: objectstores.barmancloud.cnpg.io
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: cnpg-system-barman-cloud-plugin
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 15m

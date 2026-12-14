@@ -36,8 +36,9 @@ spec:
       namespace: media
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-recyclarr
+    namespace: flux-system
   wait: false
   interval: 1h
   # The first start downloads the TRaSH Guides before going Ready.

@@ -18,8 +18,9 @@ spec:
       namespace: kube-system
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kube-system-multus
+    namespace: flux-system
   # wait: true so anything depending on the NetworkAttachmentDefinition CRD -
   # home-assistant does - cannot apply before the CRD is established.
   wait: true

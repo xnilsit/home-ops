@@ -34,8 +34,9 @@ spec:
       namespace: observability
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-kromgo
+    namespace: flux-system
   # wait: false, since wait: true would ignore the healthChecks above.
   wait: false
   interval: 1h
