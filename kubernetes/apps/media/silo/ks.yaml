@@ -77,8 +77,9 @@ spec:
       inProgress: has(status.phase) && status.phase in ['ResourcesCreated', 'Configuring', 'RollingUpdate']
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-silo
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 30m

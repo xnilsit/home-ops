@@ -50,8 +50,9 @@ spec:
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: oxicloud-oxicloud
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 30m

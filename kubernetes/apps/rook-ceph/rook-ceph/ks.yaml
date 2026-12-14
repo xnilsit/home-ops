@@ -24,8 +24,9 @@ spec:
   path: ./kubernetes/apps/rook-ceph/rook-ceph/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: rook-ceph-rook-ceph
+    namespace: flux-system
   wait: false
   interval: 30m
   timeout: 15m # must cover the HelmRelease timeout
@@ -47,8 +48,9 @@ spec:
   path: ./kubernetes/apps/rook-ceph/rook-ceph/csi-drivers
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: rook-ceph-rook-ceph
+    namespace: flux-system
   wait: false
   interval: 30m
   timeout: 5m
@@ -79,8 +81,9 @@ spec:
   path: ./kubernetes/apps/rook-ceph/rook-ceph/cluster
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: rook-ceph-rook-ceph
+    namespace: flux-system
   wait: true
   interval: 30m
   # Pool-creating changes (e.g. adding a CephObjectStore, which creates 7 pools)
@@ -136,8 +139,9 @@ spec:
       current: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'True'))
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: rook-ceph-rook-ceph
+    namespace: flux-system
   # wait: false, since wait: true would ignore the healthCheckExprs above.
   wait: false
   interval: 1h
@@ -167,8 +171,9 @@ spec:
   force: true
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: rook-ceph-rook-ceph
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 5m

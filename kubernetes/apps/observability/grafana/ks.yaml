@@ -10,8 +10,8 @@ spec:
   path: ./kubernetes/apps/observability/grafana/crds
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-grafana
     namespace: flux-system
   targetNamespace: observability
   wait: true
@@ -30,8 +30,8 @@ spec:
   path: ./kubernetes/apps/observability/grafana/app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-grafana
     namespace: flux-system
   targetNamespace: observability
   wait: true
@@ -67,8 +67,8 @@ spec:
       KOPIUR_PGID: "1000"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-grafana
     namespace: flux-system
   targetNamespace: observability
   wait: false
@@ -84,8 +84,8 @@ spec:
   path: ./kubernetes/apps/observability/grafana/dashboards
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-grafana
     namespace: flux-system
   targetNamespace: observability
   wait: true

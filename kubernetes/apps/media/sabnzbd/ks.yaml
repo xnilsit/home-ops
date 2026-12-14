@@ -55,8 +55,9 @@ spec:
       current: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'True'))
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-sabnzbd
+    namespace: flux-system
   # wait: false, since wait: true would ignore the healthCheckExprs above.
   wait: false
   interval: 1h

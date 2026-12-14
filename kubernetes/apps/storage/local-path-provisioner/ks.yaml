@@ -12,7 +12,7 @@ spec:
       namespace: flux-system
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: storage-local-path-provisioner
     namespace: flux-system
   wait: true

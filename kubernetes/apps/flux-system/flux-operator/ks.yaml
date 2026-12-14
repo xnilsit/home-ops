@@ -11,6 +11,8 @@ spec:
       - name: cluster-secrets
         kind: Secret
   prune: true
+  # Reads the OCIRepository like flux-instance does, so flux-instance still waits
+  # for this to apply the same revision.
   sourceRef:
     kind: OCIRepository
     name: flux-system
@@ -60,6 +62,7 @@ spec:
       failed: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'False'))
       current: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'True'))
   prune: true
+  # Same source as flux-operator, which owns the HTTPRoute this attaches to.
   sourceRef:
     kind: OCIRepository
     name: flux-system

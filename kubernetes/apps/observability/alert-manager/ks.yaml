@@ -21,8 +21,9 @@ spec:
     - name: ntfy
       namespace: flux-system
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-alert-manager
+    namespace: flux-system
   wait: false
   interval: 30m
   timeout: 5m

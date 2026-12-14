@@ -35,8 +35,9 @@ spec:
       namespace: *namespace
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: paseo-paseo
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 10m

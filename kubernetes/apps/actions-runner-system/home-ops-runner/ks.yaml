@@ -33,8 +33,9 @@ spec:
       namespace: actions-runner-system
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: coupled-arc
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 10m

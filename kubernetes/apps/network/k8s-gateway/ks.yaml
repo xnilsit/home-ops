@@ -18,8 +18,8 @@ spec:
         kind: Secret
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: network-k8s-gateway
     namespace: flux-system
   targetNamespace: network
   wait: false

@@ -30,8 +30,9 @@ spec:
       APP: *app
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: observability-ntfy
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 5m

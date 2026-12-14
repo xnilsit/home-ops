@@ -62,8 +62,9 @@ spec:
       current: status.ancestors.exists(a, a.conditions.exists(c, c.type == 'Accepted' && c.status == 'True'))
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: home-automation-zigbee2mqtt
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 10m

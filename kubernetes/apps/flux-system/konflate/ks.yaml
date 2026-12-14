@@ -17,8 +17,8 @@ spec:
       KOPIUR_PGID: "65532"
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: flux-system-konflate
     namespace: flux-system
   targetNamespace: flux-system
   wait: false

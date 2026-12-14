@@ -35,8 +35,9 @@ spec:
   # that dependsOn this Kustomization.
   force: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: apoci-apoci
+    namespace: flux-system
   wait: true
   interval: 1h
   # A full restore copies the whole bucket from the NAS.
@@ -73,8 +74,9 @@ spec:
       namespace: apoci
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: apoci-apoci
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 10m
@@ -101,8 +103,9 @@ spec:
   # immutable.
   force: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: apoci-apoci
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 10m

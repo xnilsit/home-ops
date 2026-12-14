@@ -23,8 +23,9 @@ spec:
       name: terraforms.infra.contrib.fluxcd.io
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: tofu-controller-tofu-controller
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 15m

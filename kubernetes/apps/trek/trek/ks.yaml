@@ -46,8 +46,9 @@ spec:
       namespace: trek
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: trek-trek
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 10m

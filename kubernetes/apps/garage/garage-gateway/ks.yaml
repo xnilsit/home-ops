@@ -37,8 +37,9 @@ spec:
       current: status.phase == 'Running'
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: garage-garage-gateway
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 10m

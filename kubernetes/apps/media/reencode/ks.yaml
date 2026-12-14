@@ -30,8 +30,9 @@ spec:
       namespace: media
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: media-reencode
+    namespace: flux-system
   wait: false
   interval: 1h
   timeout: 5m

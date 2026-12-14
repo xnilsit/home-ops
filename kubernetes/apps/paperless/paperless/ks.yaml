@@ -68,8 +68,9 @@ spec:
       inProgress: has(status.phase) && status.phase in ['ResourcesCreated', 'Configuring', 'RollingUpdate']
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: paperless-paperless
+    namespace: flux-system
   wait: false
   interval: 1h
   # Three Postgres instances bootstrap serially.

@@ -18,8 +18,9 @@ spec:
       namespace: kube-system
   prune: true
   sourceRef:
-    kind: OCIRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: kube-system-slaac-janitor
+    namespace: flux-system
   wait: true
   interval: 1h
   timeout: 5m
