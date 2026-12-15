@@ -324,7 +324,7 @@ local tools = {
   { 'taplo', version = '0.10.0' },
   -- nvim-treesitter's main branch builds parsers with it.
   -- renovate: datasource=github-releases depName=tree-sitter/tree-sitter
-  { 'tree-sitter-cli', version = 'v0.27.2' },
+  { 'tree-sitter-cli', version = 'v0.27.3' },
   -- renovate: datasource=pypi depName=yamlfix
   { 'yamlfix', version = '1.19.1' },
 }
@@ -337,7 +337,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/NMAC427/guess-indent.nvim branch=main
   ['nmac427/guess-indent.nvim'] = { commit = '84a4987ff36798c2fc1169cbaff67960aed9776f' },
   -- renovate: datasource=git-refs depName=https://github.com/lewis6991/gitsigns.nvim branch=main
-  ['lewis6991/gitsigns.nvim'] = { commit = '18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48' },
+  ['lewis6991/gitsigns.nvim'] = { commit = 'af9d944f1975414b5642cc189fb80af65f04d547' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/which-key.nvim branch=main
   ['folke/which-key.nvim'] = { commit = '3aab2147e74890957785941f0c1ad87d0a44c15a' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/tokyonight.nvim branch=main
@@ -347,7 +347,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
   ['nvim-lua/plenary.nvim'] = { commit = '74b06c6c75e4eeb3108ec01852001636d85a932b' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-mini/mini.nvim branch=main
-  ['nvim-mini/mini.nvim'] = { commit = '074335cd1d1877d67b4458c3b6a149bb606bfe75' },
+  ['nvim-mini/mini.nvim'] = { commit = '5de9ae29a88d8ef668b70752aefa31af37dbc281' },
   -- renovate: datasource=github-tags depName=lukas-reineke/indent-blankline.nvim
   ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.1' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason.nvim branch=main
@@ -367,7 +367,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-telescope/telescope-ui-select.nvim branch=master
   ['nvim-telescope/telescope-ui-select.nvim'] = { commit = '6e51d7da30bd139a6950adf2a47fda6df9fa06d2' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-tree/nvim-web-devicons branch=master
-  ['nvim-tree/nvim-web-devicons'] = { commit = 'ff24e6b2dca4468aceb55418aa6938273dadb8eb' },
+  ['nvim-tree/nvim-web-devicons'] = { commit = '75fe5a7f3097cc31acefe72d8da20edafd6e4ce5' },
   -- renovate: datasource=git-refs depName=https://github.com/radyz/telescope-gitsigns branch=main
   ['radyz/telescope-gitsigns'] = { commit = 'e568da4b8b6da800bd9274f7b509c0da81fc8615' },
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
@@ -381,7 +381,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/kiyoon/treesitter-indent-object.nvim branch=master
   ['kiyoon/treesitter-indent-object.nvim'] = { commit = '35e5037acd7e16fabfb2b3e506b3bbcf123f615e' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-neo-tree/neo-tree.nvim branch=main
-  ['nvim-neo-tree/neo-tree.nvim'] = { commit = '760d9701953ad2b0277fe9776ba99bb011ecac2b' },
+  ['nvim-neo-tree/neo-tree.nvim'] = { commit = '0375b1b63cf86310840abe85cd55aa2a4317bba3' },
   -- renovate: datasource=git-refs depName=https://github.com/MunifTanjim/nui.nvim branch=main
   ['MunifTanjim/nui.nvim'] = { commit = '10fc361835c856ba4233ef5ea135b919bf3dce97' },
   -- renovate: datasource=git-refs depName=https://github.com/vladdoster/remember.nvim branch=master
@@ -391,7 +391,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/gbprod/yanky.nvim branch=main
   ['gbprod/yanky.nvim'] = { commit = 'edcbe0f6d693b9e7860626094f886a2d79cfe63b' },
   -- renovate: datasource=git-refs depName=https://github.com/neovim/nvim-lspconfig branch=master
-  ['neovim/nvim-lspconfig'] = { commit = '6b6f65de414c5e5962ce4f68e2a73bb4affcf334' },
+  ['neovim/nvim-lspconfig'] = { commit = 'e9e80b9682822afeadcc25d4aa44b574bddcf975' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason-lspconfig.nvim branch=main
   ['mason-org/mason-lspconfig.nvim'] = { commit = '761d376b5fbe6b21f659432ffadc1205c660176c' },
   -- renovate: datasource=git-refs depName=https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim branch=main
