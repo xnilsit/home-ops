@@ -56,6 +56,11 @@ spec:
       embedding:
         model: openrouter/qwen/qwen3-embedding-8b
         dims: 1024
+      egress:
+        # GitHub's registry and its blob storage, for fetch_oci (the silo-changes rule reads image labels).
+        allow:
+          - ghcr.io
+          - pkg-containers.githubusercontent.com
       review:
         model: hetzner/zai-org/GLM-5.3-Flash
         # GLM 5.3 Flash takes low, high or max, and defaults to max; Hetzner treats medium as max.
