@@ -48,6 +48,7 @@ spec:
           # EUR per million tokens; the API reports no cost.
           pricing:
             zai-org/GLM-5.3-Flash: {input: 0.1, output: 0.4, cacheRead: 0.025}
+            Qwen/Qwen4-35B-A3B: {input: 0.055, output: 0.33, cacheRead: 0.01}
         # Embeddings only: kritika always sends `dimensions`, which Hetzner's BGE M3 refuses.
         openrouter:
           type: openrouter
@@ -55,10 +56,36 @@ spec:
       embedding:
         model: openrouter/qwen/qwen3-embedding-8b
         dims: 1024
+      egress:
+        # GitHub's registry and its blob storage, for fetch_oci (the silo-changes rule reads image labels).
+        allow:
+          - ghcr.io
+          - pkg-containers.githubusercontent.com
       review:
         model: hetzner/zai-org/GLM-5.3-Flash
         # GLM 5.3 Flash takes low, high or max, and defaults to max; Hetzner treats medium as max.
         effort: high
+        agents:
+          # Trial: cheaper model on Renovate PRs; compare findings and cost on the Usage page.
+          - name: renovate
+            model: hetzner/Qwen/Qwen4-35B-A3B
+            effort: high
+            when:
+              - name: renovate-manual
+                expr: 'pr.bot && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")'
+      rules:
+        # Silo has no tags or release notes upstream; the image labels name the commits.
+        - id: silo-changes
+          rule: >-
+            List what changed upstream between the old and the new silo-server image.
+            Read the org.opencontainers.image.revision label of both image tags, then
+            the commits between those two revisions in github.com/Silo-Server/silo-server.
+            In the summary, list them grouped as features, fixes and breaking changes,
+            one line each with its upstream PR number. Flag any change that needs a
+            configuration or environment change in this repository.
+          when:
+            - name: silo-image
+              expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
       trigger:
         # A burst of Renovate rebases gets one review.
         settle: 2m
@@ -71,8 +98,6 @@ spec:
         exclude:
           - name: draft
             expr: pr.draft
-          - name: silo-image
-            expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
       tuning:
         agent:
           # Room for GLM's reasoning at high effort; 16384 cut steps off before any tool call.
