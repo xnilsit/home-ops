@@ -1,6 +1,6 @@
 # Paseo daemon with Claude Code and the CLIs agents need against home-ops.
 # renovate: datasource=docker depName=ghcr.io/getpaseo/paseo
-ARG BASE=ghcr.io/getpaseo/paseo:0.21.4@sha256:c6b49c09de812fcc04e577eb8eb541d3ab3a2b61c8ab7b73e46076781e751629
+ARG BASE=ghcr.io/getpaseo/paseo:0.21.5@sha256:e17a6b94e79b79d04df5af59ca39b0daaad4915ee74c199385098a066180fe01
 
 # Neovim with its plugins, LSPs and parsers prebuilt, the final image has neither compilers nor a writable rootfs.
 # Same base as the final stage: Mason's Python venvs link /usr/bin/python3.
@@ -39,7 +39,7 @@ RUN set -eux; \
 FROM ${BASE}
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.347
+ARG CLAUDE_CODE_VERSION=2.1.348
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.37.4
 # renovate: datasource=github-releases depName=fluxcd/flux2
@@ -47,16 +47,16 @@ ARG FLUX_VERSION=v2.10.2
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.107.0
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.8
+ARG MISE_VERSION=v2026.12.9
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.5.1
 # renovate: datasource=npm depName=opencode-with-claude
 ARG OPENCODE_WITH_CLAUDE_VERSION=1.11.3
 # Drives both the Claude Code plugin (repo tag) and @eleboucher/opencode-memini-v2 (same version on npm).
 # renovate: datasource=github-tags depName=eleboucher/memini
-ARG MEMINI_VERSION=v0.7.45
+ARG MEMINI_VERSION=v0.7.46
 # renovate: datasource=git-refs depName=https://github.com/AminBlg/SimpleEnglish branch=main
-ARG SIMPLE_ENGLISH_COMMIT=a2dc93a0f21e6d3ee63f9436c1a75f1aefc51692
+ARG SIMPLE_ENGLISH_COMMIT=734fff77690391ec107790eb8faebf2af599d28d
 # renovate: datasource=github-releases depName=helm/helm
 ARG HELM_VERSION=v4.3.3
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh branch=master
