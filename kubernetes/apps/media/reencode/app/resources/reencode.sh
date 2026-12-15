@@ -18,6 +18,9 @@ LIBRARY=${LIBRARY:-/media/library}
 # Outside the library so Silo never sees a half-written file, but on the same
 # volume so moving the result into place is a rename.
 WORK_DIR=${WORK_DIR:-/media/.reencode}
+# Several jobs share the library; each holds an flock on the file it encodes.
+# The lock files are never deleted, deleting one would let two jobs lock the same name.
+LOCK_DIR=$WORK_DIR/.locks
 # List what would be encoded, without encoding anything.
 DRY_RUN=${DRY_RUN:-false}
 # No new file is started after this many seconds, so the run ends before the
@@ -183,7 +186,7 @@ encode_hevc() {
     fi
 
     log "$NAME: encoding to HEVC (x265 $X265_PRESET, crf $X265_CRF${dv_profile:+, Dolby Vision 8.1})"
-    progress_logger "$WORK/progress" "$DURATION" &
+    progress_logger "$WORK/progress" "$DURATION" 9>&- &
     rc=0
     nice -n 10 ffmpeg -nostdin -v error -progress "$WORK/progress" -stats_period 30 -i "$SRC" -map 0:V:0 \
         -fps_mode passthrough -pix_fmt yuv420p10le -strict -1 -f yuv4mpegpipe - |
@@ -214,7 +217,7 @@ encode_av1() {
     # Untagged HD Blu-ray video is BT.709; say so rather than leave players to guess.
     [ "$MATRIX" != null ] || color=(-vf setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709)
     log "$NAME: encoding to AV1 (SVT-AV1 preset $AV1_PRESET, crf $AV1_CRF, film grain $grain)"
-    progress_logger "$WORK/progress" "$DURATION" &
+    progress_logger "$WORK/progress" "$DURATION" 9>&- &
     rc=0
     nice -n 10 ffmpeg -nostdin -v error -progress "$WORK/progress" -stats_period 30 -i "$SRC" -map 0:V:0 \
         -threads "$ENCODER_THREADS" -map_metadata -1 -map_chapters -1 -fps_mode passthrough \
@@ -311,9 +314,21 @@ process() { # <file>
     rm -rf "$WORK"
 }
 
-mkdir -p "$WORK_DIR"
-# Concurrency is Forbid, so anything here is left over from a killed run.
-find "$WORK_DIR" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+if [ -n "${NODE_NAME:-}" ]; then
+    # Staggers the jobs on different nodes; the locks keep them apart regardless.
+    delay=$(($(cksum <<<"$NODE_NAME" | cut -d' ' -f1) % 120))
+    log "waiting ${delay}s before starting (node $NODE_NAME)"
+    sleep "$delay"
+fi
+
+mkdir -p "$LOCK_DIR"
+# A work directory whose lock is free is left over from a killed run.
+for work in "$WORK_DIR"/*; do
+    [ -d "$work" ] || continue
+    exec 9>"$LOCK_DIR/$(basename "$work").lock"
+    if flock -n 9; then rm -rf "$work"; fi
+    exec 9>&-
+done
 
 start=$(date +%s)
 failed=0
@@ -328,10 +343,21 @@ while IFS= read -r file; do
     fi
     name=$(basename "$file")
     [[ $name != *-$GROUP.mkv ]] || continue
-    [ ! -e "$(dirname "$file")/.$name$FAILED_SUFFIX" ] || continue
+    # Held by process and released once the file is replaced or marked failed.
+    exec 9>"$LOCK_DIR/$name.lock"
+    if ! flock -n 9; then
+        exec 9>&-
+        continue
+    fi
+    # Another job may have replaced or failed the file since the list was made.
+    if [ ! -e "$file" ] || [ -e "$(dirname "$file")/.$name$FAILED_SUFFIX" ]; then
+        exec 9>&-
+        continue
+    fi
     # A hardlink to a seeding download would keep the remux on disk anyway.
     if [ "$(stat -c %h "$file")" -gt 1 ]; then
         log "$name: skipped for now, still hardlinked to a download"
+        exec 9>&-
         continue
     fi
     process "$file" &
@@ -344,6 +370,6 @@ while IFS= read -r file; do
         } >"$(dirname "$file")/.$name$FAILED_SUFFIX"
         rm -rf "$work"
     fi
+    exec 9>&-
 done </tmp/candidates
-rmdir "$WORK_DIR" 2>/dev/null || true
 exit $failed

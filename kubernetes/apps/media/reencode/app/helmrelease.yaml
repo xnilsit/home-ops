@@ -16,7 +16,9 @@ spec:
   values:
     controllers:
       # Remuxes to x265 (HDR/DV) or AV1 (SDR); see resources/reencode.sh.
-      reencode:
+      # Two independent CronJobs, so a failed run does not take the other down;
+      # they split the library through per-file locks.
+      a: &controller
         type: cronjob
         cronjob:
           schedule: "47 * * * *"
@@ -39,7 +41,12 @@ spec:
             env:
               TZ: ${TIMEZONE}
               # x265 threads, matched to the CPU limit so it is not throttled.
-              ENCODER_THREADS: "12"
+              ENCODER_THREADS: "8"
+              # Seeds the start delay, so the two jobs do not start in lockstep.
+              NODE_NAME:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: spec.nodeName
               RADARR_URL: http://radarr.media.svc.cluster.local:7878
               RADARR_API_KEY:
                 valueFrom:
@@ -57,7 +64,7 @@ spec:
               readOnlyRootFilesystem: true
               capabilities: {drop: ["ALL"]}
             # The small request gives it the least weight against other pods; the
-            # limit keeps 4 of the node's 16 threads free whatever they request.
+            # limit keeps half of the node's 16 threads free whatever they request.
             # kube-wrk-01 is ~90% memory-requested (but ~40% used) and cluster-batch
             # cannot preempt, so a larger memory request leaves the job Pending.
             resources:
@@ -65,22 +72,28 @@ spec:
                 cpu: 100m
                 memory: 2Gi
               limits:
-                cpu: 12
+                cpu: 8
                 # The CephFS write cache counts against the limit.
                 memory: 12Gi
+      b: *controller
     defaultPodOptions:
       priorityClassName: cluster-batch
       affinity:
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
-              # The 16-thread Ryzen worker (kube-wrk-01), away from kube-srv-02's
-              # etcd and Ceph OSDs. amdgpu is the only stable label unique to the Ryzens.
+              # The 16-thread Ryzens (kube-srv-02, kube-wrk-01). amdgpu is the
+              # only stable label unique to them.
               - matchExpressions:
                   - key: extensions.talos.dev/amdgpu
                     operator: Exists
-                  - key: node-role.kubernetes.io/control-plane
-                    operator: DoesNotExist
+        # One encode per node.
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: reencode
       securityContext:
         runAsNonRoot: true
         # The media apps' uid, so the result stays theirs to rename and delete.
