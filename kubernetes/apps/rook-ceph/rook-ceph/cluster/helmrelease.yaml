@@ -156,6 +156,8 @@ spec:
           # this and were removed by hand with
           # ceph config rm osd.N osd_mclock_max_capacity_iops_hdd.
           osd_mclock_max_capacity_iops_hdd: "300" # quote
+          # BLUESTORE_SLOW_OP_ALERT clears 30m after the last slow op, not the default 24h.
+          bluestore_slow_ops_warn_lifetime: "1800" # quote
         mgr:
           log_max_recent: "100"
           # Umbrella's MgrMapCache never frees an invalidated entry, so every
