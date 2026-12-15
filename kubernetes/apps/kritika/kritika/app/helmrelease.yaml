@@ -66,8 +66,21 @@ spec:
             model: hetzner/Qwen/Qwen4-35B-A3B
             effort: high
             when:
-              - name: renovate
-                expr: 'pr.bot && pr.headRef.startsWith("renovate/")'
+              - name: renovate-manual
+                expr: 'pr.bot && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")'
+      rules:
+        # Silo has no tags or release notes upstream; the image labels name the commits.
+        - id: silo-changes
+          rule: >-
+            List what changed upstream between the old and the new silo-server image.
+            Read the org.opencontainers.image.revision label of both image tags, then
+            the commits between those two revisions in github.com/Silo-Server/silo-server.
+            In the summary, list them grouped as features, fixes and breaking changes,
+            one line each with its upstream PR number. Flag any change that needs a
+            configuration or environment change in this repository.
+          when:
+            - name: silo-image
+              expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
       trigger:
         # A burst of Renovate rebases gets one review.
         settle: 2m
@@ -80,8 +93,6 @@ spec:
         exclude:
           - name: draft
             expr: pr.draft
-          - name: silo-image
-            expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
       tuning:
         agent:
           # Room for GLM's reasoning at high effort; 16384 cut steps off before any tool call.
