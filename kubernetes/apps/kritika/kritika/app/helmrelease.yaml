@@ -48,6 +48,7 @@ spec:
           # EUR per million tokens; the API reports no cost.
           pricing:
             zai-org/GLM-5.3-Flash: {input: 0.1, output: 0.4, cacheRead: 0.025}
+            Qwen/Qwen4-35B-A3B: {input: 0.055, output: 0.33, cacheRead: 0.01}
         # Embeddings only: kritika always sends `dimensions`, which Hetzner's BGE M3 refuses.
         openrouter:
           type: openrouter
@@ -59,6 +60,14 @@ spec:
         model: hetzner/zai-org/GLM-5.3-Flash
         # GLM 5.3 Flash takes low, high or max, and defaults to max; Hetzner treats medium as max.
         effort: high
+        agents:
+          # Trial: cheaper model on Renovate PRs; compare findings and cost on the Usage page.
+          - name: renovate
+            model: hetzner/Qwen/Qwen4-35B-A3B
+            effort: high
+            when:
+              - name: renovate
+                expr: 'pr.bot && pr.headRef.startsWith("renovate/")'
       trigger:
         # A burst of Renovate rebases gets one review.
         settle: 2m
