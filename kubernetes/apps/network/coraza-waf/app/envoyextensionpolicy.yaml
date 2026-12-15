@@ -57,6 +57,8 @@ spec:
             "id:10001,phase:1,pass,nolog,ctl:ruleEngine=Off,skipAfter:END-LAN-EXEMPT"
 
           # Exempts the Hetzner nodes' image pulls on the registry host only.
+          # IPv4 only: the nodes publish no IPv6 address. Remove the IPs when
+          # the servers are deleted, as Hetzner reassigns released addresses.
           - >-
             SecRule REMOTE_ADDR "@ipMatch 142.132.214.102,168.119.13.234,188.40.139.81"
             "id:10043,phase:1,pass,nolog,chain,skipAfter:END-LAN-EXEMPT"
