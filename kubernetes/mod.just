@@ -57,6 +57,11 @@ pvc-copy namespace src dst:
 # segment.
 bench_rgw_dir := source_directory() / 'apps/rook-ceph/rgw-benchmark'
 
+[doc('Offline TRIM of a USB-dock SSD OSD: stops it, trims its free space, restarts it (mode: run|dry-run)')]
+[group('kube')]
+osd-trim osd mode='run':
+    '{{ source_directory() }}/apps/rook-ceph/osd-trim/osd-trim.sh' '{{ osd }}' '{{ mode }}'
+
 [doc('Benchmark RGW with a warp object-size sweep (64KiB/1MiB/16MiB, ~15 min)')]
 [group('kube')]
 bench-rgw:
