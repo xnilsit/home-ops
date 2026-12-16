@@ -1,0 +1,19 @@
+---
+# ntfy message template for Flux events, selected with ?template=flux by the Provider
+# in kubernetes/apps/flux-system/flux-instance/app. ntfy evaluates it over the event JSON.
+#
+# No "Severity: critical" line: the phone raises an alarm on that text.
+title: |
+  {{- if eq .severity "error" }}🟠 {{ .involvedObject.kind }} failed: {{ else }}⏪ {{ .involvedObject.kind }} rolled back: {{ end }}
+  {{- .involvedObject.namespace }}/{{ .involvedObject.name }}
+priority: |
+  {{- if eq .severity "error" }}4{{ else }}3{{ end }}
+# ntfy rejects a message over message-size-limit (4096 bytes), and Helm errors can be
+# longer. printf cuts whole characters, trunc would cut bytes.
+message: |-
+  Reason: {{ .reason }}
+  {{- if .metadata }}{{ if .metadata.revision }}
+  Revision: {{ .metadata.revision }}
+  {{- end }}{{ end }}
+
+  {{ printf "%.1900s" .message }}
