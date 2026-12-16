@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/notification.toolkit.fluxcd.io/provider_v1.json
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Provider
+metadata:
+  name: ntfy
+spec:
+  # Posts the raw event JSON. ntfy renders it with
+  # kubernetes/apps/observability/ntfy/app/flux-template.yml.
+  type: generic
+  address: http://ntfy.observability.svc.cluster.local:8080/alerts?template=flux
+  secretRef:
+    name: ntfy-flux-provider

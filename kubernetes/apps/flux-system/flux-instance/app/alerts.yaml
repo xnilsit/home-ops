@@ -1,0 +1,156 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/notification.toolkit.fluxcd.io/alert_v1.json
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Alert
+metadata:
+  name: flux-failures
+spec:
+  providerRef:
+    name: ntfy
+  eventSeverity: error
+  # A source namespace takes no wildcard: add every new folder in kubernetes/apps here,
+  # or its releases fail without a notification.
+  eventSources:
+    # Nearly all Kustomizations live in flux-system, the others are nested ones.
+    - kind: Kustomization
+      name: "*"
+      namespace: flux-system
+    - kind: Kustomization
+      name: "*"
+      namespace: apoci
+    - kind: Kustomization
+      name: "*"
+      namespace: home-automation
+    - kind: Kustomization
+      name: "*"
+      namespace: observability
+    - kind: Kustomization
+      name: "*"
+      namespace: security
+    - kind: HelmRelease
+      name: "*"
+      namespace: actions-runner-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: apoci
+    - kind: HelmRelease
+      name: "*"
+      namespace: cert-manager
+    - kind: HelmRelease
+      name: "*"
+      namespace: cnpg-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: database
+    - kind: HelmRelease
+      name: "*"
+      namespace: default
+    - kind: HelmRelease
+      name: "*"
+      namespace: dragonfly-operator
+    - kind: HelmRelease
+      name: "*"
+      namespace: dvinyl
+    - kind: HelmRelease
+      name: "*"
+      namespace: external-secrets
+    - kind: HelmRelease
+      name: "*"
+      namespace: flux-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: garage
+    - kind: HelmRelease
+      name: "*"
+      namespace: garage-operator
+    - kind: HelmRelease
+      name: "*"
+      namespace: gokapi
+    - kind: HelmRelease
+      name: "*"
+      namespace: grimoire
+    - kind: HelmRelease
+      name: "*"
+      namespace: home-automation
+    - kind: HelmRelease
+      name: "*"
+      namespace: immich
+    - kind: HelmRelease
+      name: "*"
+      namespace: intel-device-plugins
+    - kind: HelmRelease
+      name: "*"
+      namespace: kritika
+    - kind: HelmRelease
+      name: "*"
+      namespace: kube-system
+    - kind: HelmRelease
+      name: "*"
+      namespace: lancache
+    - kind: HelmRelease
+      name: "*"
+      namespace: matrix
+    - kind: HelmRelease
+      name: "*"
+      namespace: media
+    - kind: HelmRelease
+      name: "*"
+      namespace: network
+    - kind: HelmRelease
+      name: "*"
+      namespace: observability
+    - kind: HelmRelease
+      name: "*"
+      namespace: outline
+    - kind: HelmRelease
+      name: "*"
+      namespace: oxicloud
+    - kind: HelmRelease
+      name: "*"
+      namespace: paperless
+    - kind: HelmRelease
+      name: "*"
+      namespace: paseo
+    - kind: HelmRelease
+      name: "*"
+      namespace: rook-ceph
+    - kind: HelmRelease
+      name: "*"
+      namespace: security
+    - kind: HelmRelease
+      name: "*"
+      namespace: solar
+    - kind: HelmRelease
+      name: "*"
+      namespace: storage
+    - kind: HelmRelease
+      name: "*"
+      namespace: system-upgrade
+    - kind: HelmRelease
+      name: "*"
+      namespace: tofu-controller
+    - kind: HelmRelease
+      name: "*"
+      namespace: trek
+    - kind: HelmRelease
+      name: "*"
+      namespace: vaultwarden
+    - kind: HelmRelease
+      name: "*"
+      namespace: vm-operator
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/notification.toolkit.fluxcd.io/alert_v1.json
+# A successful rollback is an info event, so flux-failures never sees it.
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Alert
+metadata:
+  name: flux-rollbacks
+spec:
+  providerRef:
+    name: ntfy
+  eventSeverity: info
+  # Filled from flux-failures by the replacement in kustomization.yaml.
+  eventSources: []
+  # info matches errors too. A failed rollback is already sent by flux-failures.
+  inclusionList:
+    - "^Helm rollback to previous release .* succeeded$"
