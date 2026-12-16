@@ -201,7 +201,7 @@ spec:
             # ML can trail the server when an upstream image build fails.
             image: &mlImage
               repository: registry.nilsit.de/ghcr.io/immich-app/immich-machine-learning
-              tag: v3.4.1-openvino
+              tag: v3.4.3-openvino
             env:
               MACHINE_LEARNING_CACHE_FOLDER: &cache /cache
               HF_HOME: *cache
