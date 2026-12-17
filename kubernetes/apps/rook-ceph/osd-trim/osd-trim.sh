@@ -95,18 +95,24 @@ log info "Preflight ok" osd "$osd" node "$node" block "$block_claim" db "${db_cl
 # --- stop the OSD -----------------------------------------------------------
 
 phase=preflight
+# Chained explicitly: callers use `restore_osd || ...`, which disables set -e
+# inside the function, so a failed scale would otherwise go unnoticed.
 restore_osd() {
-    kubectl -n "$ns" scale deploy "$deploy" --replicas=1 >/dev/null
-    kubectl -n "$ns" label deploy "$deploy" ceph.rook.io/do-not-reconcile- >/dev/null 2>&1 || true
-    ceph osd rm-noout "osd.$osd" >/dev/null
+    kubectl -n "$ns" scale deploy "$deploy" --replicas=1 >/dev/null &&
+        kubectl -n "$ns" label deploy "$deploy" ceph.rook.io/do-not-reconcile- >/dev/null 2>&1 &&
+        ceph osd rm-noout "osd.$osd" >/dev/null
 }
 cleanup() {
     local rc=$?
     case $phase in
-        preflight | restoring | finished) ;;
+        preflight | finished) ;;
+        restoring)
+            log error "Failed while bringing osd.$osd back" rc "$rc"
+            log error "Check by hand: $deploy scaled to 1, ceph.rook.io/do-not-reconcile label gone, 'ceph osd rm-noout osd.$osd' done"
+            ;;
         stopped)
             log warn "Aborted before any TRIM; restoring the OSD" rc "$rc"
-            kubectl -n "$ns" delete pod "$pod" --ignore-not-found --wait=true >/dev/null || true
+            kubectl -n "$ns" delete pod "$pod" --ignore-not-found --wait=true --timeout=10m >/dev/null || true
             restore_osd || log error "Restore failed; check the OSD by hand"
             ;;
         trimmed)
@@ -121,11 +127,12 @@ trap cleanup EXIT
 # The OSD pod only schedules once the kubelet has released the block PVCs from
 # the maintenance pod, which takes a minute or two.
 bring_up() {
-    kubectl -n "$ns" delete pod "$pod" --ignore-not-found --wait=true >/dev/null
+    kubectl -n "$ns" delete pod "$pod" --ignore-not-found --wait=true --timeout=10m >/dev/null \
+        || die "Timed out deleting the maintenance pod" pod "$pod"
     phase=restoring
-    restore_osd
+    restore_osd || die "Restore failed"
     for _ in $(seq 150); do osd_up && break; sleep 2; done
-    osd_up || die "OSD did not come back up within 5 min; noout already cleared, check the pod"
+    osd_up || die "OSD did not come back up within 5 min; check its pod"
     log info "OSD up; waiting for active+clean"
     for _ in $(seq 180); do pgs_clean && break; sleep 10; done
     pgs_clean || log warn "PGs not all active+clean after 30 min; check ceph -s"
@@ -323,6 +330,6 @@ in_ceph ceph-bluestore-tool fsck --path /tmp/osd >/dev/null 2>&1 || die "fsck fa
 # --- bring it back -------------------------------------------------------------
 
 bring_up
-ceph osd deep-scrub "osd.$osd" >/dev/null
 phase=finished
+ceph osd deep-scrub "osd.$osd" >/dev/null || log warn "deep-scrub request failed; run 'ceph osd deep-scrub osd.$osd' by hand"
 log info "Done; deep scrub requested to verify data" osd "$osd" trimmed_gib "$trim_gib"
