@@ -9,7 +9,7 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: v1.21.3
+        tag: v1.22.0
       url: oci://quay.io/jetstack/charts/cert-manager
   interval: 1h
   values:
