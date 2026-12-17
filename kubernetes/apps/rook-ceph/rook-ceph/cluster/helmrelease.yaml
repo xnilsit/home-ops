@@ -86,7 +86,7 @@ spec:
 
     cephImage:
       repository: quay.io/ceph/ceph
-      tag: v21.2.0@sha256:c9e6ed4ac3fcf67b28f38358bb9619dee4d1dfb96ddd4b9b583eee316a15f04d
+      tag: v21.2.1@sha256:b50269589f61b5c4ffa23d98b861b1584a1c300d1874599dd408b5f2a96d7244
 
     cephClusterSpec:
       dashboard:
@@ -159,11 +159,9 @@ spec:
           # BLUESTORE_SLOW_OP_ALERT clears 30m after the last slow op, not the default 24h.
           bluestore_slow_ops_warn_lifetime: "1800" # quote
         mgr:
+          # Bounds the recent-log ring. Prometheus still lists every pod via the
+          # rook orchestrator on each collect until tracker 78590 ships on v21.
           log_max_recent: "100"
-          # Umbrella's MgrMapCache never frees an invalidated entry, so every
-          # prometheus collect leaks a full pg_dump (~24MiB/min here, OOM at the
-          # 2Gi limit in ~80min). Drop once tracker 81794 / ceph#72727 ships.
-          mgr_map_cache_enabled: "false" # quote
           # Embedded Grafana panels, served by the anonymous embed-only Grafana
           # in ../app/grafana.yaml. The API URL is what the mgr uses to check a
           # dashboard exists; the frontend URL is the iframe src.
@@ -201,7 +199,7 @@ spec:
           - name: pg_autoscaler
             enabled: true
           - name: rook
-            enabled: false
+            enabled: true
           - name: stats
             enabled: true
       network:
