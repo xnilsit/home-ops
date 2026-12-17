@@ -307,7 +307,7 @@ local tools = {
   -- renovate: datasource=github-releases depName=artempyanykh/marksman versioning=loose
   { 'marksman', version = '2026-02-08' },
   -- renovate: datasource=github-releases depName=astral-sh/ruff
-  { 'ruff', version = '0.17.7' },
+  { 'ruff', version = '0.17.8' },
   -- renovate: datasource=npm depName=typescript-language-server
   { 'typescript-language-server', version = '6.1.0' },
   -- renovate: datasource=github-releases depName=tekumara/typos-vscode
@@ -347,7 +347,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
   ['nvim-lua/plenary.nvim'] = { commit = '74b06c6c75e4eeb3108ec01852001636d85a932b' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-mini/mini.nvim branch=main
-  ['nvim-mini/mini.nvim'] = { commit = '40384662369322a4f7dfa9323f91e8b0b17b33f0' },
+  ['nvim-mini/mini.nvim'] = { commit = 'f611abdd2ce4fc5851ff971b914848c98054fe46' },
   -- renovate: datasource=github-tags depName=lukas-reineke/indent-blankline.nvim
   ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.1' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason.nvim branch=main
