@@ -39,7 +39,7 @@ RUN set -eux; \
 FROM ${BASE}
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.351
+ARG CLAUDE_CODE_VERSION=2.1.352
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.38.0
 # renovate: datasource=github-releases depName=fluxcd/flux2
@@ -47,9 +47,9 @@ ARG FLUX_VERSION=v2.10.2
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.108.0
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.10
+ARG MISE_VERSION=v2026.12.11
 # renovate: datasource=npm depName=@opencode/cli
-ARG OPENCODE_VERSION=2.6.1
+ARG OPENCODE_VERSION=2.6.3
 # renovate: datasource=npm depName=opencode-with-claude
 ARG OPENCODE_WITH_CLAUDE_VERSION=1.11.3
 # Drives both the Claude Code plugin (repo tag) and @eleboucher/opencode-memini-v2 (same version on npm).
