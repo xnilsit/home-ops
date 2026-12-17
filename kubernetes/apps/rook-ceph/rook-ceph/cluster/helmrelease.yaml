@@ -190,6 +190,11 @@ spec:
         readAffinity:
           enabled: false
       mgr:
+        # Back to 2 once Rook parses Ceph v21.2.1's mgrmap: `ceph status` now
+        # lists standbys as plain names, which Rook v1.21.4 can't unmarshal, and
+        # it then skips every pool/fs/objectstore reconcile. With no standby
+        # the list is empty and parses.
+        count: 1
         modules:
           # Cant enable due to `Module 'diskprediction_local' has failed: No module named 'sklearn.svm.classes'`
           - name: diskprediction_local
