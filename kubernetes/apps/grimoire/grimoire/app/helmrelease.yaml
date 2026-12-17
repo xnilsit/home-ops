@@ -26,7 +26,7 @@ spec:
           wait-dragonfly:
             image: &image
               repository: registry.nilsit.de/docker.io/hunterreadca/grimoire
-              tag: 1.12.0@sha256:5ea30a6c4fa5da16333d858ae057401b0cbb87a7c9d6d48772655b9810345e79
+              tag: 1.12.1@sha256:823808a8086d36da206b72e5242682b8c755ee9cf58e53d89c45bd52c26de4b5
             command:
               - "python"
               - "-c"
