@@ -21,6 +21,10 @@ WORK_DIR=${WORK_DIR:-/media/.reencode}
 # Several jobs share the library; each holds an flock on the file it encodes.
 # The lock files are never deleted, deleting one would let two jobs lock the same name.
 LOCK_DIR=$WORK_DIR/.locks
+# CephFS can drop an flock when its MDS restarts, so an encode also touches a
+# heartbeat in its work directory; a fresh one means the file is taken.
+HEARTBEAT=.heartbeat
+HEARTBEAT_STALE_MIN=5
 # List what would be encoded, without encoding anything.
 DRY_RUN=${DRY_RUN:-false}
 # No new file is started after this many seconds, so the run ends before the
@@ -38,6 +42,20 @@ GROUP=HomeEnc
 FAILED_SUFFIX=.reencode-failed
 
 log() { echo "$(date '+%F %T') $*"; }
+
+# Whether another job's encode still beats in the work directory.
+in_use() { # <work dir>
+    [ -n "$(find "$1/$HEARTBEAT" -mmin -"$HEARTBEAT_STALE_MIN" 2>/dev/null)" ]
+}
+
+# Kills the ffmpeg that writes this encode's progress file.
+stop_encode() {
+    local p
+    for p in /proc/[0-9]*; do
+        tr '\0' '\n' <"$p/cmdline" 2>/dev/null | grep -qxF -- "$WORK/progress" && kill "${p#/proc/}" 2>/dev/null
+    done
+    return 0
+}
 
 arr_api() { # <radarr|sonarr> <path> [json body]
     local url key
@@ -115,10 +133,16 @@ encoded_name() { # <file name>
     fi
 }
 
-# Logs the encode's progress every 10 minutes from ffmpeg's -progress file.
+# Logs the encode's progress every 10 minutes from ffmpeg's -progress file, and
+# stops the encode once the remux is gone, such as when the arr upgraded it.
 progress_logger() { # <progress file> <duration in seconds>
     local us fps
     while sleep 600; do
+        if [ ! -e "$SRC" ]; then
+            log "$NAME: the remux was deleted, stopping the encode"
+            stop_encode
+            return 0
+        fi
         us=$(grep '^out_time_us=' "$1" 2>/dev/null | tail -n 1 | cut -d= -f2) || continue
         fps=$(grep '^fps=' "$1" | tail -n 1 | cut -d= -f2)
         [[ $us =~ ^[0-9]+$ ]] || continue
@@ -193,6 +217,7 @@ encode_hevc() {
         nice -n 10 x265 "${x265[@]}" 2>"$WORK/x265.log" || rc=$?
     kill $! 2>/dev/null || true
     tail -n 3 "$WORK/x265.log"
+    [ -e "$SRC" ] || die "the remux was deleted during the encode"
     [ $rc -eq 0 ] || { tail -n 20 "$WORK/x265.log" >>"$WORK/error.log"; die "x265 failed (exit $rc)"; }
 
     if [ -n "$dv_profile" ]; then
@@ -224,6 +249,7 @@ encode_av1() {
         "${color[@]}" -c:v libsvtav1 -preset "$AV1_PRESET" -crf "$AV1_CRF" -pix_fmt yuv420p10le \
         -svtav1-params "tune=0:film-grain=$grain" "$WORK/video.mkv" 2>>"$WORK/error.log" || rc=$?
     kill $! 2>/dev/null || true
+    [ -e "$SRC" ] || die "the remux was deleted during the encode"
     [ $rc -eq 0 ] || die "ffmpeg failed (exit $rc)"
 
     rc=0
@@ -267,6 +293,7 @@ replace() {
 }
 
 # Runs in a background subshell, so errexit applies and exit leaves only it.
+# The main loop prepares the empty work directory and its heartbeat.
 process() { # <file>
     SRC=$1 DIR=$(dirname "$1") NAME=$(basename "$1")
     MARKER=$DIR/.$NAME$FAILED_SUFFIX
@@ -306,8 +333,6 @@ process() { # <file>
         exit 0
     fi
 
-    rm -rf "$WORK"
-    mkdir -p "$WORK"
     if [ $hdr = true ]; then encode_hevc; else encode_av1; fi
     verify
     replace
@@ -322,11 +347,12 @@ if [ -n "${NODE_NAME:-}" ]; then
 fi
 
 mkdir -p "$LOCK_DIR"
-# A work directory whose lock is free is left over from a killed run.
+# A work directory whose lock is free and whose heartbeat is stale is left over
+# from a killed run.
 for work in "$WORK_DIR"/*; do
     [ -d "$work" ] || continue
     exec 9>"$LOCK_DIR/$(basename "$work").lock"
-    if flock -n 9; then rm -rf "$work"; fi
+    if flock -n 9 && ! in_use "$work"; then rm -rf "$work"; fi
     exec 9>&-
 done
 
@@ -354,22 +380,40 @@ while IFS= read -r file; do
         exec 9>&-
         continue
     fi
+    if in_use "$WORK_DIR/$name"; then
+        log "$name: lock was free but another job's heartbeat is fresh, skipped"
+        exec 9>&-
+        continue
+    fi
     # A hardlink to a seeding download would keep the remux on disk anyway.
     if [ "$(stat -c %h "$file")" -gt 1 ]; then
         log "$name: skipped for now, still hardlinked to a download"
         exec 9>&-
         continue
     fi
+    work=$WORK_DIR/$name
+    rm -rf "$work"
+    mkdir -p "$work"
+    # Beats from before the probing until the file is done. It keeps going
+    # through failed touches, a CephFS hiccup must not disarm it; touch -c
+    # never recreates the file once the work directory is gone.
+    touch "$work/$HEARTBEAT"
+    (while sleep 60; do touch -c "$work/$HEARTBEAT" 2>/dev/null; done) 9>&- &
+    heartbeat_pid=$!
     process "$file" &
     if ! wait $!; then
         failed=1
-        work=$WORK_DIR/$name
-        {
-            echo "Re-encode failed on $(date '+%F %T'); delete this file to retry."
-            tail -n 30 "$work/error.log" 2>/dev/null || true
-        } >"$(dirname "$file")/.$name$FAILED_SUFFIX"
-        rm -rf "$work"
+        # A remux that is gone needs no marker.
+        if [ -e "$file" ]; then
+            {
+                echo "Re-encode failed on $(date '+%F %T'); delete this file to retry."
+                tail -n 30 "$work/error.log" 2>/dev/null || true
+            } >"$(dirname "$file")/.$name$FAILED_SUFFIX"
+        fi
     fi
+    kill "$heartbeat_pid" 2>/dev/null || true
+    # Also clears what a dry run or a file skipped for space leaves behind.
+    rm -rf "$work"
     exec 9>&-
 done </tmp/candidates
 exit $failed
