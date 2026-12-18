@@ -29,8 +29,14 @@ can dial it back:
 1. On the NAS, create the directories:
 
    ```sh
-   mkdir -p /volume1/docker/garage/meta /volume1/garage/data
+   mkdir -p /volume2/garage/meta /volume1/garage/data
    ```
+
+   Metadata lives on `volume2`, a RAID1 pool on the two M.2 NVMe drives; data stays on `volume1`'s
+   HDDs. With sqlite on the HDDs, a large SMB write (an Acronis backup) saturated the array, Garage
+   blocked on disk I/O and the cluster lost write quorum. The DS1019+ does not offer M.2 pools by
+   itself: [Synology_HDD_db](https://github.com/007revad/Synology_HDD_db) enables them and runs
+   at boot from Task Scheduler, so a DSM update cannot switch it off again.
 
 2. doco-cd deploys `compose.yaml` with `garage.toml` from this directory (see
    `synology/README.md`). `secret.sops.env` holds the RPC secret and admin token, which must match
