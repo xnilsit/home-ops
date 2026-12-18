@@ -306,7 +306,7 @@
       description: "PostgreSQL majors are a planned per-cluster pg_upgrade: the timescaledb, pgvector and vchord images are built per major, and vaultwarden-postgres replicates rra.team, which has to move first",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
-      // Immich is already on 19.
+      // Immich's cluster moves majors on its own schedule.
       matchFileNames: ["!kubernetes/apps/immich/immich/ks.yaml"],
       allowedVersions: "<19",
     },
