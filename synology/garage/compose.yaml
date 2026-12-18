@@ -10,8 +10,14 @@ services:
     env_file: secret.sops.env
     volumes:
       - ./garage.toml:/etc/garage.toml:ro
-      # The NVMe RAID1 volume: on volume1's HDDs a big SMB write stalls sqlite and the node drops out
-      - /volume2/garage/meta:/var/lib/garage/meta
+      # The NVMe RAID1 volume: on volume1's HDDs a big SMB write stalls sqlite and the node drops out.
+      # No create_host_path: if volume2 is not mounted (DSM update before syno_hdd_db reran), refuse
+      # to start rather than come up as a new, empty node on the system partition.
+      - type: bind
+        source: /volume2/garage/meta
+        target: /var/lib/garage/meta
+        bind:
+          create_host_path: false
       - /volume1/garage/data:/var/lib/garage/data
     logging:
       # DSM's default json-file driver is unbounded
