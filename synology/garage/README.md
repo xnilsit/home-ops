@@ -29,6 +29,8 @@ can dial it back:
 1. On the NAS, create the directories:
 
    ```sh
+   # DSM has no mountpoint(1), and df on an unmounted /volume2 just reports /
+   grep -q ' /volume2 ' /proc/mounts || { echo "volume2 not mounted, run the Synology_HDD_db task first"; exit 1; }
    mkdir -p /volume2/garage/meta /volume1/garage/data
    ```
 
