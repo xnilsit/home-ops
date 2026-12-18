@@ -12,7 +12,10 @@ the running versions no longer ask for stays on the volume for good:
   uses is never loaded;
 - prepared graphs that never got their manifest, from a replica stopped
   mid-compile;
-- huggingface's xet cache, which only a download reads.
+- huggingface's xet cache, which only a download reads;
+- a model's downloads for revisions other than MACHINE_LEARNING_MODEL_REVISION,
+  once that revision is on disk. Immich 4 keeps each revision under
+  <task>/<model>/<revision>/; before it, the files sat in <task>/<model>/.
 
 Runs in the machine-learning image so the versions it compares against are
 the ones Immich records, read the same way.
@@ -29,6 +32,8 @@ from pathlib import Path
 import onnxruntime as ort
 
 CACHE = Path(os.environ.get("MACHINE_LEARNING_CACHE_FOLDER", "/cache"))
+# Immich's default; "main" selects the unversioned layout.
+REVISION = os.environ.get("MACHINE_LEARNING_MODEL_REVISION", "v2")
 DRY_RUN = os.environ.get("DRY_RUN", "").lower() in ("1", "true")
 # Older than this, files without a manifest are a compile that was cut short,
 # not one still running.
@@ -119,9 +124,22 @@ def prune(provider: Path) -> None:
                 Path(root).rmdir()
 
 
+def prune_revisions() -> None:
+    if REVISION == "main":
+        return
+    for current in sorted(CACHE.glob(f"*/*/{REVISION}")):
+        if not any(current.rglob("model.onnx")):
+            continue  # not downloaded yet, so the old files are still the ones in use
+        for entry in sorted(current.parent.iterdir()):
+            if entry != current and idle(entry):
+                remove(entry, f"download for a model revision other than {REVISION}")
+
+
 def main() -> None:
     print(f"onnxruntime {ONNXRUNTIME}, OpenVINO {OPENVINO}{', dry run' if DRY_RUN else ''}", flush=True)
     before = size(CACHE)
+
+    prune_revisions()
 
     for model in sorted(CACHE.rglob("model.onnx")):
         directory = model.parent
