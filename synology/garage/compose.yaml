@@ -10,7 +10,8 @@ services:
     env_file: secret.sops.env
     volumes:
       - ./garage.toml:/etc/garage.toml:ro
-      - /volume1/docker/garage/meta:/var/lib/garage/meta
+      # The NVMe RAID1 volume: on volume1's HDDs a big SMB write stalls sqlite and the node drops out
+      - /volume2/garage/meta:/var/lib/garage/meta
       - /volume1/garage/data:/var/lib/garage/data
     logging:
       # DSM's default json-file driver is unbounded
