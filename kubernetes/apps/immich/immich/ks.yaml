@@ -65,8 +65,8 @@ spec:
       #
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)-18-trixie$
       PGVECTOR_IMAGE_TAG: 1.0.0-202612161110-18-trixie
-      # renovate: datasource=docker depName=ghcr.io/tensorchord/vchord-scratch versioning=regex:^pg18-v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)$
-      VCHORD_IMAGE_TAG: pg18-v1.1.1
+      # renovate: datasource=docker depName=ghcr.io/pgsty/cnpg/vchord versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-18$
+      VCHORD_IMAGE_TAG: 1.5.0-18
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
