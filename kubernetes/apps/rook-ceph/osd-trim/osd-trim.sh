@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Offline TRIM of one BlueStore OSD whose USB-SATA bridge cannot pass discard.
 #
-# The ASMedia "2115" bridges in the srv-01 dock reject SCSI UNMAP (lbpme=0), so
-# neither the kernel nor BlueStore (bdev_enable_discard) can ever discard on
-# those drives. ATA DATA SET MANAGEMENT sent through SAT pass-through
+# Written for srv-01's old dock, whose ASMedia "2115" bridges reject SCSI UNMAP
+# (lbpme=0), so neither the kernel nor BlueStore (bdev_enable_discard) could
+# discard. Its replacement (VIA VL715 on uas) discards natively, so this is only
+# needed for a bridge like that. ATA DATA SET MANAGEMENT sent through SAT pass-through
 # (hdparm --trim-sector-ranges) does reach the drive. A running OSD's free list
 # is useless for that - it keeps allocating while we trim - so the OSD is
 # stopped, its free extents are read with ceph-bluestore-tool, and exactly those

@@ -52,13 +52,13 @@ provisioning:
   minSize: 800GB
   grow: true
 ---
-# USB HDD dock, slot 1 -> /dev/disk/by-partlabel/r-hdd-01 (Rook OSD on a
-# local PV, see kubernetes/apps/rook-ceph/rook-ceph/cluster/hdd-osd-volumes.yaml).
+# ICY BOX IB-3740-C31, bay 1 -> /dev/disk/by-partlabel/r-hdd-01 (Rook OSD on
+# a local PV, see kubernetes/apps/rook-ceph/rook-ceph/cluster/hdd-osd-volumes.yaml).
 # Pinned to the drive's own WWN so a swapped or reordered disk is never
-# partitioned by accident. The dock's ASMedia 2115 bridge leaves
-# disk.serial empty and reports the same fake disk.wwid
-# (naa.5000000000000001) for both bays, but the drive's real WWN still shows
-# up as a /dev/disk/by-id/wwn-* symlink. Check it with
+# partitioned by accident. Behind the dock's VIA VL715 bridges disk.serial
+# is empty, and disk.wwid is only filled under uas (BOT skips the VPD
+# pages), but the drive's real WWN always shows up as a
+# /dev/disk/by-id/wwn-* symlink. Check it with
 # `talosctl -n kube-srv-01 get disks -o yaml`.
 # Talos only partitions free space, so a used disk needs
 # `talosctl -n kube-srv-01 wipe disk <dev>` first.
@@ -72,7 +72,7 @@ provisioning:
   # Floor only: with no maxSize the partition fills the disk
   minSize: 1TB
 ---
-# USB HDD dock, slot 2 -> /dev/disk/by-partlabel/r-hdd-02
+# ICY BOX IB-3740-C31, bay 2 -> /dev/disk/by-partlabel/r-hdd-02
 apiVersion: v1alpha1
 kind: RawVolumeConfig
 name: hdd-02
