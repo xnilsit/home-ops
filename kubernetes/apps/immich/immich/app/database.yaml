@@ -15,6 +15,8 @@ spec:
       # Renovate keeps this with PGVECTOR_IMAGE_TAG; see .renovaterc.json5.
       version: "1.0.0"
     - name: vchord
+      # Renovate keeps this with VCHORD_IMAGE_TAG; see .renovaterc.json5.
+      version: "1.5.0"
     # earthdistance's dependency; both ship with the operand image.
     - name: cube
     - name: earthdistance

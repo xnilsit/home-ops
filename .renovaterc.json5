@@ -59,6 +59,18 @@
       extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-\\d+-18-trixie$",
     },
     {
+      description: "vchord extension version in Immich's Database CR, looked up as the extension image so it lands in the same PR as VCHORD_IMAGE_TAG",
+      customType: "regex",
+      managerFilePatterns: ["/kubernetes/apps/immich/immich/app/database\\.yaml$/"],
+      matchStrings: [
+        "- name: vchord\\n(\\s*#[^\\n]*\\n)*\\s+version: \"(?<currentValue>\\d+\\.\\d+\\.\\d+)\"",
+      ],
+      depNameTemplate: "ghcr.io/pgsty/cnpg/vchord",
+      datasourceTemplate: "docker",
+      versioningTemplate: "semver",
+      extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-18$",
+    },
+    {
       description: "Commit pins annotated with the branch they track, which the preset's annotation regex does not match",
       customType: "regex",
       managerFilePatterns: ["/(^|/)Dockerfile$/", "/containers/paseo/rootfs/etc/xdg/nvim/init\\.lua$/"],

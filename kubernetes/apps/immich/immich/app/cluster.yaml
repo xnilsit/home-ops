@@ -27,19 +27,14 @@ spec:
     shared_preload_libraries:
       - "vchord.so"
     extensions:
-      # CNPG's own image, so the flat /lib + /share layout its defaults expect.
+      # Both images use the flat /lib + /share layout CNPG's defaults expect.
       - name: pgvector
         image:
           reference: ghcr.io/cloudnative-pg/pgvector:${PGVECTOR_IMAGE_TAG}
-      # Upstream's image is FHS-shaped, so both paths have to be named. Layout
-      # and overrides match immich-charts/local/cloudnative-pg.yaml.
+      # The pgsty fork, which Immich's own Postgres images ship.
       - name: vchord
         image:
-          reference: ghcr.io/tensorchord/vchord-scratch:${VCHORD_IMAGE_TAG}
-        dynamic_library_path:
-          - /usr/lib/postgresql/18/lib
-        extension_control_path:
-          - /usr/share/postgresql/18/
+          reference: ghcr.io/pgsty/cnpg/vchord:${VCHORD_IMAGE_TAG}
     parameters:
       shared_buffers: 1GB
       effective_cache_size: 3GB
