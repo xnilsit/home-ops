@@ -293,6 +293,7 @@ replace() {
 }
 
 # Runs in a background subshell, so errexit applies and exit leaves only it.
+# The main loop prepares the empty work directory and its heartbeat.
 process() { # <file>
     SRC=$1 DIR=$(dirname "$1") NAME=$(basename "$1")
     MARKER=$DIR/.$NAME$FAILED_SUFFIX
@@ -332,13 +333,6 @@ process() { # <file>
         exit 0
     fi
 
-    rm -rf "$WORK"
-    mkdir -p "$WORK"
-    touch "$WORK/$HEARTBEAT"
-    # Ends with the work directory, or with this subshell.
-    (while sleep 60; do touch -c "$WORK/$HEARTBEAT" 2>/dev/null && [ -e "$WORK/$HEARTBEAT" ] || exit 0; done) 9>&- &
-    heartbeat_pid=$!
-    trap 'kill $heartbeat_pid 2>/dev/null' EXIT
     if [ $hdr = true ]; then encode_hevc; else encode_av1; fi
     verify
     replace
@@ -397,10 +391,18 @@ while IFS= read -r file; do
         exec 9>&-
         continue
     fi
+    work=$WORK_DIR/$name
+    rm -rf "$work"
+    mkdir -p "$work"
+    # Beats from before the probing until the file is done. It keeps going
+    # through failed touches, a CephFS hiccup must not disarm it; touch -c
+    # never recreates the file once the work directory is gone.
+    touch "$work/$HEARTBEAT"
+    (while sleep 60; do touch -c "$work/$HEARTBEAT" 2>/dev/null; done) 9>&- &
+    heartbeat_pid=$!
     process "$file" &
     if ! wait $!; then
         failed=1
-        work=$WORK_DIR/$name
         # A remux that is gone needs no marker.
         if [ -e "$file" ]; then
             {
@@ -408,8 +410,10 @@ while IFS= read -r file; do
                 tail -n 30 "$work/error.log" 2>/dev/null || true
             } >"$(dirname "$file")/.$name$FAILED_SUFFIX"
         fi
-        rm -rf "$work"
     fi
+    kill "$heartbeat_pid" 2>/dev/null || true
+    # Also clears what a dry run or a file skipped for space leaves behind.
+    rm -rf "$work"
     exec 9>&-
 done </tmp/candidates
 exit $failed
