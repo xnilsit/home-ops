@@ -1,5 +1,16 @@
 ---
 customization:
+  # The kernel's unusual_devs.h forces the VIA VL715 SATA bridge (2109:0715)
+  # onto usb-storage/BOT (US_FL_IGNORE_UAS). The empty flag list clears that
+  # so uas claims it: the ICY BOX IB-3740-C31 on kube-srv-01 holds the PM863
+  # OSDs. Under BOT the kernel skips VPD pages, and the VL715 rejects every
+  # UNMAP until its Block Limits page (0xB0) has been read, so discard never
+  # works; under uas the kernel reads it, picks provisioning_mode=unmap itself
+  # and gets ~5x the 4K QD32 random-read IOPS. No-op on kube-srv-03, which
+  # has no VL715.
+  extraKernelArgs:
+    # Quoted: the trailing colon would otherwise make this a YAML map key
+    - "usb-storage.quirks=2109:0715:"
   systemExtensions:
     officialExtensions:
       - siderolabs/gvisor

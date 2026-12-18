@@ -96,6 +96,10 @@ spec:
         prometheusEndpoint: http://vmsingle-vmetrics.observability.svc.cluster.local:8428
       cephConfig:
         global:
+          # Only acts where the kernel reports discard support: the flash OSDs,
+          # and the PM863s in kube-srv-01's USB dock once its bridges run on
+          # uas (usb-storage.quirks in talos/schematic-intel.yaml). A no-op for
+          # the HDDs.
           bdev_enable_discard: "true" # quote
           bdev_async_discard_threads: "1" # quote
           osd_class_update_on_start: "false" # quote
