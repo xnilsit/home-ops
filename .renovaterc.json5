@@ -68,7 +68,7 @@
       depNameTemplate: "ghcr.io/pgsty/cnpg/vchord",
       datasourceTemplate: "docker",
       versioningTemplate: "semver",
-      extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-18$",
+      extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-19$",
     },
     {
       description: "Commit pins annotated with the branch they track, which the preset's annotation regex does not match",
