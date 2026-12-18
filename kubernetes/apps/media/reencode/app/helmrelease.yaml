@@ -17,7 +17,7 @@ spec:
     controllers:
       # Remuxes to x265 (HDR/DV) or AV1 (SDR); see resources/reencode.sh.
       # Two independent CronJobs, so a failed run does not take the other down;
-      # they split the library through per-file locks.
+      # they split the library through per-file locks and heartbeats.
       a: &controller
         type: cronjob
         cronjob:
