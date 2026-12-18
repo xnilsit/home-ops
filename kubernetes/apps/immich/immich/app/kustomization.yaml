@@ -22,6 +22,7 @@ resources:
   - ./podmonitor.yaml
   - ./dragonfly.yaml
   - ./pvc-ml-cache.yaml
+  - ./pvc-cache.yaml
   - ./helmrelease.yaml
   - ./hpa.yaml
 configMapGenerator:

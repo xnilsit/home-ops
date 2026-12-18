@@ -65,17 +65,16 @@ spec:
         name: barman-cloud.cloudnative-pg.io
         parameters:
           barmanObjectName: ${APP}-store
-          serverName: ${APP}
+          serverName: &serverName ${APP}-pg19
 
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
         barmanObjectName: ${APP}-store
-        # Was implicit - the plugin defaults it to the Cluster name, which is
-        # the s3://immich-backup/immich/ prefix the catalog already lives under.
-        # Spelled out so the externalCluster above has something to match.
-        serverName: ${APP}
+        # One prefix per Postgres major: pg_upgrade starts a new system ID at
+        # timeline 1, which would collide with the old major's WALs.
+        serverName: *serverName
 
   resources:
     limits:

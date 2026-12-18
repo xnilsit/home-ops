@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: registry.nilsit.de/ghcr.io/immich-app/immich-server
-              tag: &serverTag v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+              tag: &serverTag v4.0.0@sha256:88829492f94adbfd74200408039fb0be870ebeff1c374976a55a8bfdc7f90ed0
             env:
               DB_HOSTNAME: &dbHost immich-rw
               DB_PORT: &dbPort 5432
@@ -307,6 +307,14 @@ spec:
               - path: /usr/src/app/upload
           microservices: *libraryMount
           microservices-cpu: *libraryMount
+      server-cache:
+        existingClaim: immich-cache
+        advancedMounts:
+          server: &serverCacheMount
+            app:
+              - path: /cache
+          microservices: *serverCacheMount
+          microservices-cpu: *serverCacheMount
       cache:
         existingClaim: immich-ml-cache
         advancedMounts:

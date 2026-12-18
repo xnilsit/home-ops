@@ -68,7 +68,7 @@
       depNameTemplate: "ghcr.io/pgsty/cnpg/vchord",
       datasourceTemplate: "docker",
       versioningTemplate: "semver",
-      extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-18$",
+      extractVersionTemplate: "^(?<version>\\d+\\.\\d+\\.\\d+)-19$",
     },
     {
       description: "Commit pins annotated with the branch they track, which the preset's annotation regex does not match",
@@ -306,6 +306,8 @@
       description: "PostgreSQL majors are a planned per-cluster pg_upgrade: the timescaledb, pgvector and vchord images are built per major, and vaultwarden-postgres replicates rra.team, which has to move first",
       matchDatasources: ["docker"],
       matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      // Immich's cluster moves majors on its own schedule.
+      matchFileNames: ["!kubernetes/apps/immich/immich/ks.yaml"],
       allowedVersions: "<19",
     },
     {
