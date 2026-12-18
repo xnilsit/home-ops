@@ -307,6 +307,14 @@ spec:
               - path: /usr/src/app/upload
           microservices: *libraryMount
           microservices-cpu: *libraryMount
+      server-cache:
+        existingClaim: immich-cache
+        advancedMounts:
+          server: &serverCacheMount
+            app:
+              - path: /cache
+          microservices: *serverCacheMount
+          microservices-cpu: *serverCacheMount
       cache:
         existingClaim: immich-ml-cache
         advancedMounts:

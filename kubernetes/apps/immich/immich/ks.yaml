@@ -35,7 +35,7 @@ spec:
     # cannot bind until the repository is connected
     - name: kopiur-repository
       namespace: flux-system
-    # CephFS RWX: the library on ceph-filesystem-hdd, the model cache on flash
+    # CephFS RWX: the library on ceph-filesystem-hdd, both caches on flash
     - name: rook-ceph-cluster
       namespace: flux-system
     - name: envoy-gateway
@@ -59,14 +59,14 @@ spec:
       # capture the repository too and never resolve a version.
       #
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
-      PG_IMAGE_TAG: 18.7-minimal-trixie
+      PG_IMAGE_TAG: 19.0-minimal-trixie
       # Both extension tags need an explicit versioning: neither parses under
       # plain docker versioning, so Renovate would never open a PR.
       #
-      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)-18-trixie$
-      PGVECTOR_IMAGE_TAG: 1.0.0-202612161110-18-trixie
-      # renovate: datasource=docker depName=ghcr.io/pgsty/cnpg/vchord versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-18$
-      VCHORD_IMAGE_TAG: 1.5.0-18
+      # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)-19-trixie$
+      PGVECTOR_IMAGE_TAG: 1.0.0-202612161110-19-trixie
+      # renovate: datasource=docker depName=ghcr.io/pgsty/cnpg/vchord versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-19$
+      VCHORD_IMAGE_TAG: 1.5.0-19
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster

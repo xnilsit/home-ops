@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/persistentvolumeclaim-v1.json
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ${APP}-cache
+spec:
+  # The server's /cache, shared by all three server controllers across nodes.
+  # Not backed up - Immich re-downloads everything in it.
+  accessModes:
+    - "ReadWriteMany"
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ceph-filesystem
