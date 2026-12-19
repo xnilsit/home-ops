@@ -128,6 +128,9 @@ FATAL: requested timeline N is not a child of this server's history
 
 `pg_rewind` is not an option, since it needs a connection to rra-team and
 home-ops only reads its archive.
+First check that rra-team's `vaultwarden-db` is healthy again: the re-clone
+restores from its latest B2 backup, so cloning during one of its failovers
+would bring that failure over.
 
 A new Cluster refuses to archive into a non-empty prefix. So instead of
 emptying the Garage archive, bump the generation in the `serverName` in
