@@ -1,0 +1,40 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: meridian-rules
+spec:
+  groups:
+    - name: meridian
+      rules:
+        # Meridian reports no expiry for a supplied setup-token, so the date is
+        # CLAUDE_TOKEN_EXPIRES_AT in ../ks.yaml, set when the token is minted.
+        - alert: MeridianClaudeTokenExpiring
+          annotations:
+            summary: >-
+              Meridian's Claude token expires in {{ $value | humanizeDuration }}
+            description: >-
+              Run `claude setup-token`, put the token into MERIDIAN_PROFILES in
+              kubernetes/apps/kritika/meridian/app/secret.sops.yaml, and move
+              CLAUDE_TOKEN_EXPIRES_AT in kubernetes/apps/kritika/meridian/ks.yaml a year on.
+          expr: |-
+            vector(${CLAUDE_TOKEN_EXPIRES_AT}) - time() < 14 * 86400
+          labels:
+            severity: warning
+        # Errors with no answer in between: the token was revoked or expired,
+        # or the plan's usage limit is used up. Reviews meanwhile fall back to GLM.
+        - alert: MeridianClaudeCallsFailing
+          annotations:
+            summary: >-
+              Every Claude call kritika made through Meridian in the last 3h failed
+            description: >-
+              A 401 / "OAuth token revoked" in the meridian logs needs a new
+              `claude setup-token`; a 429 is the subscription's usage limit and clears itself.
+          expr: |-
+            sum by (namespace) (increase(kritika_model_calls_total{namespace="kritika", model=~"claude/.+", outcome="error"}[3h])) >= 3
+              unless on (namespace)
+            sum by (namespace) (increase(kritika_model_calls_total{namespace="kritika", model=~"claude/.+", outcome="ok"}[3h])) > 0
+          for: 15m
+          labels:
+            severity: warning

@@ -1,0 +1,102 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: meridian
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.4.0
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  interval: 1h
+  values:
+    controllers:
+      meridian:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        # One instance: session locks are keyed to MERIDIAN_HOST_ID.
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: registry.nilsit.de/ghcr.io/rynfar/meridian
+              tag: 1.98.0@sha256:eaabfb14bcc82eab84a8f25a49a31cb260ecfa27c54b61257e8f7f34b541fd2f
+            env:
+              MERIDIAN_PORT: &port 3456
+              MERIDIAN_HOST_ID: meridian
+              # The image sets passthrough and 0.0.0.0. Kritika runs its own tools;
+              # the generic adapter takes its session from x-litellm-session-id.
+              MERIDIAN_DEFAULT_AGENT: passthrough
+              MERIDIAN_DEFAULT_PROFILE: claude
+              # Kritika's catalog stays whole rather than behind ToolSearch.
+              MERIDIAN_DEFER_TOOL_THRESHOLD: 0
+              MERIDIAN_NO_FILE_CHANGES: 1
+              MERIDIAN_NO_UPDATE_CHECK: 1
+              MERIDIAN_MAX_CONCURRENT: 4
+              MERIDIAN_WORKDIR: /tmp
+            envFrom:
+              # MERIDIAN_API_KEY
+              - secretRef:
+                  name: meridian-api-key
+              # MERIDIAN_PROFILES, holding the setup-token
+              - secretRef:
+                  name: meridian-secret
+            probes:
+              # /livez and /readyz, not /health: a logged-out account is not fixed by a restart.
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /livez
+                    port: *port
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /readyz
+                    port: *port
+                  periodSeconds: 15
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 2Gi
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+    persistence:
+      # SDK transcripts and session maps. Losing them on restart only means
+      # the next turn replays the history kritika sends anyway.
+      home:
+        type: emptyDir
+        globalMounts:
+          - path: /home/claude
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
