@@ -319,6 +319,8 @@ spec:
               ipFamilies:
                 - "IPv4"
                 - "IPv6"
+              # The API refuses clusterIPs without clusterIP, its first entry.
+              clusterIP: "10.43.0.157"
               clusterIPs:
                 - "10.43.0.157"
                 - "fd2e:9a41:6b8c:4300::9d"
