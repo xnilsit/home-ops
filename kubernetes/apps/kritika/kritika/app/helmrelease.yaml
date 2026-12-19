@@ -139,7 +139,14 @@ spec:
             is running, such as a resource the change renames, removes or refers
             to, a CRD version, a namespace, a StorageClass, an existing PVC, or
             an Argo CD Application's sync state, check the live object before
-            reporting it, and say in the finding what the cluster showed. Do not
+            reporting it, and say in the finding what the cluster showed. This
+            applies to the first review, not only to replies: when the change
+            bumps a chart or app major version, changes a CRD or API version, or
+            touches cluster-scoped resources (CRDs, RBAC, Gateways,
+            StorageClasses, webhooks), read the affected live resources before
+            you write findings or the summary, and name in the summary what you
+            read. Do not tell the reader to check the cluster after merge for
+            anything you can read live now. Do not
             quote ConfigMap data, environment values or other configuration
             verbatim in a comment; summarise what matters.
           when:
