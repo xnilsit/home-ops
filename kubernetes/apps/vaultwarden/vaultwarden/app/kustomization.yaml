@@ -11,6 +11,7 @@ resources:
   - ./secret.sops.yaml
   - ./objectstore-rra-team.yaml
   - ./helmrelease.yaml
+  - ./prometheusrule.yaml
 patches:
   # Replica of rra-team's vaultwarden-db, fed from its B2 WAL archive. The modes
   # set spec.replica.
