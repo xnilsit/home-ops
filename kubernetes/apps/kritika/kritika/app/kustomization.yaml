@@ -13,6 +13,7 @@ resources:
   - ./externalsecret-oidc.yaml
   - ./secret.sops.yaml
   - ./helmrelease.yaml
+  - ./rra-team-kube-api.yaml
 patches:
   # vchord needs pgvector's `vector` type, and must be preloaded.
   - patch: |-
