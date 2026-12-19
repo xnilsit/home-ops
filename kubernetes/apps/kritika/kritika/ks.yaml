@@ -32,6 +32,9 @@ spec:
     # gvisor RuntimeClass for runner pods
     - name: runtime-classes
       namespace: flux-system
+    # Owns the meridian-api-key Secret the claude provider sends
+    - name: meridian
+      namespace: flux-system
   postBuild:
     substitute:
       APP: *app

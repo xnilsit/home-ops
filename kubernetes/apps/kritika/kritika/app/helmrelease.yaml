@@ -40,6 +40,17 @@ spec:
           privateKey: {env: GITHUB_APP_PRIVATE_KEY}
           webhookSecret: {env: GITHUB_APP_WEBHOOK_SECRET}
       providers:
+        # Claude subscription through Meridian (../../meridian). No pricing: the plan is flat.
+        claude:
+          type: anthropic
+          baseUrl: http://meridian.kritika.svc.cluster.local:3456
+          apiKey: {env: MERIDIAN_API_KEY}
+          # Each review conversation resumes its own SDK session.
+          headers:
+            x-meridian-agent: passthrough
+            x-litellm-session-id: "{session}"
+          # Stay well inside the plan's limits; GLM takes the rest.
+          concurrency: 2
         hetzner:
           type: openai
           baseUrl: https://inference.hetzner.com/v1
@@ -62,7 +73,9 @@ spec:
           - ghcr.io
           - pkg-containers.githubusercontent.com
       review:
-        model: hetzner/zai-org/GLM-5.3-Flash
+        model: claude/claude-opus-5-5
+        # Takes the step when the token is rejected or the plan's limit is used up.
+        fallback: hetzner/zai-org/GLM-5.3-Flash
         # GLM 5.3 Flash takes low, high or max, and defaults to max; Hetzner treats medium as max.
         effort: high
         agents:
@@ -120,6 +133,9 @@ spec:
       OIDC_CLIENT_SECRET:
         valueFrom:
           secretKeyRef: {name: *oidcSecret, key: client-secret}
+      MERIDIAN_API_KEY:
+        valueFrom:
+          secretKeyRef: {name: meridian-api-key, key: MERIDIAN_API_KEY}
     database:
       # CNPG's own secret for the initdb owner, which runs migrations.
       owner:
@@ -139,6 +155,13 @@ spec:
             limits:
               memory: 2Gi
     networkPolicy:
+      extraEgress:
+        - to:
+            - podSelector:
+                matchLabels:
+                  app.kubernetes.io/controller: meridian
+          ports:
+            - port: 3456
       postgres:
         podSelector:
           cnpg.io/cluster: kritika-postgres
