@@ -1,0 +1,73 @@
+---
+# The rra-team cluster's API, for kritika's reviews of rra.team merge requests.
+# kritika's egress gateway only dials port 443 and trusts public CAs, so this
+# route serves the rra-team API (port 6443) on envoy-internal with the LAN certificate.
+# GET only; the gateway adds the kritika-reader token (rra.team
+# cluster-bootstrap manifests/kritika-reader.yaml), whose RBAC reads everything
+# but Secrets, pod subresources and k3s HelmCharts.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: rra-team-kube-ca
+data:
+  # rra-team's kube-root-ca.crt, valid until 2035-12-22.
+  ca.crt: |
+    -----BEGIN CERTIFICATE-----
+    MIIBdzCCAR2gAwIBAgIBADAKBggqhkjOPQQDAjAjMSEwHwYDVQQDDBhrM3Mtc2Vy
+    dmVyLWNhQDE3NjY1NjY0ODgwHhcNMjUxMjI0MDg1NDQ4WhcNMzUxMjIyMDg1NDQ4
+    WjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3NjY1NjY0ODgwWTATBgcqhkjO
+    PQIBBggqhkjOPQMBBwNCAARSQXa+uBGhd0c/jMQKUY8oNcunlElVWx2HYIkObPTI
+    zbfkHy21lsMfFBtgBDtOWhcAFtbQuuwd/1Dsz81n6KzDo0IwQDAOBgNVHQ8BAf8E
+    BAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUxxcQfzyyVdQ1Thl8SpFm
+    Q5r03E8wCgYIKoZIzj0EAwIDSAAwRQIhAOUZaQHiw+XoLBFb3MnbGgvW+Hr6I9YG
+    jwtQQPQzxveQAiAnXVFSuhs2R72+nZ9y3khnEeN8FXqFHjpqeIapnoAWug==
+    -----END CERTIFICATE-----
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/gateway.envoyproxy.io/backend_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: rra-team-kube-api
+spec:
+  endpoints:
+    - fqdn:
+        hostname: ${SECRET_RRA_KUBE_API_HOST}
+        port: 6443
+  tls:
+    caCertificateRefs:
+      - group: ""
+        kind: ConfigMap
+        name: rra-team-kube-ca
+    sni: ${SECRET_RRA_KUBE_API_HOST}
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/gateway.networking.k8s.io/httproute_v1.json
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: rra-team-kube-api
+  annotations:
+    # Every request without the token is a 401.
+    gatus.home-operations.com/enabled: "false"
+spec:
+  hostnames:
+    - "k8s-rra.${SECRET_DOMAIN}"
+  parentRefs:
+    - name: envoy-internal
+      namespace: network
+      sectionName: https
+  rules:
+    # Anything but GET gets envoy's 404, whatever the token's RBAC allows.
+    - matches:
+        - method: GET
+          path:
+            type: PathPrefix
+            value: /
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            hostname: ${SECRET_RRA_KUBE_API_HOST}
+      backendRefs:
+        - group: gateway.envoyproxy.io
+          kind: Backend
+          name: rra-team-kube-api
+          port: 6443
