@@ -1,0 +1,30 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/refs/heads/main/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: vaultwarden-rules
+spec:
+  groups:
+    - name: vaultwarden-postgres
+      rules:
+        # Readiness, not cnpg_pg_replication_lag. In standby mode the lag is the
+        # time since the last transaction replayed from rra-team, which reaches
+        # 10h+ every quiet night. A standby that can't follow rra-team's new
+        # timeline fails its readiness probe instead. The generic
+        # KubePodNotReady warning covers this too, but doesn't say what's wrong.
+        - alert: VaultwardenPostgresNotReady
+          annotations:
+            summary: >-
+              {{ $labels.pod }} has not been ready for 20 minutes - the Vaultwarden
+              standby has probably stopped following rra-team
+            description: >-
+              Check the postgres container logs for "requested timeline N is not
+              a child of this server's history" or "new timeline N forked off".
+              If either appears, the standby has to be re-cloned. See "Re-clone
+              the standby" in kubernetes/apps/vaultwarden/vaultwarden/README.md.
+          expr: |-
+            kube_pod_status_ready{namespace="vaultwarden", pod=~"vaultwarden-postgres-[0-9]+", condition="true"} == 0
+          for: 20m
+          labels:
+            severity: critical
