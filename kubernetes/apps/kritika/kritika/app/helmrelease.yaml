@@ -142,7 +142,7 @@ spec:
             reporting it, and say in the finding what the cluster showed. This
             applies to the first review, not only to replies: when the change
             bumps a chart or app major version, changes a CRD or API version, or
-            touches cluster-scoped resources (CRDs, RBAC, Gateways,
+            touches cluster-wide or shared resources (CRDs, RBAC, Gateways,
             StorageClasses, webhooks), read the affected live resources before
             you write findings or the summary, and name in the summary what you
             read. Do not tell the reader to check the cluster after merge for
