@@ -45,7 +45,7 @@ patches:
         # Every re-clone of the standby needs an empty archive prefix, so the
         # serverName carries a generation instead of the default ${APP}-postgres.
         # Bump it on the next re-clone; older prefixes stay as backups until
-        # Garage's retention or a manual purge removes them.
+        # a manual purge removes them - the backup bucket has no expiration rule.
         plugins:
           - name: barman-cloud.cloudnative-pg.io
             isWALArchiver: true
