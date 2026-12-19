@@ -57,13 +57,23 @@ spec:
             "id:10001,phase:1,pass,nolog,ctl:ruleEngine=Off,skipAfter:END-LAN-EXEMPT"
 
           # Exempts the Hetzner nodes' image pulls on the registry host only.
-          # IPv4 only: the nodes publish no IPv6 address. Remove the IPs when
-          # the servers are deleted, as Hetzner reassigns released addresses.
+          # IPv4 only: the nodes publish no IPv6 address. Remove the IPs, here
+          # and in 10044, when the servers are deleted, as Hetzner reassigns
+          # released addresses.
           - >-
             SecRule REMOTE_ADDR "@ipMatch 142.132.214.102,168.119.13.234,188.40.139.81"
             "id:10043,phase:1,pass,nolog,chain,skipAfter:END-LAN-EXEMPT"
           - >-
             SecRule REQUEST_HEADERS:Host "@rx ^registry\.${SECRET_DOMAIN_REGEX}(?::\d+)?$"
+            "t:none,ctl:ruleEngine=Off"
+
+          # Exempts git.nilsit.dev's webhooks on kritika, sent from the same
+          # nodes. kritika verifies each delivery's signature.
+          - >-
+            SecRule REMOTE_ADDR "@ipMatch 142.132.214.102,168.119.13.234,188.40.139.81"
+            "id:10044,phase:1,pass,nolog,chain,skipAfter:END-LAN-EXEMPT"
+          - >-
+            SecRule REQUEST_HEADERS:Host "@rx ^kritika\.${SECRET_DOMAIN_REGEX}(?::\d+)?$"
             "t:none,ctl:ruleEngine=Off"
 
           # Exempts GitHub's webhook senders on the receiver hosts only.
