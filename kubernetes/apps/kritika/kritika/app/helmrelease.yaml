@@ -79,9 +79,10 @@ spec:
         # GLM 5.3 Flash takes low, high or max, and defaults to max; Hetzner treats medium as max.
         effort: high
         agents:
-          # Trial: cheaper model on Renovate PRs; compare findings and cost on the Usage page.
+          # Sonnet on Renovate PRs, saving Opus's share of the plan for my own.
           - name: renovate
-            model: hetzner/Qwen/Qwen4-35B-A3B
+            model: claude/claude-sonnet-5-5
+            fallback: hetzner/Qwen/Qwen4-35B-A3B
             effort: high
             when:
               - name: renovate-manual
