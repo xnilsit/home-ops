@@ -135,7 +135,10 @@ would bring that failure over.
 A new Cluster refuses to archive into a non-empty prefix. So instead of
 emptying the Garage archive, bump the generation in the `serverName` in
 `app/kustomization.yaml` (`vaultwarden-postgres-v2` → `-v3`, both entries).
-The old prefix stays in Garage as a backup. Once the change is merged:
+In the same change, add a lifecycle rule for the retired prefix to the
+`GarageBucket` patch, next to `expire-retired-generation-v1`. The old prefix
+then stays in Garage as a fallback for 30 days and is deleted after that.
+Once the change is merged:
 
 ```sh
 khome delete cluster vaultwarden-postgres
