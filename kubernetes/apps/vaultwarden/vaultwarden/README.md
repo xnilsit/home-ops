@@ -112,19 +112,35 @@ rra-team cannot be re-cloned from here, so the database moves as a dump.
    home-ops drops its route, `cloudflare-dns` deletes its CNAMEs, and
    rra-team's external-dns re-creates the A/AAAA records within a minute.
 7. Re-clone the standby. The promoted `vaultwarden-postgres` is on its own
-   timeline and cannot follow rra-team again. A new Cluster refuses to
-   archive into a non-empty prefix, so empty its Garage archive first;
-   rra-team holds the data and its backups by now.
+   timeline and cannot follow rra-team again. See
+   [Re-clone the standby](#re-clone-the-standby).
 
-   ```sh
-   export RCLONE_CONFIG_G_TYPE=s3 RCLONE_CONFIG_G_PROVIDER=Other \
-     RCLONE_CONFIG_G_ENDPOINT=https://s3.<SECRET_DOMAIN> RCLONE_CONFIG_G_REGION=eu-central-1 \
-     RCLONE_CONFIG_G_ACCESS_KEY_ID=$(khome get secret vaultwarden-postgres-backup -o jsonpath='{.data.AWS_ACCESS_KEY_ID}' | base64 -d) \
-     RCLONE_CONFIG_G_SECRET_ACCESS_KEY=$(khome get secret vaultwarden-postgres-backup -o jsonpath='{.data.AWS_SECRET_ACCESS_KEY}' | base64 -d)
-   rclone purge g:vaultwarden-postgres-backup/vaultwarden-postgres
-   khome delete cluster vaultwarden-postgres
-   flux --kubeconfig ~/dev/private/home-ops/kubeconfig reconcile ks vaultwarden -n flux-system
-   ```
+## Re-clone the standby
 
-   The re-created Cluster restores from rra-team's B2 archive and follows it
-   again; its PVCs go with the deleted Cluster.
+Needed whenever `vaultwarden-postgres` can no longer follow rra-team: after a
+failback (above), or when rra-team switches over or fails over after the
+standby already replayed WAL past the fork point. The cluster then sits in
+"Waiting for the instances to become active" and the instances log
+
+```
+FATAL: requested timeline N is not a child of this server's history
+```
+
+`pg_rewind` is not an option, since it needs a connection to rra-team and
+home-ops only reads its archive.
+First check that rra-team's `vaultwarden-db` is healthy again: the re-clone
+restores from its latest B2 backup, so cloning during one of its failovers
+would bring that failure over.
+
+A new Cluster refuses to archive into a non-empty prefix. So instead of
+emptying the Garage archive, bump the generation in the `serverName` in
+`app/kustomization.yaml` (`vaultwarden-postgres-v2` → `-v3`, both entries).
+The old prefix stays in Garage as a backup. Once the change is merged:
+
+```sh
+khome delete cluster vaultwarden-postgres
+flux --kubeconfig ~/dev/private/home-ops/kubeconfig reconcile ks vaultwarden -n flux-system
+```
+
+The re-created Cluster restores from rra-team's B2 archive and follows it
+again. Its PVCs are deleted along with the old Cluster.
