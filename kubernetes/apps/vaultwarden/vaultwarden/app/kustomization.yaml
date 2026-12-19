@@ -41,7 +41,17 @@ patches:
               name: barman-cloud.cloudnative-pg.io
               parameters:
                 barmanObjectName: ${APP}-postgres-store
-                serverName: ${APP}-postgres
+                serverName: ${APP}-postgres-v2
+        # Every re-clone of the standby needs an empty archive prefix, so the
+        # serverName carries a generation instead of the default ${APP}-postgres.
+        # Bump it on the next re-clone; older prefixes stay as backups until
+        # Garage's retention or a manual purge removes them.
+        plugins:
+          - name: barman-cloud.cloudnative-pg.io
+            isWALArchiver: true
+            parameters:
+              barmanObjectName: ${APP}-postgres-store
+              serverName: ${APP}-postgres-v2
   # The sidecar also reads rra-team's archive on B2, which rejects the new
   # default checksum headers.
   - patch: |-
