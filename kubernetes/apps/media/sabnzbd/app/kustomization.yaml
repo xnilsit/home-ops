@@ -8,5 +8,7 @@ components:
   - ../../../../components/oidc
   - ../../../../components/oidc-probe
 resources:
+  # AirVPN WireGuard credentials, from the client area config generator.
+  - ./secret.sops.yaml
   - ./externalsecret.yaml
   - ./helmrelease.yaml
