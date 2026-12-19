@@ -33,9 +33,11 @@ spec:
               MERIDIAN_DEFAULT_AGENT: passthrough
               MERIDIAN_DEFAULT_PROFILE: claude
               # Stop routing to an account once it draws paid Extra Usage, answering 429
-              # so GLM takes over. Not a hard cap: the first paid turn still runs.
-              # Only priority routing reads it.
+              # so GLM takes over. Only priority routing reads it, and only with two or
+              # more profiles, so claude-2 is a second setup-token of the same subscription.
+              # Not a hard cap: each profile learns of Extra Usage from its own paid turn.
               MERIDIAN_ROUTING: priority
+              MERIDIAN_PROFILE_ORDER: claude,claude-2
               MERIDIAN_CLAUDE_EXTRA_USAGE: never
               # Kritika's catalog stays whole rather than behind ToolSearch.
               MERIDIAN_DEFER_TOOL_THRESHOLD: 0
@@ -47,7 +49,7 @@ spec:
               # MERIDIAN_API_KEY
               - secretRef:
                   name: meridian-api-key
-              # MERIDIAN_PROFILES, holding the setup-token
+              # MERIDIAN_PROFILES, holding the claude and claude-2 setup-tokens
               - secretRef:
                   name: meridian-secret
             probes:

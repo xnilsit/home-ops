@@ -18,9 +18,10 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      # Unix time the setup-token in secret.sops.yaml expires, a year after
-      # `claude setup-token`: date -d '+1 year' +%s. MeridianClaudeTokenExpiring reads it.
+      # Unix time each setup-token in secret.sops.yaml expires, a year after
+      # `claude setup-token`: date -d '+1 year' +%s. MeridianClaudeTokenExpiring reads them.
       CLAUDE_TOKEN_EXPIRES_AT: "1829214743"
+      CLAUDE_2_TOKEN_EXPIRES_AT: "1829216468"
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
