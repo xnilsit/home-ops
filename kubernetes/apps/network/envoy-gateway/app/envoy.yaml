@@ -303,6 +303,23 @@ spec:
       # One replica: the class-level minAvailable: 1 would block every drain.
       envoyPDB:
         minAvailable: 0
+      # Cluster-internal at fixed addresses, which kritika's egress.allow names.
+      # Picked from the service CIDRs' static bands, which dynamic allocation
+      # avoids. The class-level dual-stack fields are repeated, in case the patch
+      # replaces rather than merges.
+      envoyService:
+        type: ClusterIP
+        patch:
+          type: StrategicMerge
+          value:
+            spec:
+              ipFamilyPolicy: RequireDualStack
+              ipFamilies:
+                - "IPv4"
+                - "IPv6"
+              clusterIPs:
+                - "10.43.0.157"
+                - "fd2e:9a41:6b8c:4300::9d"
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
@@ -310,6 +327,7 @@ metadata:
   # Addresses of its own for kritika's egress allowlist, which applies to every
   # review: allowing envoy-internal's would open all its LAN-only routes to them.
   # One listener, so its addresses serve the rra-team API route and nothing else.
+  # A ClusterIP Service (EnvoyProxy envoy-kritika), so the LAN cannot reach it.
   name: envoy-kritika
 spec:
   gatewayClassName: envoy
@@ -318,8 +336,6 @@ spec:
       group: gateway.envoyproxy.io
       kind: EnvoyProxy
       name: envoy-kritika
-    annotations:
-      lbipam.cilium.io/ips: "192.168.1.157,fd2e:9a41:6b8c:1::157"
   listeners:
     - name: https
       protocol: HTTPS
