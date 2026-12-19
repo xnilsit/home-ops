@@ -1,7 +1,7 @@
 ---
 # The rra-team cluster's API, for kritika's reviews of rra.team merge requests.
 # kritika's egress gateway only dials port 443 and trusts public CAs, so this
-# route serves the rra-team API (port 6443) on envoy-internal with the LAN certificate.
+# route serves the rra-team API (port 6443) on envoy-kritika with the LAN certificate.
 # GET only; the gateway adds the kritika-reader token (rra.team
 # cluster-bootstrap manifests/kritika-reader.yaml), whose RBAC reads everything
 # but Secrets, pod subresources and k3s HelmCharts.
@@ -52,7 +52,8 @@ spec:
   hostnames:
     - "k8s-rra.${SECRET_DOMAIN}"
   parentRefs:
-    - name: envoy-internal
+    # Its own gateway: see envoy-kritika in network/envoy-gateway.
+    - name: envoy-kritika
       namespace: network
       sectionName: https
   rules:

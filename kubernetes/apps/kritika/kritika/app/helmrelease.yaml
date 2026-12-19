@@ -81,11 +81,12 @@ spec:
         allow:
           - ghcr.io
           - pkg-containers.githubusercontent.com
-          # The rra-team cluster's API on envoy-internal (./rra-team-kube-api.yaml),
-          # with envoy-internal's addresses, which the gateway refuses otherwise.
+          # The rra-team cluster's API (./rra-team-kube-api.yaml), with the private
+          # addresses of envoy-kritika, which serves that route alone. This list
+          # applies to every account's reviews, so never a shared gateway's.
           - k8s-rra.${SECRET_DOMAIN}
-          - 192.168.1.150
-          - fd2e:9a41:6b8c:1::150
+          - 192.168.1.157
+          - fd2e:9a41:6b8c:1::157
         credentials:
           # Read-only, no Secrets. rra.team's repositories are private: home-ops is
           # public, and a Renovate body could get the agent to post what it read.
