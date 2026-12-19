@@ -14,7 +14,7 @@ services:
       # No create_host_path: if volume2 is not mounted (DSM update before syno_hdd_db reran), refuse
       # to start rather than come up as a new, empty node on the system partition.
       - type: bind
-        source: /volume2/garage/meta
+        source: /volume2/garage-meta/meta
         target: /var/lib/garage/meta
         bind:
           create_host_path: false

@@ -52,8 +52,8 @@ clients retry until it is back.
    docker stop $(docker ps -aq -f label=com.docker.compose.service=doco-cd)
    docker exec garage /garage meta snapshot
    docker stop garage
-   cp -a /volume2/garage/meta /volume2/garage/meta.rf1
-   rm /volume2/garage/meta/cluster_layout
+   cp -a /volume2/garage-meta/meta /volume2/garage-meta/meta.rf1
+   rm /volume2/garage-meta/meta/cluster_layout
    ```
 
 4. Merge the PR that switches the NAS, this node and the gateways to `replication_factor = 2`. Then

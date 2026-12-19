@@ -31,7 +31,7 @@ can dial it back:
    ```sh
    # DSM has no mountpoint(1), and df on an unmounted /volume2 just reports /
    grep -q ' /volume2 ' /proc/mounts || { echo "volume2 not mounted, run the Synology_HDD_db task first"; exit 1; }
-   mkdir -p /volume2/garage/meta /volume1/garage/data
+   mkdir -p /volume2/garage-meta/meta /volume1/garage/data
    ```
 
    Metadata lives on `volume2`, a RAID1 pool on the two M.2 NVMe drives; data stays on `volume1`'s
@@ -39,6 +39,10 @@ can dial it back:
    blocked on disk I/O and the cluster lost write quorum. The DS1019+ does not offer M.2 pools by
    itself: [Synology_HDD_db](https://github.com/007revad/Synology_HDD_db) enables them and runs
    at boot from Task Scheduler, so a DSM update cannot switch it off again.
+
+   `garage-meta` is a DSM shared folder (Control Panel → Shared Folder, on Volume 2), not a plain
+   directory. DSM treats every top-level directory on a volume as a share, and at boot it renamed
+   an unregistered `/volume2/garage` to `garage_1` because `/volume1/garage` already owns that name.
 
 2. doco-cd deploys `compose.yaml` with `garage.toml` from this directory (see
    `synology/README.md`). `secret.sops.env` holds the RPC secret and admin token, which must match
