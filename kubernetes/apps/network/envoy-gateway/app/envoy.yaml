@@ -280,33 +280,35 @@ spec:
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
-  # Sizing for envoy-kritika, which carries one low-traffic route.
+  # envoy-kritika's whole config, merged with nothing: Envoy Gateway cannot
+  # strategic-merge an envoyService.patch into the class-level one, and on that
+  # error it drops this resource for the class defaults, a LoadBalancer.
   name: envoy-kritika
 spec:
-  mergeType: StrategicMerge
+  # As the class-level proxy: the dual-stack ClusterIPs below need it.
+  ipFamily: DualStack
   logging:
-    # Repeated from the class-level proxy; see envoy-waf.
     level:
       default: info
   provider:
     type: Kubernetes
     kubernetes:
+      # One replica for one low-traffic route, and no PDB, which would block drains.
       envoyDeployment:
         replicas: 1
+        pod:
+          priorityClassName: cluster-infra
         container:
+          imageRepository: mirror.gcr.io/envoyproxy/envoy
           resources:
             requests:
               cpu: 10m
               memory: 64Mi
             limits:
               memory: 256Mi
-      # One replica: the class-level minAvailable: 1 would block every drain.
-      envoyPDB:
-        minAvailable: 0
       # Cluster-internal at fixed addresses, which kritika's egress.allow names.
       # Picked from the service CIDRs' static bands, which dynamic allocation
-      # avoids. The class-level dual-stack fields are repeated, in case the patch
-      # replaces rather than merges.
+      # avoids.
       envoyService:
         type: ClusterIP
         patch:
@@ -320,6 +322,8 @@ spec:
               clusterIPs:
                 - "10.43.0.157"
                 - "fd2e:9a41:6b8c:4300::9d"
+  shutdown:
+    drainTimeout: 180s
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
