@@ -76,13 +76,15 @@ spec:
         model: claude/claude-opus-5-5
         # Takes the step when the token is rejected or the plan's limit is used up.
         fallback: hetzner/zai-org/GLM-5.3-Flash
-        # GLM 5.3 Flash takes low, high or max, and defaults to max; Hetzner treats medium as max.
-        effort: high
+        # Medium for Claude. The fallback reasons as hard, and GLM 5.3 Flash takes
+        # low, high or max: Hetzner treats medium as max, GLM's default anyway.
+        effort: medium
         agents:
-          # Trial: cheaper model on Renovate PRs; compare findings and cost on the Usage page.
+          # Sonnet on Renovate PRs, saving Opus's share of the plan for my own.
           - name: renovate
-            model: hetzner/Qwen/Qwen4-35B-A3B
-            effort: high
+            model: claude/claude-sonnet-5-5
+            fallback: hetzner/Qwen/Qwen4-35B-A3B
+            effort: medium
             when:
               - name: renovate-manual
                 expr: 'pr.bot && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")'
@@ -117,7 +119,7 @@ spec:
             expr: pr.draft
       tuning:
         agent:
-          # Room for GLM's reasoning at high effort; 16384 cut steps off before any tool call.
+          # Room for GLM's reasoning as fallback; 16384 cut steps off before any tool call.
           maxOutputTokensPerStep: 32768
         configFile:
           # A single long step at Hetzner's ~60 tokens/s takes up to ~9m.
