@@ -44,14 +44,35 @@ patches:
                 serverName: ${APP}-postgres-v2
         # Every re-clone of the standby needs an empty archive prefix, so the
         # serverName carries a generation instead of the default ${APP}-postgres.
-        # Bump it on the next re-clone; older prefixes stay as backups until
-        # a manual purge removes them - the backup bucket has no expiration rule.
+        # Bump it on the next re-clone, and add a lifecycle rule for the
+        # retired prefix in the GarageBucket patch below.
         plugins:
           - name: barman-cloud.cloudnative-pg.io
             isWALArchiver: true
             parameters:
               barmanObjectName: ${APP}-postgres-store
               serverName: ${APP}-postgres-v2
+  # Expire the archive prefixes of retired standby generations (see the
+  # serverName above). Scoped by prefix, never the live one: barman's own
+  # retention prunes that, and a blanket expiry by age would delete the base
+  # backup its WAL chain starts from. The trailing slash keeps the rule off
+  # ${APP}-postgres-v2/. Garage replaces the bucket's rules wholesale, so the
+  # component's multipart rule is repeated here.
+  - patch: |-
+      apiVersion: garage.rajsingh.info/v1beta1
+      kind: GarageBucket
+      metadata:
+        name: ${APP}-postgres-backup
+      spec:
+        lifecycle:
+          rules:
+            - id: abort-incomplete-mpu
+              abortIncompleteMultipartUploadDays: 3
+            # Retired 2026-12-19, when rra-team forked to timeline 18.
+            - id: expire-retired-generation-v1
+              filter:
+                prefix: ${APP}-postgres/
+              expirationDays: 30
   # The sidecar also reads rra-team's archive on B2, which rejects the new
   # default checksum headers.
   - patch: |-
