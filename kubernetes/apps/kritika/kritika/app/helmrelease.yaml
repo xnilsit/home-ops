@@ -205,6 +205,17 @@ spec:
                   app.kubernetes.io/controller: meridian
           ports:
             - port: 3456
+        # envoy-kritika's ClusterIP translates to its proxy pods' port 10443, where
+        # the rra-team API route is served; the chart allows 443 alone.
+        - to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: network
+              podSelector:
+                matchLabels:
+                  gateway.envoyproxy.io/owning-gateway-name: envoy-kritika
+          ports:
+            - port: 10443
       postgres:
         podSelector:
           cnpg.io/cluster: kritika-postgres
