@@ -106,8 +106,8 @@ spec:
             - name: silo-image
               expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
       trigger:
-        # A burst of Renovate rebases gets one review.
-        settle: 2m
+        # A burst of Renovate rebases gets one review; short enough not to hold up my own PRs.
+        settle: 1m
         include:
           - name: own
             expr: pr.author == "xnilsit"
