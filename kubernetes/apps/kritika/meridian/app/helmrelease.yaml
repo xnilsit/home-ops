@@ -32,6 +32,11 @@ spec:
               # the generic adapter takes its session from x-litellm-session-id.
               MERIDIAN_DEFAULT_AGENT: passthrough
               MERIDIAN_DEFAULT_PROFILE: claude
+              # Stop routing to an account once it draws paid Extra Usage, answering 429
+              # so GLM takes over. Not a hard cap: the first paid turn still runs.
+              # Only priority routing reads it.
+              MERIDIAN_ROUTING: priority
+              MERIDIAN_CLAUDE_EXTRA_USAGE: never
               # Kritika's catalog stays whole rather than behind ToolSearch.
               MERIDIAN_DEFER_TOOL_THRESHOLD: 0
               MERIDIAN_NO_FILE_CHANGES: 1
