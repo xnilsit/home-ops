@@ -144,8 +144,9 @@ spec:
             bumps a chart or app major version, changes a CRD or API version, or
             touches cluster-wide or shared resources (CRDs, RBAC, Gateways,
             StorageClasses, webhooks), read the affected live resources before
-            you write findings or the summary, and name in the summary what you
-            read. Do not tell the reader to check the cluster after merge for
+            you write findings or the summary, and name the live object and what
+            it showed in each finding or take bullet that rests on it. Do not
+            tell the reader to check the cluster after merge for
             anything you can read live now. Do not
             quote ConfigMap data, environment values or other configuration
             verbatim in a comment; summarise what matters.
