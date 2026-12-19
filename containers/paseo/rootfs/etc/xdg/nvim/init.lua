@@ -305,7 +305,7 @@ local tools = {
   -- renovate: datasource=github-releases depName=LuaLS/lua-language-server
   { 'lua-language-server', version = '3.19.4' },
   -- renovate: datasource=github-releases depName=artempyanykh/marksman versioning=loose
-  { 'marksman', version = '2026-02-08' },
+  { 'marksman', version = '2026-12-18' },
   -- renovate: datasource=github-releases depName=astral-sh/ruff
   { 'ruff', version = '0.17.8' },
   -- renovate: datasource=npm depName=typescript-language-server
@@ -347,7 +347,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
   ['nvim-lua/plenary.nvim'] = { commit = '74b06c6c75e4eeb3108ec01852001636d85a932b' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-mini/mini.nvim branch=main
-  ['nvim-mini/mini.nvim'] = { commit = 'f611abdd2ce4fc5851ff971b914848c98054fe46' },
+  ['nvim-mini/mini.nvim'] = { commit = 'e94284c2a9f0aeda0b3f84c2f60b34b871e07ac7' },
   -- renovate: datasource=github-tags depName=lukas-reineke/indent-blankline.nvim
   ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.1' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason.nvim branch=main
@@ -373,7 +373,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
   ['debugloop/telescope-undo.nvim'] = { commit = '928d0c2dc9606e01e2cc547196f48d2eaecf58e5' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter branch=main
-  ['nvim-treesitter/nvim-treesitter'] = { commit = '194492ac65136f5ad94e1815624cc8c2c59851c1' },
+  ['nvim-treesitter/nvim-treesitter'] = { commit = 'f06404ea8171441169e7007c9d2729942e864db3' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-textobjects branch=main
   ['nvim-treesitter/nvim-treesitter-textobjects'] = { commit = '5c7b0263797dfd1bd6202f2b219f3b53a80b2187' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-context branch=master
