@@ -39,6 +39,15 @@ spec:
           clientId: {env: GITHUB_APP_CLIENT_ID}
           privateKey: {env: GITHUB_APP_PRIVATE_KEY}
           webhookSecret: {env: GITHUB_APP_WEBHOOK_SECRET}
+      gitlab:
+        # Webhook path /hooks/gitlab, one webhook per project unless the instance has Premium.
+        gitlab:
+          host: git.nilsit.dev
+          accounts:
+            - rra.team
+          token: {env: GITLAB_TOKEN}
+          runnerToken: {env: GITLAB_RUNNER_TOKEN}
+          webhookSecret: {env: GITLAB_WEBHOOK_SECRET}
       providers:
         # Claude subscription through Meridian (../../meridian). No pricing: the plan is flat.
         claude:
@@ -86,8 +95,12 @@ spec:
             fallback: hetzner/Qwen/Qwen4-35B-A3B
             effort: medium
             when:
-              - name: renovate-manual
-                expr: 'pr.bot && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")'
+              - &renovateManual
+                # GitLab's renovatebot is a plain user, so pr.bot is false there.
+                name: renovate-manual
+                expr: >-
+                  (pr.bot || (pr.url.startsWith("https://git.nilsit.dev/") && pr.author == "renovatebot"))
+                  && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")
       rules:
         # Silo has no tags or release notes upstream; the image labels name the commits.
         - id: silo-changes
@@ -109,11 +122,11 @@ spec:
         # A burst of Renovate rebases gets one review; short enough not to hold up my own PRs.
         settle: 1m
         include:
+          # Logins are per forge: xnilsit on GitHub, nilsit on git.nilsit.dev.
           - name: own
-            expr: pr.author == "xnilsit"
+            expr: pr.author == "xnilsit" || (pr.url.startsWith("https://git.nilsit.dev/") && pr.author == "nilsit")
           # Renovate writes this line into every PR body it will merge itself.
-          - name: renovate-manual
-            expr: 'pr.bot && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")'
+          - *renovateManual
         exclude:
           - name: draft
             expr: pr.draft
@@ -125,7 +138,8 @@ spec:
           # A single long step at Hetzner's ~60 tokens/s takes up to ~9m.
           defaultAgentTimeout: 45m
     envFrom:
-      # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET, HETZNER_INFERENCE_TOKEN
+      # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET, HETZNER_INFERENCE_TOKEN,
+      # GITLAB_TOKEN, GITLAB_RUNNER_TOKEN, GITLAB_WEBHOOK_SECRET
       - secretRef:
           name: kritika-secret
     env:
