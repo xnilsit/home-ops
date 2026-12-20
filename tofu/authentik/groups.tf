@@ -24,6 +24,8 @@ locals {
     # OxiCloud login; the -admin one maps to OxiCloud's admin role.
     "oxicloud"       = {}
     "oxicloud-admin" = {}
+    # Nametag login; Nametag has no admin role to map a second group to.
+    "nametag" = {}
     # Silo login; the -admin one maps to Silo's admin role.
     "silo"       = {}
     "silo-admin" = {}

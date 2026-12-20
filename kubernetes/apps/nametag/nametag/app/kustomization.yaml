@@ -1,0 +1,15 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  # The database on the shared CNPG cluster.
+  - ../../../../components/postgres-shared
+  # Its own ACL user on the shared Dragonfly, for rate limiting.
+  - ../../../../components/dragonfly-shared
+  # Provisions the photos PVC (named ${APP}) and snapshots it to the NAS.
+  - ../../../../components/kopiur/backup
+resources:
+  - ./externalsecret-oidc.yaml
+  - ./secret.sops.yaml
+  - ./helmrelease.yaml

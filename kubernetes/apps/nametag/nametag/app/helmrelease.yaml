@@ -1,0 +1,280 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: nametag
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.4.0
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  interval: 1h
+  values:
+    controllers:
+      nametag:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        # Sessions are JWTs and rate limits live in Dragonfly, so either pod
+        # answers any request. Each one runs `prisma migrate deploy` on start;
+        # its advisory lock makes the second wait, which is why the database
+        # URL names pg-shared-rw rather than the transaction-mode pooler.
+        replicas: 2
+        strategy: RollingUpdate
+        podDisruptionBudget:
+          maxUnavailable: 1
+        pod:
+          topologySpreadConstraints:
+            - maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: ScheduleAnyway
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/controller: nametag
+        containers:
+          app:
+            image: &image
+              repository: registry.nilsit.de/ghcr.io/mattogodoy/nametag
+              tag: 0.69.0@sha256:d54f529e0416a038a2fdd958f9301cdb21b2bcb4caf182e5e95d03389018addd
+            env:
+              PORT: &port 3000
+              TZ: &tz Europe/Berlin
+              LOG_LEVEL: info
+              NEXTAUTH_URL: https://nametag.${SECRET_DOMAIN}
+              DB_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: &pgSecret nametag-pg-shared
+                    key: username
+              DB_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: *pgSecret
+                    key: password
+              # Direct, not through the pooler: see replicas above. pg reads a
+              # bare sslmode=require as verify-full, which CNPG's own CA fails;
+              # uselibpqcompat gives it libpq's meaning, encrypt without
+              # verifying. Prisma's migrate engine accepts the same string.
+              DATABASE_URL:
+                value: postgresql://$(DB_USER):$(DB_PASSWORD)@pg-shared-rw.database.svc.cluster.local:5432/nametag?sslmode=require&uselibpqcompat=true
+                # The chart sorts env by name; $(VAR) only expands a variable
+                # declared earlier.
+                dependsOn:
+                  - DB_USER
+                  - DB_PASSWORD
+              # Its own ACL user on the shared Dragonfly. Only rate-limit
+              # counters; if it is unreachable Nametag lets requests through.
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: nametag-dragonfly-auth
+                    key: url
+              # Cloudflare appends the visitor to X-Forwarded-For and envoy
+              # appends cloudflared, so the visitor is second from the right.
+              # A LAN client reaching envoy directly could choose its own
+              # bucket; the public path cannot.
+              TRUSTED_PROXY_HEADER: x-forwarded-for
+              TRUSTED_PROXY_COUNT: "2"
+              OIDC_ISSUER_URL: ${AUTHENTIK_URL}/application/o/home-ops-nametag/
+              OIDC_DISPLAY_NAME: authentik
+              OIDC_CLIENT_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: &oidcSecret nametag-oidc
+                    key: client-id
+              OIDC_CLIENT_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: *oidcSecret
+                    key: client-secret
+              # Takes the password form, reset and sign-up page away: accounts
+              # only come from a first login through the nametag group. Costs
+              # break-glass: an authentik outage locks everyone out.
+              DISABLE_PASSWORD_LOGIN: "true"
+              SMTP_HOST: mx.nilsit.email
+              SMTP_PORT: "465"
+              SMTP_SECURE: "true"
+              SMTP_USER: &mail nametag@nilsit.de
+              SMTP_FROM: Nametag <nametag@nilsit.de>
+              EMAIL_DOMAIN: nilsit.de
+              VAPID_SUBJECT: mailto:nametag@nilsit.de
+              PHOTO_STORAGE_PATH: &photos /app/data/photos
+            envFrom:
+              # NEXTAUTH_SECRET, CRON_SECRET, VAPID_*_KEY, SMTP_PASS
+              - secretRef:
+                  name: &secret nametag-secret
+            probes:
+              # The port only: /api/health queries Postgres, and a pg-shared
+              # switchover must not restart both pods.
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 3
+                  failureThreshold: 3
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: &health /api/health
+                    port: *port
+                  periodSeconds: 10
+                  timeoutSeconds: 3
+                  failureThreshold: 3
+              # Migrations and the seed run before the server listens, and the
+              # second pod waits on the first's migration lock.
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: *port
+                  periodSeconds: 10
+                  failureThreshold: 30
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 1Gi
+      # The four scheduled endpoints, called with the same image's node so no
+      # second image has to be tracked. Times are the compose file's.
+      reminders: &cron
+        type: cronjob
+        cronjob: &cronjob
+          schedule: "0 8 * * *"
+          timeZone: *tz
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 3
+          backoffLimit: 2
+        containers:
+          app: &cronContainer
+            image: *image
+            command:
+              - "node"
+              - "-e"
+              - |
+                fetch(process.env.ENDPOINT, { headers: { Authorization: "Bearer " + process.env.CRON_SECRET } })
+                  .then(async (r) => { console.log(r.status, await r.text()); process.exit(r.ok ? 0 : 1); })
+                  .catch((e) => { console.error(e); process.exit(1); });
+            env:
+              ENDPOINT: http://nametag.nametag.svc.cluster.local:3000/api/cron/send-reminders
+              CRON_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: CRON_SECRET
+            securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 128Mi
+      purge:
+        <<: *cron
+        cronjob:
+          <<: *cronjob
+          schedule: "0 3 * * *"
+        containers:
+          app:
+            <<: *cronContainer
+            env:
+              ENDPOINT: http://nametag.nametag.svc.cluster.local:3000/api/cron/purge-deleted
+              CRON_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: CRON_SECRET
+      carddav:
+        <<: *cron
+        cronjob:
+          <<: *cronjob
+          schedule: "0 2,10,18 * * *"
+        containers:
+          app:
+            <<: *cronContainer
+            env:
+              ENDPOINT: http://nametag.nametag.svc.cluster.local:3000/api/cron/carddav-sync
+              CRON_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: CRON_SECRET
+      geocode:
+        <<: *cron
+        cronjob:
+          <<: *cronjob
+          schedule: "*/5 * * * *"
+        containers:
+          app:
+            <<: *cronContainer
+            env:
+              ENDPOINT: http://nametag.nametag.svc.cluster.local:3000/api/cron/geocode
+              CRON_SECRET:
+                valueFrom:
+                  secretKeyRef:
+                    name: *secret
+                    key: CRON_SECRET
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        # nextjs in the image, and what kopiur's mover reads the volume as.
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    persistence:
+      photos:
+        # Provisioned by components/kopiur/backup through its Restore populator;
+        # CephFS, so both replicas mount it.
+        existingClaim: nametag
+        advancedMounts:
+          nametag:
+            app:
+              - path: *photos
+      tmp:
+        type: emptyDir
+        advancedMounts:
+          nametag:
+            app:
+              - path: /tmp
+              # npx prisma, in the entrypoint, writes its npm cache to HOME.
+              - path: /home/nextjs
+                subPath: home
+              - path: /app/.next/cache
+                subPath: next-cache
+    service:
+      app:
+        controller: nametag
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/endpoint: |
+            path: /api/health
+        hostnames:
+          - "nametag.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
