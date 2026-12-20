@@ -55,4 +55,9 @@ spec:
     namespace: flux-system
   wait: true
   interval: 1h
+  # A new ACL user lands with its password ExternalSecret, which the ACL one
+  # reads before ESO has minted it: dragonfly-acl reports Failed for a moment,
+  # and the health check above fails fast on that. Without this the retry, and
+  # every app depending on this, waits out the full interval.
+  retryInterval: 2m
   timeout: 15m
