@@ -12,7 +12,7 @@
 # back to blocky:
 #
 #   git clone --depth 1 https://github.com/uklans/cache-domains.git && cd cache-domains
-#   cat $(jq -r '.cache_domains[].domain_files[]' cache_domains.json | sort -u) \
+#   awk 1 $(jq -r '.cache_domains[].domain_files[]' cache_domains.json | sort -u) \
 #     | sed 's/#.*//' | tr -d ' \r' | grep -v '^$' | sed 's/^\*\.//' | sort -u \
 #     | awk '{print "    " $0 ": 192.168.1.60"}'
 conditional:
@@ -26,9 +26,11 @@ conditional:
     assetcdn.102.arenanetworks.com: 192.168.1.60
     assetcdn.103.arenanetworks.com: 192.168.1.60
     assets1.xboxlive.com: 192.168.1.60
+    assets1.xboxlive.com.edgesuite.net: 192.168.1.60
     assets1.xboxlive.com.nsatc.net: 192.168.1.60
     assets2.xboxlive.com: 192.168.1.60
     blizzard.vo.llnwd.net: 192.168.1.60
+    blur-updates.lanparty.fyi: 192.168.1.60
     blzddist1-a.akamaihd.net: 192.168.1.60
     blzddist2-a.akamaihd.net: 192.168.1.60
     blzddist3-a.akamaihd.net: 192.168.1.60
@@ -42,11 +44,14 @@ conditional:
     cdn2.unrealengine.com: 192.168.1.60
     cdn3.unrealengine.com: 192.168.1.60
     cdn.blizzard.com: 192.168.1.60
+    cdn.c.shop.nintendowifi.net: 192.168.1.60
     cdn-eu1.homecomingservers.com: 192.168.1.60
     cdn-na1.homecomingservers.com: 192.168.1.60
     cdn-na2.homecomingservers.com: 192.168.1.60
     cdn-na3.homecomingservers.com: 192.168.1.60
     cdn-patch.swtor.com: 192.168.1.60
+    cdn.shop.wii.com: 192.168.1.60
+    cdn.t.shop.nintendowifi.net: 192.168.1.60
     cdn.ubi.com: 192.168.1.60
     cdn.unrealengine.com: 192.168.1.60
     cdn.zaonce.net: 192.168.1.60
@@ -55,6 +60,7 @@ conditional:
     cod-assets.cdn.callofduty.com: 192.168.1.60
     cod-assets.cdn.callofduty.com.edgesuite.net: 192.168.1.60
     content.warframe.com: 192.168.1.60
+    ctr.shop.nintendo.net: 192.168.1.60
     d1.xboxlive.com: 192.168.1.60
     dist.blizzard.com: 192.168.1.60
     dist.blizzard.com.edgesuite.net: 192.168.1.60
@@ -77,6 +83,8 @@ conditional:
     download3.epicgames.com: 192.168.1.60
     download4.epicgames.com: 192.168.1.60
     download.epicgames.com: 192.168.1.60
+    download.xbox.com: 192.168.1.60
+    download.xbox.com.edgesuite.net: 192.168.1.60
     dyn.riotcdn.net: 192.168.1.60
     ecs-lp1.hac.shop.nintendo.net: 192.168.1.60
     edge.blizzard.top.comcast.net: 192.168.1.60
@@ -95,8 +103,11 @@ conditional:
     gst.prod.dl.playstation.net: 192.168.1.60
     hac.lp1.d4c.nintendo.net: 192.168.1.60
     hac.lp1.eshop.nintendo.net: 192.168.1.60
+    hac.p01.d4c.nintendo.net: 192.168.1.60
+    hac.p01.eshop.nintendo.net: 192.168.1.60
     idbe-wup.cdn.nintendo.net: 192.168.1.60
     idbe-wup.cdn.nintendo.net.edgekey.net: 192.168.1.60
+    kanzashi-wup.cdn.nintendo.net: 192.168.1.60
     l3cdn.riotgames.com: 192.168.1.60
     lancache.steamcontent.com: 192.168.1.60
     level3.blizzard.com: 192.168.1.60
@@ -108,7 +119,6 @@ conditional:
     microsoft.com.edgesuite.net: 192.168.1.60
     nydus.battle.net: 192.168.1.60
     officecdn.microsoft.com: 192.168.1.60
-    officecdn.microsoft.com.edgesuite.net: 192.168.1.60
     origin-a.akamaihd.net: 192.168.1.60
     patchcdn.pathofexile.com: 192.168.1.60
     patch-dl.ffxiv.com: 192.168.1.60
@@ -118,9 +128,9 @@ conditional:
     playstation4.sony.akadns.net: 192.168.1.60
     pls.patch.daybreakgames.com: 192.168.1.60
     psnobj.prod.dl.playstation.net: 192.168.1.60
-    receive-lp1.dg.srv.nintendo.net: 192.168.1.60
     riotgamespatcher-a.akamaihd.net: 192.168.1.60
     riotgamespatcher-a.akamaihd.net.edgesuite.net: 192.168.1.60
+    samurai-wup.cdn.nintendo.net: 192.168.1.60
     sgst.prod.dl.playstation.net: 192.168.1.60
     theia.dl.playstation.net: 192.168.1.60
     tmdb.np.dl.playstation.net: 192.168.1.60
