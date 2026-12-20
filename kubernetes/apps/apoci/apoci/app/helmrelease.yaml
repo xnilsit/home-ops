@@ -162,7 +162,11 @@ spec:
             # makes the registry token a requirement before anything is fetched.
             upstreams:
               enabled: true
-              fetchTimeout: 60s
+              # A blob fetch that hits this is dropped and starts over on the next
+              # request, so a layer that cannot download inside it never caches.
+              # ghcr serves this cluster at 2-4 MiB/s; 60s stranded Nametag's
+              # 212 MiB layer.
+              fetchTimeout: 10m
               registries:
                 - name: docker.io
                   endpoint: https://registry-1.docker.io
