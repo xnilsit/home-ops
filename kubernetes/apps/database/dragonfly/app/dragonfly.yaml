@@ -7,12 +7,13 @@ spec:
   # renovate: datasource=docker depName=ghcr.io/dragonflydb/dragonfly
   image: registry.nilsit.de/ghcr.io/dragonflydb/dragonfly:v2.2.1@sha256:5fb33b152ccf54d304e1914cb6b94e0a18f06a70140762f50ed51a63de49c858
   replicas: 3
-  # Shared datastore backing blocky's DNS cache.
+  # Shared datastore: one ACL user and one database per consumer.
   priorityClassName: cluster-platform
-  authentication:
-    passwordFromSecret:
-      name: dragonfly-auth
-      key: password
+  # Instead of authentication.passwordFromSecret, whose single password would
+  # let every consumer SELECT every other's database.
+  aclFromSecret:
+    name: dragonfly-acl
+    key: acl
   podMetadata:
     annotations:
       kubectl.kubernetes.io/default-container: dragonfly

@@ -30,6 +30,8 @@ spec:
   postBuild:
     substitute:
       APP: *app
+      # Its database on the shared Dragonfly; must match the ACL's $0.
+      DRAGONFLY_DB: "0"
   prune: true
   sourceRef:
     kind: ExternalArtifact

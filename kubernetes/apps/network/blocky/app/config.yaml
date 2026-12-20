@@ -66,6 +66,8 @@ rateLimit:
   ipv6Prefix: 128
 redis:
   address: dragonfly.database.svc.cluster.local:6379
+  # blocky's own ACL user, pinned to database 0 - DRAGONFLY_DB in ../ks.yaml.
+  username: blocky
   password: file:/run/secrets/dragonfly/password
   database: 0
   # true so a bad password fails the pod instead of silently starting cacheless -

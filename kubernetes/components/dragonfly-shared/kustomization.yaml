@@ -2,5 +2,17 @@
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1alpha1
 kind: Component
+# Gives an app its own ACL user, pinned to its own database, on the shared
+# database/dragonfly. Pulls ${APP}-dragonfly-auth with keys username, password
+# and url into the app's namespace.
+#
+# Required in the app's ks.yaml postBuild.substitute:
+#   APP           the app name; also the ACL user name
+#   DRAGONFLY_DB  the database number the ACL pins the user to
+#
+# The user itself is declared in kubernetes/apps/database/dragonfly/app, in
+# externalsecret-users.yaml and externalsecret-acl.yaml; see the latter for
+# reloading the ACL after adding one. The app Kustomization must dependsOn
+# external-secrets-stores-database and dragonfly.
 resources:
   - ./externalsecret.yaml

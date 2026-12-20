@@ -20,7 +20,10 @@ spec:
     # Gates on the GarageKey being Ready, ie. the snapshot credentials existing.
     - name: garage
       namespace: flux-system
-    # Mints the auth password via ClusterGenerator/password
+    # The ACL file is rendered from the user passwords through this store
+    - name: external-secrets-stores-database
+      namespace: flux-system
+    # Mints the passwords via ClusterGenerator/password
     - name: external-secrets-generators
       namespace: flux-system
     - name: priority-classes
