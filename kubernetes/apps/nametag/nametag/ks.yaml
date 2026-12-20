@@ -1,0 +1,64 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/kustomization-kustomize-v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app nametag
+  namespace: flux-system
+spec:
+  targetNamespace: nametag
+  commonMetadata:
+    labels:
+      app.kubernetes.io/name: *app
+  path: ./kubernetes/apps/nametag/nametag/app
+  dependsOn:
+    # Writes the nametag-oidc Secret the ExternalSecret reads
+    - name: authentik-oidc
+      namespace: flux-system
+    # The OIDC credential comes through the tofu-controller store
+    - name: external-secrets-stores
+      namespace: flux-system
+    # Owns the ClusterSecretStore the database and Dragonfly credentials are
+    # pulled through
+    - name: external-secrets-stores-database
+      namespace: flux-system
+    # Mints the nametag ACL user the dragonfly-shared component pulls
+    - name: dragonfly
+      namespace: flux-system
+    - name: envoy-gateway
+      namespace: flux-system
+    # The photos PVC is provisioned through kopiur's Restore populator
+    - name: kopiur-repository
+      namespace: flux-system
+    # CephFS RWX for the photos, shared by both replicas
+    - name: rook-ceph-cluster
+      namespace: flux-system
+  postBuild:
+    substitute:
+      APP: *app
+      # Its database on the shared Dragonfly; must match the ACL's $1.
+      DRAGONFLY_DB: "1"
+      # uid 1001 is nextjs in the image.
+      KOPIUR_PUID: "1001"
+      KOPIUR_PGID: "1001"
+      KOPIUR_ACCESSMODES: ReadWriteMany
+      KOPIUR_STORAGECLASS: ceph-filesystem
+      KOPIUR_SNAPSHOTCLASS: csi-ceph-filesystem
+      # Contact photos at 256px; small.
+      KOPIUR_CAPACITY: 2Gi
+      KOPIUR_CRON: "H */6 * * *"
+      # A fresh volume holds no photos until somebody uploads one.
+      KOPIUR_VERIFY_EXPR: "stats.errors == 0"
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: *app
+      namespace: nametag
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: nametag-nametag
+    namespace: flux-system
+  wait: false
+  interval: 1h
+  timeout: 10m

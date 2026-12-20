@@ -217,6 +217,22 @@ locals {
       ]
     }
 
+    nametag = {
+      display_name = "Nametag"
+      description  = "People, relationships and reminders."
+      hostnames    = ["nametag.${var.domain}"]
+      icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/nametag.svg"
+      groups       = ["nametag"]
+      # Nametag links a login to an existing account by email only when
+      # email_verified is true.
+      email_verified = true
+      # Nametag links an account to `sub` once, so it only has to be stable.
+      gateway_callback = false
+      extra_redirect_uris = [
+        "https://nametag.${var.domain}/api/auth/callback/oidc",
+      ]
+    }
+
     grimoire = {
       display_name = "Grimoire"
       description  = "TTRPG library and campaigns."

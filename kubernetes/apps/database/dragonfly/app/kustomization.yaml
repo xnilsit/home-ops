@@ -4,8 +4,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   # Must precede the Dragonfly, which cannot start without its ACL file.
-  # externalsecret.yaml is still read by the ACL's transitional default user,
-  # and by components/dragonfly, whose per-app instances share it.
+  # externalsecret.yaml is no longer read here: it stays for components/dragonfly,
+  # whose per-app instances share it.
   - ./externalsecret.yaml
   - ./externalsecret-users.yaml
   - ./externalsecret-acl.yaml
