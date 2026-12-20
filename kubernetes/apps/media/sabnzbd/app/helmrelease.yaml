@@ -120,7 +120,9 @@ spec:
                 cpu: 10m
                 memory: 64Mi
               limits:
-                memory: 256Mi
+                # Steady ~70Mi, but the startup spike (servers.json, DNS block
+                # lists) went past 256Mi and got it OOMKilled.
+                memory: 512Mi
         containers:
           app:
             image: *image
