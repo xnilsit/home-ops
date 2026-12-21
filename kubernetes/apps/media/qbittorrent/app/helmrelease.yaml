@@ -22,7 +22,7 @@ spec:
         initContainers:
           downloads-dir:
             image: &image
-              repository: registry.nilsit.de/ghcr.io/home-operations/qbittorrent
+              repository: ghcr.io/home-operations/qbittorrent
               tag: 5.3.1@sha256:fcdbc4ac4a66d8c205ac67e4fe1b578158aaee0a50369c3d04918977f4f359c4
             command:
               - "mkdir"
@@ -57,7 +57,7 @@ spec:
           # tunnel, and its firewall drops anything else while the tunnel is down.
           gluetun:
             image:
-              repository: registry.nilsit.de/ghcr.io/qdm12/gluetun
+              repository: ghcr.io/qdm12/gluetun
               tag: v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
             restartPolicy: Always
             # The pod's netns outlives a sidecar restart. A gluetun that dies

@@ -24,7 +24,7 @@ spec:
           # Radarr can only pick a root folder that already exists.
           library-dir:
             image: &image
-              repository: registry.nilsit.de/ghcr.io/home-operations/radarr
+              repository: ghcr.io/home-operations/radarr
               tag: 7.1.1.11035@sha256:413f77b7d1620fab6cf6910f1872d86326d0f18bb6eef9c5c98cdbb497670a2c
             command:
               - "mkdir"

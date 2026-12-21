@@ -23,7 +23,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/rynfar/meridian
+              repository: ghcr.io/rynfar/meridian
               tag: 1.98.0@sha256:eaabfb14bcc82eab84a8f25a49a31cb260ecfa27c54b61257e8f7f34b541fd2f
             env:
               MERIDIAN_PORT: &port 3456

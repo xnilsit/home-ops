@@ -16,7 +16,7 @@ spec:
   values:
     image:
       # The chart pins the digest that matches its version.
-      repository: registry.nilsit.de/ghcr.io/zariel/brrpolice
+      repository: ghcr.io/zariel/brrpolice
     config:
       qbittorrent:
         base_url: http://qbittorrent.media.svc.cluster.local:8080

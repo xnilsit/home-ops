@@ -22,7 +22,7 @@ spec:
           # The music folder has to exist before the app's read-only mount scans it.
           library-dir:
             image: &image
-              repository: registry.nilsit.de/ghcr.io/navidrome/navidrome
+              repository: ghcr.io/navidrome/navidrome
               tag: 0.65.0@sha256:9e53a54af883627d7c4ca54a7a11c804e4b89844544eb715656fa93badce0ce4
             command:
               - "mkdir"

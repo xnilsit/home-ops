@@ -37,7 +37,7 @@ spec:
         containers:
           app:
             image: &image
-              repository: registry.nilsit.de/ghcr.io/mattogodoy/nametag
+              repository: ghcr.io/mattogodoy/nametag
               tag: 0.69.0@sha256:d54f529e0416a038a2fdd958f9301cdb21b2bcb4caf182e5e95d03389018addd
             env:
               PORT: &port 3000

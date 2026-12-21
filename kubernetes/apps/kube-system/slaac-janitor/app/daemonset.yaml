@@ -29,7 +29,7 @@ spec:
         - name: app
           # busybox `ip` already prints the deprecated flag, so no iproute2 and
           # no package install on a node-level DaemonSet at startup.
-          image: registry.nilsit.de/mirror.gcr.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+          image: mirror.gcr.io/library/alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
           command:
             - "/bin/sh"
             - "-c"
