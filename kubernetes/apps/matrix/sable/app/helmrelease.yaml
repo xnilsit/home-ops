@@ -23,7 +23,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/git.sable.moe/sableclient/sable-next
+              repository: git.sable.moe/sableclient/sable-next
               tag: 26.12.3@sha256:edecda53251ec28cdecc925f25fef6bd01eb16ce41cbe517927ebc4c0948d858
             probes:
               liveness: &probes

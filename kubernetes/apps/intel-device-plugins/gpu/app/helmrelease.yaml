@@ -15,6 +15,11 @@ spec:
   interval: 1h
   values:
     name: gpu
+    # Docker Hub images come from mirror.gcr.io, which does not count against Docker Hub's pull limit.
+    image:
+      hub: mirror.gcr.io/intel
+    initImage:
+      hub: mirror.gcr.io/intel
     # The plugin reads each card's sysfs device/vendor and skips anything that
     # is not 0x8086, so kube-srv-02's AMD iGPU advertises nothing and the
     # resource request alone pins consumers to the two N305 nodes.

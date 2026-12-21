@@ -23,7 +23,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/home-operations/bazarr
+              repository: ghcr.io/home-operations/bazarr
               tag: 1.6.3@sha256:5afbb62d26aab61e98f0e238176d0d0e06618c17f48e02a7c201262de2bfe1a9
             env:
               BAZARR__PORT: &port 6767
@@ -101,7 +101,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/mirror.gcr.io/alpine/k8s
+              repository: mirror.gcr.io/alpine/k8s
               tag: 1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887
             command:
               - "bash"

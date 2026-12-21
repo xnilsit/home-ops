@@ -26,7 +26,7 @@ spec:
         initContainers:
           seed-storage:
             image:
-              repository: registry.nilsit.de/docker.io/mauriceboe/trek
+              repository: mirror.gcr.io/mauriceboe/trek
               tag: &tag 5.3.0@sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d
             # TREK imports this file exactly once - on the first boot with no
             # stored storage configuration - and ignores it afterwards, when
@@ -99,7 +99,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/docker.io/mauriceboe/trek
+              repository: mirror.gcr.io/mauriceboe/trek
               tag: *tag
             # The image's own CMD, minus its `gosu node`: gosu calls setgroups,
             # which needs CAP_SETGID, and the pod already runs as node. Only

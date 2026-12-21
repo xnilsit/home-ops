@@ -7,9 +7,9 @@ metadata:
   labels:
     dashboards: grafana
 spec:
-  # Overrides grafana-operator's default image tag, a bare tag resolves against docker.io/grafana/grafana.
-  # renovate: datasource=docker depName=docker.io/grafana/grafana
-  version: 13.4.0
+  # A full image ref, so the operator does not default to docker.io/grafana/grafana.
+  # Renovate tracks it through the grafana customManager in .renovaterc.json5.
+  version: mirror.gcr.io/grafana/grafana:13.4.0
   config:
     analytics:
       check_for_updates: "false"
@@ -115,7 +115,7 @@ spec:
             # Writes an empty lookup if the download fails, so grafana still
             # starts.
             - name: geonames-gazetteer
-              image: registry.nilsit.de/mirror.gcr.io/curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+              image: mirror.gcr.io/curlimages/curl:8.24.0@sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
               command:
                 - "/bin/sh"
                 - "-c"

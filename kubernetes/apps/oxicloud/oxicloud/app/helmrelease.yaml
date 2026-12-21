@@ -23,7 +23,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/docker.io/diocrafts/oxicloud
+              repository: mirror.gcr.io/diocrafts/oxicloud
               tag: 0.10.1@sha256:e51843bdb8967ca825bc9b14dd3a35519591b52d4f9beadedd86646129077cf6
             env:
               OXICLOUD_SERVER_HOST: 0.0.0.0

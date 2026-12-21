@@ -26,7 +26,6 @@ spec:
           type: RuntimeDefault
       containers:
         - name: flux
-          # Pulled direct, so a broken apoci cannot hold up its own repair.
           image: ghcr.io/fluxcd/flux-cli:v2.10.2@sha256:93ea80c999baa0638323fda24a74780ec74ae28c2866f8a1c8dfb39d0466122f
           command:
             - "/bin/sh"

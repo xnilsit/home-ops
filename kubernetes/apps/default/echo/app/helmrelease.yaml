@@ -19,7 +19,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/mendhak/http-https-echo
+              repository: ghcr.io/mendhak/http-https-echo
               tag: 44@sha256:9abf3b5a73470a0d2edc3388d0122e88072af754d000ae7edfb04c5012fb6e7b
             env:
               HTTP_PORT: &port 80

@@ -15,17 +15,22 @@
     enabled: true,
     schedule: ["every weekend"],
   },
-  // Images pulled through the apoci cache are looked up at their origin
+  // mirror.gcr.io only lists the tags it has cached, so look versions up on Docker Hub
   registryAliases: {
-    "registry.nilsit.de/docker.io": "docker.io",
-    "registry.nilsit.de/ghcr.io": "ghcr.io",
-    "registry.nilsit.de/quay.io": "quay.io",
-    "registry.nilsit.de/mirror.gcr.io": "mirror.gcr.io",
-    "registry.nilsit.de/dock.mau.dev": "dock.mau.dev",
-    "registry.nilsit.de/git.sable.moe": "git.sable.moe",
-    "registry.nilsit.de/forgejo.ellis.link": "forgejo.ellis.link",
+    "mirror.gcr.io": "docker.io",
   },
   customManagers: [
+    {
+      description: "Grafana CRs, grafana-operator takes the full image ref in spec.version",
+      customType: "regex",
+      managerFilePatterns: ["/kubernetes/apps/.+/grafana\\.yaml$/"],
+      matchStrings: [
+        "version: mirror\\.gcr\\.io/grafana/grafana:(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+      ],
+      depNameTemplate: "mirror.gcr.io/grafana/grafana",
+      packageNameTemplate: "docker.io/grafana/grafana",
+      datasourceTemplate: "docker",
+    },
     {
       description: "apoci dashboard, the tag sits inside the Forgejo raw URL",
       customType: "regex",
@@ -129,7 +134,7 @@
       customType: "regex",
       managerFilePatterns: ["/kubernetes/apps/immich/immich/app/helmrelease\\.yaml$/"],
       matchStrings: [
-        "repository: (registry\\.nilsit\\.de/)?ghcr\\.io/immich-app/immich-machine-learning\\n\\s*tag: (?<currentValue>v\\d+\\.\\d+\\.\\d+-openvino)",
+        "repository: ghcr\\.io/immich-app/immich-machine-learning\\n\\s*tag: (?<currentValue>v\\d+\\.\\d+\\.\\d+-openvino)",
       ],
       depNameTemplate: "immich-machine-learning",
       packageNameTemplate: "docker.io/altran1502/immich-machine-learning",

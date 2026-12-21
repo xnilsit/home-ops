@@ -13,6 +13,11 @@ spec:
       url: oci://ghcr.io/rancher/local-path-provisioner/charts/local-path-provisioner
   interval: 1h
   values:
+    # Docker Hub images come from mirror.gcr.io, which does not count against Docker Hub's pull limit.
+    image:
+      repository: mirror.gcr.io/rancher/local-path-provisioner
+    helperImage:
+      repository: mirror.gcr.io/library/busybox
     # Any PVC on the local-path StorageClass stays Pending without it.
     priorityClassName: cluster-infra
     nodePathMap:

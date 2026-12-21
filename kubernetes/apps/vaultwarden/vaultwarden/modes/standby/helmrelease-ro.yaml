@@ -20,7 +20,7 @@ spec:
           # config.json overrides DOMAIN, so the copy gets its own.
           config:
             image:
-              repository: registry.nilsit.de/docker.io/library/busybox
+              repository: mirror.gcr.io/library/busybox
               tag: "1.38"
             command:
               - sh
@@ -35,7 +35,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/dani-garcia/vaultwarden
+              repository: ghcr.io/dani-garcia/vaultwarden
               tag: 1.38.0-alpine
             env:
               DOMAIN: https://bw.${SECRET_DOMAIN}
@@ -80,7 +80,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/cloudnative-pg/postgresql
+              repository: ghcr.io/cloudnative-pg/postgresql
               tag: ${PG_IMAGE_TAG}
             command:
               - sh

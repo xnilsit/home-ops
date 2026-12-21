@@ -32,7 +32,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/dani-garcia/vaultwarden
+              repository: ghcr.io/dani-garcia/vaultwarden
               tag: 1.38.0-alpine@sha256:2a74f1a9c84a5c51a516e506628b0ceadc4b86d59612857a724f4a0f91aa9707
             env:
               # config.json from rra-team overrides this with the same value.
@@ -78,7 +78,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/docker.io/rclone/rclone
+              repository: mirror.gcr.io/rclone/rclone
               tag: 1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
             args:
               - sync

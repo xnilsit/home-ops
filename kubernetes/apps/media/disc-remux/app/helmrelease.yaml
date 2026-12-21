@@ -33,7 +33,7 @@ spec:
             # Only makemkvcon and its key scripts are used, not the GUI. Held
             # at MakeMKV 1.18.4: 2.0.0 segfaults on ISOs (see .renovaterc.json5).
             image:
-              repository: registry.nilsit.de/ghcr.io/jlesage/makemkv
+              repository: ghcr.io/jlesage/makemkv
               tag: v26.09.1@sha256:53b2fc19931590bd9d261bc6feead3d6f6aa5a8c1b1b044ddac5cfaed753f83f
             command:
               - "sh"

@@ -34,7 +34,7 @@ spec:
           # Browsers upload attachments straight to the bucket with a presigned POST.
           cors:
             image:
-              repository: registry.nilsit.de/docker.io/amazon/aws-cli
+              repository: mirror.gcr.io/amazon/aws-cli
               tag: 2.44.5@sha256:ac9e777bb646806860458cb4f10d89301e3208f3c0e8d44dc20fc47af12d0835
             args:
               - s3api
@@ -69,7 +69,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/docker.io/outlinewiki/outline
+              repository: mirror.gcr.io/outlinewiki/outline
               tag: 1.14.0@sha256:06daad77bc6b9d157a47c4f0740bb603247d5026b9fe61811db31b0f8d404235
             env:
               URL: https://outline.${SECRET_DOMAIN}

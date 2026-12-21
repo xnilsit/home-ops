@@ -23,7 +23,7 @@ spec:
           # projection cannot be 0600.
           passwd-hash:
             image:
-              repository: &mosquittoImage docker.io/library/eclipse-mosquitto
+              repository: &mosquittoImage mirror.gcr.io/library/eclipse-mosquitto
               tag: &mosquittoTag 2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
             command:
               - "sh"
@@ -79,7 +79,7 @@ spec:
         containers:
           app:
             image: &deyeImage
-              repository: registry.nilsit.de/ghcr.io/kbialek/deye-inverter-mqtt
+              repository: ghcr.io/kbialek/deye-inverter-mqtt
               tag: 2026.11.2@sha256:fb467db27a2a2482ea5de3d9fbf5d2b75f86d5f7f08438f6267dd1b8738f383b
             env:
               <<: &deyeEnv
@@ -120,7 +120,7 @@ spec:
         containers:
           app:
             image: &exporterImage
-              repository: registry.nilsit.de/ghcr.io/hikhvar/mqtt2prometheus
+              repository: ghcr.io/hikhvar/mqtt2prometheus
               tag: v0.1.8-RC2@sha256:8e166d36feaa5ddcad703eef3a2c5167a154d6eef306a40fe6509861580c0714
             args:
               - "-config"

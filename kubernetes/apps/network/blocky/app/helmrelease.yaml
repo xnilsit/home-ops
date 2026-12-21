@@ -27,7 +27,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/0xerr0r/blocky
+              repository: ghcr.io/0xerr0r/blocky
               tag: v0.38.0@sha256:04a5467be7b950b04e0070a50bf6d5e8b701f60ca58dc5753f514390dc884092
             env:
               # Soft heap ceiling, kept below limits.memory.

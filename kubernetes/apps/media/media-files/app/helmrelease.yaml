@@ -24,7 +24,7 @@ spec:
           # shell; the sftpgo Renovate group moves both tags together.
           static:
             image:
-              repository: registry.nilsit.de/ghcr.io/drakkan/sftpgo
+              repository: ghcr.io/drakkan/sftpgo
               tag: v2.8.0-slim@sha256:07921347a47baf7bdad975462afeeb393248d06aa7c485fbf00fca141fedc4af
             command:
               - "sh"
@@ -46,7 +46,7 @@ spec:
         containers:
           app:
             image:
-              repository: registry.nilsit.de/ghcr.io/drakkan/sftpgo
+              repository: ghcr.io/drakkan/sftpgo
               tag: v2.8.0-distroless-slim@sha256:e76c71bd31c62cbe006cd510e58617e8039b3ab8ea5c23f951b3e71c71cf8018
             env:
               TZ: ${TIMEZONE}
