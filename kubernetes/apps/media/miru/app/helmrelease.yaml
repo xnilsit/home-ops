@@ -19,7 +19,7 @@ spec:
       reloader.stakater.com/auto: "true"
     image:
       repository: registry.nilsit.de/ghcr.io/hononeko/miru
-      tag: 2.9.0@sha256:51293f9139939fb1f63c80cc6460227ef9f1700c4dec6e3ed51cdcc6c44e20c9
+      tag: 2.10.0@sha256:b31daf7b0529b52cd72b9818d5960b090046f490781bd858994c232e7319fa9d
     # AUTH_SESSION_SECRET and MIRU_ENCRYPTION_KEY. The database and OIDC
     # passwords come from their own Secrets through extraEnv below.
     existingSecret: miru-secret
