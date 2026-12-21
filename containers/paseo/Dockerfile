@@ -1,6 +1,6 @@
 # Paseo daemon with Claude Code and the CLIs agents need against home-ops.
 # renovate: datasource=docker depName=ghcr.io/getpaseo/paseo
-ARG BASE=ghcr.io/getpaseo/paseo:0.22.1@sha256:e5ccaff8580d48eb53693537f503713ca0cbeb91bf294a301de4fe4c7e613d48
+ARG BASE=ghcr.io/getpaseo/paseo:0.22.2@sha256:163ddb560fd4ba411873ce1da1f211a044ca76b2e163b3523a1e59d2c0ad2110
 
 # Neovim with its plugins, LSPs and parsers prebuilt, the final image has neither compilers nor a writable rootfs.
 # Same base as the final stage: Mason's Python venvs link /usr/bin/python3.
@@ -54,13 +54,13 @@ ARG OPENCODE_VERSION=2.6.6
 ARG OPENCODE_WITH_CLAUDE_VERSION=1.11.3
 # Drives both the Claude Code plugin (repo tag) and @eleboucher/opencode-memini-v2 (same version on npm).
 # renovate: datasource=github-tags depName=eleboucher/memini
-ARG MEMINI_VERSION=v0.7.47
+ARG MEMINI_VERSION=v0.7.48
 # renovate: datasource=git-refs depName=https://github.com/AminBlg/SimpleEnglish branch=main
-ARG SIMPLE_ENGLISH_COMMIT=734fff77690391ec107790eb8faebf2af599d28d
+ARG SIMPLE_ENGLISH_COMMIT=01c43f690f33631d788e0af3055c1c07d5974128
 # renovate: datasource=github-releases depName=helm/helm
 ARG HELM_VERSION=v4.3.3
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh branch=master
-ARG OHMYZSH_COMMIT=00c141115932577ef6b619e18e9238bf3ffdb283
+ARG OHMYZSH_COMMIT=0893db3e715cd36b26095739aa6ea546d6cf77fc
 # renovate: datasource=git-refs depName=https://github.com/djui/alias-tips branch=master
 ARG ALIAS_TIPS_COMMIT=41cb143ccc3b8cc444bf20257276cb43275f65c4
 
