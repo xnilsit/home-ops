@@ -23,6 +23,9 @@ spec:
         directives:
           # Coraza's baseline. Everything below overrides it.
           - Include @coraza.conf
+          # Errors only. @coraza.conf sets 3, whose warnings (a "key not found"
+          # per unset %{...} macro on most requests) the module logs as JSON.
+          - SecDebugLogLevel 1
 
           - SecRuleEngine On
           - SecRequestBodyAccess On
