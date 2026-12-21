@@ -148,7 +148,7 @@ spec:
         containers:
           app:
             image:
-              repository: docker.io/rclone/rclone
+              repository: mirror.gcr.io/rclone/rclone
               tag: 1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
             args:
               - move
@@ -189,7 +189,7 @@ spec:
         containers:
           app:
             image:
-              repository: docker.io/apache/tika
+              repository: mirror.gcr.io/apache/tika
               tag: 3.4.0.0@sha256:9f3e5bb9da4229a971a4839416b3204499f20668ee834fa741a6a7504bbea7bf
             probes:
               liveness: &tikaProbes
@@ -233,7 +233,7 @@ spec:
         containers:
           app:
             image:
-              repository: docker.io/gotenberg/gotenberg
+              repository: mirror.gcr.io/gotenberg/gotenberg
               tag: 8.40.0@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
             command:
               - gotenberg

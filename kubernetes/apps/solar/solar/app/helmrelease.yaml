@@ -23,7 +23,7 @@ spec:
           # projection cannot be 0600.
           passwd-hash:
             image:
-              repository: &mosquittoImage docker.io/library/eclipse-mosquitto
+              repository: &mosquittoImage mirror.gcr.io/library/eclipse-mosquitto
               tag: &mosquittoTag 2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
             command:
               - "sh"

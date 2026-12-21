@@ -39,7 +39,7 @@ spec:
         containers:
           app:
             image:
-              repository: docker.io/livekit/livekit-server
+              repository: mirror.gcr.io/livekit/livekit-server
               tag: v1.14.1@sha256:d5156d09b1053fd51a11d4cb568031185813044ea6a93a19363705fa270b1b3c
             args:
               - --config=/config/livekit.yaml

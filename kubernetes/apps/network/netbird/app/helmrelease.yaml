@@ -22,7 +22,7 @@ spec:
         containers:
           app:
             image:
-              repository: docker.io/netbirdio/netbird
+              repository: mirror.gcr.io/netbirdio/netbird
               tag: 0.85.2@sha256:51e03e12652d24976bdb6655fc5acb9434700d8db109a54d6cdd3c7d7ae217c2
             # Carries NB_SETUP_KEY and NB_MANAGEMENT_URL.
             envFrom:

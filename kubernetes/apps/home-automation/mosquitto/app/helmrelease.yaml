@@ -24,7 +24,7 @@ spec:
         initContainers:
           passwd-hash:
             image:
-              repository: &image docker.io/library/eclipse-mosquitto
+              repository: &image mirror.gcr.io/library/eclipse-mosquitto
               # -alpine: the only shape the 2.1 line is published in, so a
               # plain-semver pin never leaves 2.0.x.
               tag: &tag 2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4

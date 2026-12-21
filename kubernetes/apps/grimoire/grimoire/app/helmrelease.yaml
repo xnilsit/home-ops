@@ -25,7 +25,7 @@ spec:
           # per-worker memory for good if that fails, which breaks OIDC logins.
           wait-dragonfly:
             image: &image
-              repository: docker.io/hunterreadca/grimoire
+              repository: mirror.gcr.io/hunterreadca/grimoire
               tag: 1.12.1@sha256:823808a8086d36da206b72e5242682b8c755ee9cf58e53d89c45bd52c26de4b5
             command:
               - "python"

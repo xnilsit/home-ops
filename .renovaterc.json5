@@ -15,7 +15,22 @@
     enabled: true,
     schedule: ["every weekend"],
   },
+  // mirror.gcr.io only lists the tags it has cached, so look versions up on Docker Hub
+  registryAliases: {
+    "mirror.gcr.io": "docker.io",
+  },
   customManagers: [
+    {
+      description: "Grafana CRs, grafana-operator takes the full image ref in spec.version",
+      customType: "regex",
+      managerFilePatterns: ["/kubernetes/apps/.+/grafana\\.yaml$/"],
+      matchStrings: [
+        "version: mirror\\.gcr\\.io/grafana/grafana:(?<currentValue>[^\\s@]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+      ],
+      depNameTemplate: "mirror.gcr.io/grafana/grafana",
+      packageNameTemplate: "docker.io/grafana/grafana",
+      datasourceTemplate: "docker",
+    },
     {
       description: "apoci dashboard, the tag sits inside the Forgejo raw URL",
       customType: "regex",

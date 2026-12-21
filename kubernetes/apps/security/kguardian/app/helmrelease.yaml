@@ -44,7 +44,16 @@ spec:
       # The /mcp rate limit counts per replica, and one is plenty for a single client.
       replicaCount: 1
 
+    # The busybox init containers come from mirror.gcr.io, which does not count against Docker Hub's pull limit.
+    controller:
+      initContainer:
+        image:
+          repository: mirror.gcr.io/library/busybox
+
     broker:
+      initContainer:
+        image:
+          repository: mirror.gcr.io/library/busybox
       metrics:
         serviceMonitor:
           # The only component that actually serves /metrics today.
