@@ -9,11 +9,12 @@ title: |
 priority: |
   {{- if eq .severity "error" }}4{{ else }}3{{ end }}
 # ntfy rejects a message over message-size-limit (4096 bytes), and Helm errors can be
-# longer. printf cuts whole characters, trunc would cut bytes.
+# longer. printf cuts whole characters, trunc would cut bytes. ntfy's templating only
+# allows printf widths and precisions below 1000, so 999 is the most we can keep.
 message: |-
   Reason: {{ .reason }}
   {{- if .metadata }}{{ if .metadata.revision }}
   Revision: {{ .metadata.revision }}
   {{- end }}{{ end }}
 
-  {{ printf "%.1900s" .message }}
+  {{ printf "%.999s" .message }}
