@@ -32,7 +32,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/ceph-cluster.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/ceph-cluster.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -43,7 +43,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/hosts-overview.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/hosts-overview.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -54,7 +54,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/host-details.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/host-details.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -65,7 +65,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/osds-overview.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/osds-overview.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -76,7 +76,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/osd-device-details.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/osd-device-details.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -87,7 +87,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/pool-overview.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/pool-overview.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -98,7 +98,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/pool-detail.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/pool-detail.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -109,7 +109,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/rbd-overview.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/rbd-overview.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -120,7 +120,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/rbd-details.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/rbd-details.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -152,7 +152,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/radosgw-overview.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/radosgw-overview.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -163,7 +163,7 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/radosgw-detail.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/radosgw-detail.json
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/grafana.integreatly.org/grafanadashboard_v1beta1.json
 apiVersion: grafana.integreatly.org/v1beta1
@@ -174,4 +174,4 @@ spec:
   instanceSelector:
     matchLabels:
       dashboards: grafana-ceph
-  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.1/monitoring/ceph-mixin/dashboards_out/radosgw-sync-overview.json
+  url: https://raw.githubusercontent.com/ceph/ceph/v21.2.2/monitoring/ceph-mixin/dashboards_out/radosgw-sync-overview.json
