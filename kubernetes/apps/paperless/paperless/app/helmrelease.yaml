@@ -13,7 +13,7 @@ spec:
         tag: 5.4.0
       url: oci://ghcr.io/bjw-s-labs/helm/app-template
   interval: 1h
-  # A cold pull of the ~850MB image through the mirror can outlast the 5m default.
+  # A cold pull of the ~850MB image can outlast the 5m default.
   timeout: 15m
   values:
     controllers:
