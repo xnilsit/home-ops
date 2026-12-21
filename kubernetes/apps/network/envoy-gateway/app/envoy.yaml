@@ -98,7 +98,7 @@ spec:
           volumes:
             - name: dynamic-modules
               image:
-                reference: ghcr.io/tetratelabs/built-on-envoy/composer:0.12.0
+                reference: ghcr.io/tetratelabs/built-on-envoy/composer:0.17.0
                 pullPolicy: IfNotPresent
             # GeoLite2 databases, refreshed by the geoip CronJob.
             - name: geoip
