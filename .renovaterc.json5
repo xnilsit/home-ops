@@ -32,6 +32,15 @@
       datasourceTemplate: "docker",
     },
     {
+      description: "Envoy Gateway image volumes, the full image ref sits under `reference:` where the annotation regex would capture the whole ref as the version",
+      customType: "regex",
+      managerFilePatterns: ["/kubernetes/apps/network/envoy-gateway/app/.+\\.yaml$/"],
+      matchStrings: [
+        "reference: (?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+      ],
+      datasourceTemplate: "docker",
+    },
+    {
       description: "apoci dashboard, the tag sits inside the Forgejo raw URL",
       customType: "regex",
       managerFilePatterns: ["/kubernetes/apps/apoci/apoci/app/grafanadashboard\\.yaml$/"],
