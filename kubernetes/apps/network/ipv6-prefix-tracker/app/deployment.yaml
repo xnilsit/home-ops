@@ -30,7 +30,7 @@ spec:
       containers:
         - name: app
           # Alpine like slaac-janitor, with kubectl already in it: no apk at startup.
-          image: mirror.gcr.io/alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887
+          image: mirror.gcr.io/alpine/k8s:1.38.0@sha256:458c9a0c7d1d2b41405b932f03a55d0564b303d29ef65b6e7fbfdd0c989b47a9
           env:
             # kubectl wants a writable cache dir under a read-only root.
             - name: HOME
