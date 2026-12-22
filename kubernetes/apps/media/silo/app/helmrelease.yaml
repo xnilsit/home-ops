@@ -42,7 +42,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3655@sha256:6a5178ae0c9953b7f563a8682a45a83f9e0a205d4dc83b52fbc23527fbdabd2e
+              tag: build-3706@sha256:35c7400bece95ac294db6e0a4b004c662adb5347646ffe215941b289e42b8ec6
             # Bypasses the image's s6 init, which only starts the bundled PostgreSQL and Redis and needs root.
             command:
               - "/bin/sh"
@@ -92,6 +92,9 @@ spec:
               SILO_AUDIOBOOKSHELF_ENABLED: "false"
               # mDNS does not cross the pod network.
               SILO_LAN_DISCOVERY: "false"
+              # Direct connections (UDP 8094) are saved off in Network Access:
+              # there is no env var for them, and the engine refuses new devices
+              # while more than one API replica runs (multiple_api_replicas).
               # The database is archived by barman.
               SILO_BACKUP_ENABLED: "false"
               # Client connections end at Envoy, so there is nothing to tune.
