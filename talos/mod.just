@@ -66,8 +66,15 @@ upgrade-node node:
 [group('talos')]
 [script]
 sync-schematics:
-    drifted=$(topf upgrade --dry-run --json-log 2>&1 \
-        | jq -rR 'fromjson? | select(.msg == "upgrade required" and .schematic_actual != .schematic_desired) | .node' || true)
+    # A dry-run exits 2 when it finds changes; anything else non-zero is a failure
+    rc=0
+    log=$(topf upgrade --dry-run --json-log 2>&1) || rc=$?
+    if (( rc != 0 && rc != 2 )); then
+        printf '%s\n' "$log" >&2
+        echo "topf upgrade --dry-run failed (exit $rc)" >&2
+        exit "$rc"
+    fi
+    drifted=$(jq -rR 'fromjson? | select(.msg == "upgrade required" and .schematic_actual != .schematic_desired) | .node' <<<"$log")
     if [[ -z "$drifted" ]]; then
         echo "All nodes run their configured schematic"
         exit 0
