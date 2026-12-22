@@ -2,6 +2,10 @@ set quiet
 set shell := ['bash', '-euo', 'pipefail', '-c']
 set script-interpreter := ['bash', '-euo', 'pipefail']
 
+# Register schematics with the Image Factory instead of only hashing them
+# locally, so a changed schematic-*.yaml never points at a missing installer
+export TOPF_SUBMIT_TO_FACTORY := "true"
+
 [private]
 default:
     just talos -l
@@ -55,3 +59,26 @@ upgrade-k8s:
 [group('talos')]
 upgrade-node node:
     topf upgrade --nodes-filter "^{{ node }}$"
+
+# tuppr only bumps versions: it refuses any node whose install image names a
+# schematic other than the one it runs. Run this after every schematic change.
+[doc('Upgrade every node whose running schematic differs from its schematic-*.yaml')]
+[group('talos')]
+[script]
+sync-schematics:
+    # A dry-run exits 2 when it finds changes; anything else non-zero is a failure
+    rc=0
+    log=$(topf upgrade --dry-run --json-log 2>&1) || rc=$?
+    if (( rc != 0 && rc != 2 )); then
+        printf '%s\n' "$log" >&2
+        echo "topf upgrade --dry-run failed (exit $rc)" >&2
+        exit "$rc"
+    fi
+    drifted=$(jq -rR 'fromjson? | select(.msg == "upgrade required" and .schematic_actual != .schematic_desired) | .node' <<<"$log")
+    if [[ -z "$drifted" ]]; then
+        echo "All nodes run their configured schematic"
+        exit 0
+    fi
+    for node in $drifted; do
+        topf upgrade --nodes-filter "^${node}$" --reboot-mode powercycle
+    done
