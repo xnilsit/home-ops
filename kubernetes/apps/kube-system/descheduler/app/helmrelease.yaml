@@ -1,0 +1,64 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: descheduler
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 0.37.0
+      url: oci://ghcr.io/home-operations/charts-mirror/descheduler
+  interval: 1h
+  values:
+    kind: Deployment
+    deschedulingInterval: 15m
+    priorityClassName: cluster-platform
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+    service:
+      enabled: true
+    serviceMonitor:
+      enabled: true
+    # Undoes the pile-up a rolling Talos upgrade leaves behind: every drain
+    # pushes pods onto the remaining nodes and nothing moves them back, so the
+    # node drained first ends up half empty while the rest sit at 99% of
+    # memory requests and per-node pods (rook crashcollector) can't roll.
+    deschedulerPolicy:
+      maxNoOfPodsToEvictPerNode: 5
+      profiles:
+        - name: rebalance
+          pluginConfig:
+            - name: DefaultEvictor
+              args:
+                # Only default-priority and cluster-batch pods; databases,
+                # ceph and infra all sit at cluster-platform or above.
+                priorityThreshold:
+                  name: cluster-platform
+                nodeFit: true
+                podProtections:
+                  defaultDisabled:
+                    - PodsWithLocalStorage
+                  extraEnabled:
+                    - PodsWithPVC
+            - name: LowNodeUtilization
+              args:
+                # Percentage points from the cluster mean of memory requests:
+                # a node 10 above it sheds pods to one 10 below. Memory only,
+                # since that is what blocks scheduling; the nodes differ in
+                # size, so fixed percentages would not fit.
+                useDeviationThresholds: true
+                thresholds:
+                  memory: 10
+                targetThresholds:
+                  memory: 10
+          plugins:
+            balance:
+              enabled:
+                - LowNodeUtilization
