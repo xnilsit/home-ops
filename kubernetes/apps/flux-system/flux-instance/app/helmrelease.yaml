@@ -73,6 +73,23 @@ spec:
             target:
               kind: Deployment
               name: (kustomize-controller|helm-controller|source-controller)
+          - # Requests to match use: both peak at ~170-300Mi against the 64Mi default
+            patch: |
+              apiVersion: apps/v1
+              kind: Deployment
+              metadata:
+                name: all
+              spec:
+                template:
+                  spec:
+                    containers:
+                      - name: manager
+                        resources:
+                          requests:
+                            memory: 256Mi
+            target:
+              kind: Deployment
+              name: (kustomize-controller|helm-controller)
           - # Enable in-memory kustomize builds
             patch: |
               - op: add

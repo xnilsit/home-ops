@@ -91,7 +91,7 @@ spec:
               # slot would only keep it off the AMD node for nothing.
               requests:
                 cpu: 200m
-                memory: 1Gi
+                memory: 640Mi
               limits:
                 memory: 4Gi
       microservices:
@@ -123,7 +123,7 @@ spec:
             resources:
               requests:
                 cpu: 500m
-                memory: 1Gi
+                memory: 768Mi
               limits:
                 memory: 8Gi
                 # QSV, and also what places this pod: the plugin advertises the

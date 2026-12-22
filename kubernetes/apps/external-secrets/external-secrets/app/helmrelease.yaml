@@ -35,4 +35,9 @@ spec:
       resources: *resources
     certController:
       priorityClassName: *priority
-      resources: *resources
+      resources:
+        limits:
+          memory: 256Mi
+        requests:
+          cpu: 25m
+          memory: 128Mi

@@ -278,7 +278,7 @@ spec:
             resources:
               requests:
                 cpu: 100m
-                memory: 256Mi
+                memory: 512Mi
               limits:
                 memory: 4Gi
                 # QSV. Also what places the pod: only the Intel nodes advertise it.
@@ -313,7 +313,7 @@ spec:
             resources:
               requests:
                 cpu: 100m
-                memory: 256Mi
+                memory: 384Mi
               limits:
                 memory: 4Gi
                 # VA-API. Also what places the pod: only the AMD nodes advertise it.

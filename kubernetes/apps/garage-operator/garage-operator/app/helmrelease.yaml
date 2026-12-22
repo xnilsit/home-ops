@@ -21,6 +21,9 @@ spec:
     # Without it a reconcile of the buckets and keys the CNPG backups depend on
     # can be evicted by an ordinary app.
     priorityClassName: cluster-platform
+    resources:
+      requests:
+        memory: 256Mi
     # Needed for the v1beta1/v1beta2 conversion webhook, not just admission.
     # cert-manager mints the certs from a chart-created self-signed Issuer.
     webhooks:

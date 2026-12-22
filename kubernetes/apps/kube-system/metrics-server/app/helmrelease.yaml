@@ -19,6 +19,9 @@ spec:
       - --kubelet-use-node-status-port
       - --metric-resolution=10s
       - --kubelet-request-timeout=2s
+    resources:
+      requests:
+        memory: 64Mi
     metrics:
       enabled: true
     serviceMonitor:

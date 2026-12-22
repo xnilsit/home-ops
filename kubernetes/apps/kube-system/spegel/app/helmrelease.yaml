@@ -19,5 +19,8 @@ spec:
     service:
       registry:
         hostPort: 29999
+    resources:
+      requests:
+        memory: 64Mi
     serviceMonitor:
       enabled: true

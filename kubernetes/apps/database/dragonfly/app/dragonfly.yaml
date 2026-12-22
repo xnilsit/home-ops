@@ -50,6 +50,9 @@ spec:
   resources:
     requests:
       cpu: 100m
+      # Explicit, or it would default to the limit; peaks at ~30Mi.
+      # maxmemory follows the limit, not this.
+      memory: 64Mi
     limits:
       memory: 1Gi
   snapshot:

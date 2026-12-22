@@ -83,7 +83,7 @@ spec:
             resources:
               requests:
                 cpu: 10m
-                memory: 256Mi
+                memory: 384Mi
               limits:
                 memory: 1Gi
       # Through the API: enables English and German, creates an "English + German"

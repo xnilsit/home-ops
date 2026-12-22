@@ -61,8 +61,8 @@ spec:
   resources:
     requests:
       cpu: 50m
-      # Explicit, or it would default to the limit; an instance here sits at ~50Mi
-      memory: 512Mi
+      # Explicit, or it would default to the limit; an instance here peaks at ~70Mi
+      memory: 96Mi
     limits:
       # An initial library import queues a lot of jobs, and BullMQ needs them
       # to survive rather than be evicted.
