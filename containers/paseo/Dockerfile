@@ -52,9 +52,10 @@ ARG MISE_VERSION=v2026.12.15
 ARG OPENCODE_VERSION=2.6.7
 # renovate: datasource=npm depName=opencode-with-claude
 ARG OPENCODE_WITH_CLAUDE_VERSION=1.11.3
-# Drives both the Claude Code plugin (repo tag) and @eleboucher/opencode-memini-v2 (same version on npm).
-# renovate: datasource=github-tags depName=eleboucher/memini
-ARG MEMINI_VERSION=v0.7.48
+# Drives both @eleboucher/opencode-memini-v2 and the Claude Code plugin (repo tag v<version>).
+# Tracked on npm, as some repo tags are never published there.
+# renovate: datasource=npm depName=@eleboucher/opencode-memini-v2
+ARG MEMINI_VERSION=0.7.47
 # renovate: datasource=github-tags depName=AminBlg/SimpleEnglish
 ARG SIMPLE_ENGLISH_VERSION=v3.0.2
 # renovate: datasource=github-releases depName=helm/helm
@@ -133,7 +134,7 @@ RUN set -eux; \
         "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
         "@opencode/cli@${OPENCODE_VERSION}" \
         "opencode-with-claude@${OPENCODE_WITH_CLAUDE_VERSION}" \
-        "@eleboucher/opencode-memini-v2@${MEMINI_VERSION#v}"; \
+        "@eleboucher/opencode-memini-v2@${MEMINI_VERSION}"; \
     npm cache clean --force; \
     claude --version; opencode --version; kubectl version --client; flux version --client; gh --version; mise --version; helm version; zsh --version
 
@@ -157,9 +158,9 @@ ENV MEMINI_AUTO_UPDATE=false
 # Claude Code loads directory-marketplace plugins in place, so they live outside the ~/.claude volume.
 RUN set -eux; \
     mkdir -p /opt/claude-plugins/memini /etc/claude-code/managed-settings.d; \
-    curl -fsSL "https://github.com/eleboucher/memini/archive/refs/tags/${MEMINI_VERSION}.tar.gz" \
+    curl -fsSL "https://github.com/eleboucher/memini/archive/refs/tags/v${MEMINI_VERSION}.tar.gz" \
         | tar -xzf - -C /opt/claude-plugins/memini --strip-components=1 \
-            "memini-${MEMINI_VERSION#v}/.claude-plugin" "memini-${MEMINI_VERSION#v}/plugin"; \
+            "memini-${MEMINI_VERSION}/.claude-plugin" "memini-${MEMINI_VERSION}/plugin"; \
     printf '%s\n' '{"extraKnownMarketplaces":{"memini":{"source":{"source":"directory","path":"/opt/claude-plugins/memini"}}},"enabledPlugins":{"memini@memini":true}}' \
         > /etc/claude-code/managed-settings.d/10-memini.json; \
     claude plugin validate /opt/claude-plugins/memini
