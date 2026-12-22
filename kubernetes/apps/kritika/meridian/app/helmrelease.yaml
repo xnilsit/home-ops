@@ -33,7 +33,7 @@ spec:
               MERIDIAN_DEFAULT_AGENT: passthrough
               MERIDIAN_DEFAULT_PROFILE: claude
               # Stop routing to an account once it draws paid Extra Usage, answering 429
-              # so GLM takes over. Only priority routing reads it, and only with two or
+              # instead. Only priority routing reads it, and only with two or
               # more profiles, so claude-2 is a second setup-token of the same subscription.
               # Not a hard cap: each profile learns of Extra Usage from its own paid turn.
               MERIDIAN_ROUTING: priority
