@@ -188,6 +188,11 @@ spec:
         # confirmation: "yes-really-destroy-data"
       crashCollector:
         disable: false
+      # Merged into the chart's mon/osd/mgr defaults. Both run one pod pinned
+      # to each node, so without a class a full node strands them Pending.
+      priorityClassNames:
+        crashcollector: system-node-critical
+        exporter: system-node-critical
       csi:
         # Off: on Ceph v21.2.0 the kernel CephFS client silently loses writes when mounted with
         # read_from_replica=localize (what readAffinity adds), on every kernel tested.
