@@ -64,7 +64,7 @@ spec:
       # plain docker versioning, so Renovate would never open a PR.
       #
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/pgvector versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-(?<build>\d+)-19-trixie$
-      PGVECTOR_IMAGE_TAG: 1.0.0-202612211314-19-trixie
+      PGVECTOR_IMAGE_TAG: 1.0.0-202612221513-19-trixie
       # renovate: datasource=docker depName=ghcr.io/pgsty/cnpg/vchord versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-19$
       VCHORD_IMAGE_TAG: 1.5.0-19
   healthChecks:
