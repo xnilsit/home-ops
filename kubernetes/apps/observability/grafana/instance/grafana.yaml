@@ -9,7 +9,7 @@ metadata:
 spec:
   # A full image ref, so the operator does not default to docker.io/grafana/grafana.
   # Renovate tracks it through the grafana customManager in .renovaterc.json5.
-  version: mirror.gcr.io/grafana/grafana:13.4.0
+  version: mirror.gcr.io/grafana/grafana:13.4.1
   config:
     analytics:
       check_for_updates: "false"
