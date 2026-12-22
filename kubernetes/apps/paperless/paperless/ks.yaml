@@ -58,9 +58,20 @@ spec:
       name: *app
       namespace: paperless
   healthCheckExprs:
+    # Ready drops to False for every switchover and rolling upgrade, so fail
+    # fast only on the phases CNPG cannot leave without someone stepping in.
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
-      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
+      failed: >-
+        has(status.phase) && status.phase in [
+          'Cluster is unrecoverable and needs manual intervention',
+          'Invalid cluster definition',
+          'Unable to create required cluster objects',
+          'Cluster has incomplete or invalid image catalog',
+          'Cluster cannot proceed to reconciliation due to an unknown plugin being required',
+          'Cluster cannot proceed to reconciliation due to an error while interacting with plugins',
+          'Waiting for user action'
+        ]
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
     - apiVersion: dragonflydb.io/v1alpha1
       kind: Dragonfly
@@ -73,5 +84,7 @@ spec:
     namespace: flux-system
   wait: false
   interval: 1h
+  # A failed health check otherwise waits out the full interval before retrying.
+  retryInterval: 5m
   # Three Postgres instances bootstrap serially.
   timeout: 30m
