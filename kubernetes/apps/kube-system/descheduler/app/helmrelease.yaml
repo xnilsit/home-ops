@@ -22,6 +22,8 @@ spec:
         memory: 64Mi
       limits:
         memory: 256Mi
+    service:
+      enabled: true
     serviceMonitor:
       enabled: true
     # Undoes the pile-up a rolling Talos upgrade leaves behind: every drain
