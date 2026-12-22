@@ -92,6 +92,9 @@ spec:
               SILO_AUDIOBOOKSHELF_ENABLED: "false"
               # mDNS does not cross the pod network.
               SILO_LAN_DISCOVERY: "false"
+              # Direct connections (UDP 8094) are saved off in Network Access:
+              # there is no env var for them, and the engine refuses new devices
+              # while more than one API replica runs (multiple_api_replicas).
               # The database is archived by barman.
               SILO_BACKUP_ENABLED: "false"
               # Client connections end at Envoy, so there is nothing to tune.
