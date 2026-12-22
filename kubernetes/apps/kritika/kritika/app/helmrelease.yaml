@@ -151,15 +151,8 @@ spec:
         exclude:
           - name: draft
             expr: pr.draft
-      tuning:
-        agent:
-          # Room for GLM's reasoning as fallback; 16384 cut steps off before any tool call.
-          maxOutputTokensPerStep: 32768
-        configFile:
-          # A single long step at Hetzner's ~60 tokens/s takes up to ~9m.
-          defaultAgentTimeout: 45m
     envFrom:
-      # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET, HETZNER_INFERENCE_TOKEN,
+      # GITHUB_APP_CLIENT_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_WEBHOOK_SECRET,
       # GITLAB_TOKEN, GITLAB_RUNNER_TOKEN, GITLAB_WEBHOOK_SECRET, RRA_TEAM_KUBE_TOKEN
       - secretRef:
           name: kritika-secret
