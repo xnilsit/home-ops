@@ -106,7 +106,7 @@ spec:
             resources:
               requests:
                 cpu: 20m
-                memory: 128Mi
+                memory: 32Mi
               # Bulk uploads fill the CephFS write cache, which counts against the
               # limit; at 512Mi that OOM-killed the pod, taking every in-memory
               # session with it.

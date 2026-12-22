@@ -42,7 +42,7 @@ spec:
     resources:
       requests:
         cpu: 50m
-        memory: 512Mi
+        memory: 256Mi
       limits:
         # null, not absent: drops the chart's 500m ceiling, which would throttle
         # a full re-extract

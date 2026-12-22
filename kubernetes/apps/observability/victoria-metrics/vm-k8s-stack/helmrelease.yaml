@@ -116,6 +116,13 @@ spec:
         # pod hostname, which is unreachable from a phone.
         extraArgs:
           external.url: "https://vmalert.${CLUSTER_DOMAIN}"
+        # Setting either memory value drops the operator's default for both,
+        # so the 500Mi default limit is restated here.
+        resources:
+          limits:
+            memory: 500Mi
+          requests:
+            memory: 96Mi
         # 10s, not the 300s DefaultTolerationSeconds injects - that default is
         # the bulk of the ~6min before a lost node's pod is rescheduled.
         tolerations: &fastReschedule
@@ -205,6 +212,7 @@ spec:
             cpu: 1
           requests:
             cpu: 150m
+            memory: 256Mi
         selectAllByDefault: true
         scrapeInterval: 20s
         # The ceph-mixin RGW panels join exporter counters to ceph_rgw_metadata

@@ -43,17 +43,26 @@ spec:
     llmBridge:
       # The /mcp rate limit counts per replica, and one is plenty for a single client.
       replicaCount: 1
+      resources:
+        requests:
+          memory: 96Mi
 
     # The busybox init containers come from mirror.gcr.io, which does not count against Docker Hub's pull limit.
     controller:
       initContainer:
         image:
           repository: mirror.gcr.io/library/busybox
+      resources:
+        requests:
+          memory: 512Mi
 
     broker:
       initContainer:
         image:
           repository: mirror.gcr.io/library/busybox
+      resources:
+        requests:
+          memory: 96Mi
       metrics:
         serviceMonitor:
           # The only component that actually serves /metrics today.

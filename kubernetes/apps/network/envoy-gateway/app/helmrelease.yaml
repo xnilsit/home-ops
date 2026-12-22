@@ -20,6 +20,10 @@ spec:
       # programmed into the proxies. The proxies themselves get the same class
       # via the EnvoyProxy CR in ./envoy.yaml.
       priorityClassName: cluster-infra
+      envoyGateway:
+        resources:
+          requests:
+            memory: 352Mi
     config:
       envoyGateway:
         extensionApis:

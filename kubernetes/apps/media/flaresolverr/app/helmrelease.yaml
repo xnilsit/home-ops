@@ -57,7 +57,7 @@ spec:
             resources:
               requests:
                 cpu: 50m
-                memory: 256Mi
+                memory: 448Mi
               limits:
                 # One Chromium per solve.
                 memory: 2Gi

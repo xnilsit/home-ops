@@ -34,8 +34,8 @@ spec:
   resources:
     requests:
       cpu: 50m
-      # Explicit, or it would default to the limit.
-      memory: 128Mi
+      # Explicit, or it would default to the limit; peaks at ~25Mi.
+      memory: 64Mi
     limits:
       # Dragonfly refuses to start below 256MiB of maxmemory per thread.
       memory: 512Mi

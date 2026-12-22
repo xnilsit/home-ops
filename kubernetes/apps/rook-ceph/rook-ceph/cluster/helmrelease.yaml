@@ -602,7 +602,8 @@ spec:
                 memory: 2Gi
               requests:
                 cpu: 100m
-                memory: 1Gi
+                # Peaks at ~340Mi
+                memory: 512Mi
         # Disabled: the chart renders at most one StorageClass per object store,
         # and this store needs two (ceph-bucket-retain / ceph-bucket-delete).
         # Both live in ./storageclass.yaml so the reclaimPolicy difference - the

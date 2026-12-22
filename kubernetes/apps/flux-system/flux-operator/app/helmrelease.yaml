@@ -18,6 +18,10 @@ spec:
     # The controllers it creates already run at this priority, except
     # notification-controller, which is patched in ../../flux-instance.
     priorityClassName: system-cluster-critical
+    # Peaks at ~300Mi against the chart's 64Mi request
+    resources:
+      requests:
+        memory: 384Mi
     serviceMonitor:
       create: true
     web:

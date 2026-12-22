@@ -78,6 +78,9 @@ spec:
               gateway.envoyproxy.io/owning-gateway-name: envoy-internal
       serviceMonitor:
         enabled: true
+      resources:
+        requests:
+          memory: 128Mi
     # Storage control plane, same tier as snapshot-controller
     priorityClassName: cluster-infra
     resources:
@@ -85,3 +88,4 @@ spec:
         memory: 2Gi
       requests:
         cpu: 100m
+        memory: 224Mi

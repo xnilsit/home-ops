@@ -41,8 +41,8 @@ spec:
           resources:
             requests:
               cpu: 100m
-              # Explicit, or it would default to the limit; a proxy here sits at ~70Mi
-              memory: 512Mi
+              # Explicit, or it would default to the limit; envoy-internal peaks at ~110Mi
+              memory: 128Mi
             limits:
               memory: 1Gi
       # Without it a drain can take both replicas of a gateway at once.
@@ -121,6 +121,8 @@ spec:
             requests:
               # CRS evaluation, measured at ~3ms per request.
               cpu: 200m
+              # Coraza and the GeoLite2 databases; these proxies peak at ~220Mi.
+              memory: 288Mi
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass

@@ -62,7 +62,7 @@ spec:
                   memory: 512Mi
                 requests:
                   cpu: 10m
-                  memory: 256Mi
+                  memory: 448Mi
           securityContext:
             runAsNonRoot: true
             runAsUser: 1000
