@@ -1,0 +1,13 @@
+{
+  "name": "kritika",
+  "owner": {
+    "name": "home-ops"
+  },
+  "plugins": [
+    {
+      "name": "kritika",
+      "description": "kritika's MCP server, for reading its pull request reviews.",
+      "source": "./plugin"
+    }
+  ]
+}

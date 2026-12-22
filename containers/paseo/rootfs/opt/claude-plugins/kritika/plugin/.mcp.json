@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "kritika": {
+      "type": "http",
+      "url": "https://kritika.nilsit.de/mcp",
+      "headers": {
+        "Authorization": "Bearer ${KRITIKA_API_TOKEN}"
+      }
+    }
+  }
+}
