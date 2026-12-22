@@ -27,7 +27,7 @@ spec:
           labels:
             severity: warning
         # Errors with no answer in between: the token was revoked or expired,
-        # or the plan's usage limit is used up. Reviews meanwhile fall back to GLM.
+        # or the plan's usage limit is used up. Reviews fail meanwhile: there is no fallback.
         - alert: MeridianClaudeCallsFailing
           annotations:
             summary: >-
