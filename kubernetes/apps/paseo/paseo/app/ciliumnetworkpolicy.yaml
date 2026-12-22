@@ -63,7 +63,7 @@ spec:
         - ports:
             - port: "9428"
               protocol: TCP
-    # MCP servers: kguardian-mcp on envoy-internal, konflate on envoy-external.
+    # MCP servers: kguardian-mcp on envoy-internal, konflate and kritika on envoy-external.
     - toEndpoints:
         - matchExpressions:
             - key: k8s:io.kubernetes.pod.namespace
