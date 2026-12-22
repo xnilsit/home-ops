@@ -50,9 +50,20 @@ spec:
       name: pg-shared-pooler-rw
       namespace: database
   healthCheckExprs:
+    # Ready drops to False for every switchover and rolling upgrade, so fail
+    # fast only on the phases CNPG cannot leave without someone stepping in.
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster
-      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'False')
+      failed: >-
+        has(status.phase) && status.phase in [
+          'Cluster is unrecoverable and needs manual intervention',
+          'Invalid cluster definition',
+          'Unable to create required cluster objects',
+          'Cluster has incomplete or invalid image catalog',
+          'Cluster cannot proceed to reconciliation due to an unknown plugin being required',
+          'Cluster cannot proceed to reconciliation due to an error while interacting with plugins',
+          'Waiting for user action'
+        ]
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.status == 'True')
     # An ExternalSecret has no observedGeneration and reports condition type
     # Ready, so kstatus calls it Current the moment it applies - without this a
@@ -68,5 +79,7 @@ spec:
     namespace: flux-system
   wait: true
   interval: 1h
+  # A failed health check otherwise waits out the full interval before retrying.
+  retryInterval: 5m
   # Three instances bootstrap serially and the first one has to pull the operand
   timeout: 20m
