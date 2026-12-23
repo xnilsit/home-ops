@@ -4,8 +4,9 @@
 # changed, so the next node never takes down a second replica.
 #
 # Healthy means: every OSD up and in, all mons in quorum and every PG
-# active+clean (scrubbing is fine). HEALTH_OK isn't required on purpose: a
-# warning like RECENT_CRASH would block the rollout without any data at risk.
+# active+clean (scrubbing and snapshot trimming are fine). HEALTH_OK isn't
+# required on purpose: a warning like RECENT_CRASH would block the rollout
+# without any data at risk.
 set -euo pipefail
 
 timeout=${TIMEOUT:-1800}  # give up after this many seconds
@@ -22,12 +23,12 @@ status() {
           then "OSDs \(.osdmap.num_up_osds) up/\(.osdmap.num_in_osds) in of \(.osdmap.num_osds)" else empty end),
         (if (.quorum_names | length) != .monmap.num_mons
           then "mons \(.quorum_names | length)/\(.monmap.num_mons) in quorum" else empty end),
-        (.pgmap.pgs_by_state[] | select(.state_name | test("^active\\+clean(\\+scrubbing(\\+deep)?)?$") | not)
+        (.pgmap.pgs_by_state[] | select(.state_name | test("^active\\+clean(\\+(scrubbing|deep|snaptrim|snaptrim_wait))*$") | not)
           | "\(.count) PGs \(.state_name)")
       ] | join(", ")' 2>/dev/null
 }
 
-echo "waiting for Ceph to recover after $3"
+echo "waiting for Ceph to recover after $3" >&2
 deadline=$((SECONDS + timeout))
 ok=0
 while true; do
@@ -45,4 +46,4 @@ while true; do
   fi
   sleep "$interval"
 done
-echo "Ceph healthy"
+echo "Ceph healthy" >&2
