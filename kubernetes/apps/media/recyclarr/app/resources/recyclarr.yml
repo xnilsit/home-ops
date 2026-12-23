@@ -59,8 +59,8 @@ sonarr:
         assign_scores_to:
           - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
       # The guide's -35000 lets any English release replace a German one from
-      # these groups. At -5000 such a release still beats English and loses to
-      # any other German release.
+      # these groups. At -5000 a German DL release from them still beats any
+      # English release and loses to any other German release.
       - trash_ids:
           - 237eda4ef550a97da2c9d87b437e500b # German Microsized
         score: -5000
