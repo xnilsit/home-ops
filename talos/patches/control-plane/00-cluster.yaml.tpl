@@ -1,10 +1,22 @@
 ---
+# Talos 1.15 moved .cluster.etcd to EtcdMemberConfig and rejects both together.
+# Keyed on the running version so nodes still on 1.14 keep the old format;
+# drop the else branch once every control plane runs 1.15.
+{{ if semverCompare ">= 1.15.0-0" (.Node.RuntimeData.TalosVersion | default .TalosVersion) -}}
+apiVersion: v1alpha1
+kind: EtcdMemberConfig
+extraArgs:
+  listen-metrics-urls: http://0.0.0.0:2381
+advertisedSubnets:
+  - 192.168.0.0/23
+{{- else -}}
 cluster:
   etcd:
     extraArgs:
       listen-metrics-urls: http://0.0.0.0:2381
     advertisedSubnets:
       - 192.168.0.0/23
+{{- end }}
 ---
 apiVersion: v1alpha1
 kind: KubeNodeConfig
