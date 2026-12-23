@@ -58,6 +58,14 @@ sonarr:
         score: 35000
         assign_scores_to:
           - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
+      # The guide's -35000 lets any English release replace a German one from
+      # these groups. At -5000 such a release still beats English and loses to
+      # any other German release.
+      - trash_ids:
+          - 237eda4ef550a97da2c9d87b437e500b # German Microsized
+        score: -5000
+        assign_scores_to:
+          - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
 
 radarr:
   movies:
@@ -80,12 +88,32 @@ radarr:
       - trash_id: 64fb5f9858489bdac2af690e27c8f42f # UHD Bluray + WEB
         reset_unmatched_scores:
           enabled: true
+      # The guide's group plus the remux, which the reencode job shrinks. In the
+      # same group the score alone decides: ranked above it, every English remux
+      # would be an upgrade over an English encode, and the two would loop.
       - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
         reset_unmatched_scores:
           enabled: true
+        qualities:
+          - name: Merged QPs
+            qualities:
+              - Remux-1080p
+              - Bluray-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
+              - Bluray-720p
+              - WEBDL-720p
+              - WEBRip-720p
       - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
         reset_unmatched_scores:
           enabled: true
+        qualities:
+          - name: Merged QPs
+            qualities:
+              - Remux-2160p
+              - Bluray-2160p
+              - WEBDL-2160p
+              - WEBRip-2160p
     custom_formats:
       - trash_ids:
           - home-ops-reencode # Re-encode
@@ -110,6 +138,13 @@ radarr:
       - trash_ids:
           - home-ops-reencode-av1 # Re-encode (AV1)
         score: 35000
+        assign_scores_to:
+          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
+          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+      # As in Sonarr.
+      - trash_ids:
+          - 03c430f326f10a27a9739b8bc83c30e4 # German Microsized
+        score: -5000
         assign_scores_to:
           - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
           - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
