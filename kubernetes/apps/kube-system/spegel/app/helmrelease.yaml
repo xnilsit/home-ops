@@ -21,8 +21,8 @@ spec:
       containerdMirrorAdd: false
     service:
       registry:
+        # Both must match the endpoints in talos/patches/all/61-spegel-mirror.yaml.tpl
         hostPort: 29999
-        # Must match the endpoint in talos/patches/all/61-spegel-mirror.yaml.tpl
         nodePort: 30020
     resources:
       requests:
