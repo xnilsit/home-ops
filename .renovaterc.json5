@@ -343,7 +343,7 @@
       description: "Don't chase a new digest for an unchanged tag, version bumps still carry the new digest. lancachenet only publish latest, so the digest is all that can move",
       matchDatasources: ["docker"],
       matchUpdateTypes: ["digest"],
-      matchPackageNames: ["!/lancachenet//", "!registry.nilsit.de/nilsit.de/paseo", "!registry.nilsit.de/nilsit.de/reencode"],
+      matchPackageNames: ["!/lancachenet//", "!registry.nilsit.de/nilsit.de/paseo", "!registry.nilsit.de/nilsit.de/reencode", "!registry.nilsit.de/nilsit.de/avahi"],
       enabled: false,
     },
     // ---------------------------------------------------------------------
@@ -361,9 +361,9 @@
       automerge: true,
     },
     {
-      description: "Auto-merge Paseo and reencode image rebuilds, containers/ pushes each one under the same tag",
+      description: "Auto-merge Paseo, reencode and avahi image rebuilds, containers/ pushes each one under the same tag",
       matchDatasources: ["docker"],
-      matchPackageNames: ["registry.nilsit.de/nilsit.de/paseo", "registry.nilsit.de/nilsit.de/reencode"],
+      matchPackageNames: ["registry.nilsit.de/nilsit.de/paseo", "registry.nilsit.de/nilsit.de/reencode", "registry.nilsit.de/nilsit.de/avahi"],
       matchUpdateTypes: ["digest"],
       automerge: true,
       schedule: ["at any time"],
