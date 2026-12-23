@@ -64,11 +64,19 @@ spec:
             command:
               - "sh"
               - "-c"
-            # A pid file left in the /run emptyDir by a previous run blocks startup.
+            # Clears the pid file a previous run left in the /run emptyDir, which
+            # blocks startup, and mirrors the live one to /status, where the app
+            # container's service status check looks for it.
             args:
               - |
-                rm -f /run/avahi-daemon/pid
-                exec avahi-daemon --no-drop-root --no-chroot --no-rlimits
+                rm -f /run/avahi-daemon/pid /status/pid
+                avahi-daemon --no-drop-root --no-chroot --no-rlimits &
+                pid=$!
+                trap 'kill -TERM "$pid" 2>/dev/null' TERM INT
+                until [ -s /run/avahi-daemon/pid ] || ! kill -0 "$pid" 2>/dev/null; do sleep 0.2; done
+                cp /run/avahi-daemon/pid /status/pid 2>/dev/null
+                while kill -0 "$pid" 2>/dev/null; do wait "$pid"; done
+                rm -f /status/pid
             probes:
               startup:
                 enabled: true
@@ -218,6 +226,15 @@ spec:
           atvloadly:
             avahi:
               - path: /run
+      avahi-status:
+        type: emptyDir
+        advancedMounts:
+          atvloadly:
+            avahi:
+              - path: /status
+            app:
+              - path: /run/avahi-daemon
+                readOnly: true
       avahi-config:
         type: configMap
         identifier: avahi
