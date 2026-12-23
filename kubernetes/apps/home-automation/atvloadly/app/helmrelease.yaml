@@ -27,7 +27,7 @@ spec:
             image: &avahiImage
               repository: registry.nilsit.de/nilsit.de/avahi
               # Rebuilt under the same tag by .github/workflows/avahi-image.yaml, the digest selects the build.
-              tag: 3.25.1@sha256:8b71cde4ce2e92378c691f2925cbba2cca73629671939cd659590e1a417e7895
+              tag: 3.25.1@sha256:6d6183570b1310c939ba0a51d7bbe80831a176d1ae2a2344ef448a093452af54
             restartPolicy: Always
             command:
               - "dbus-daemon"
