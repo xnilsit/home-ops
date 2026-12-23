@@ -1,0 +1,25 @@
+{
+  "trash_id": "home-ops-reencode-av1",
+  "name": "Re-encode (AV1)",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "HomeEnc",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "^(HomeEnc)$"
+      }
+    },
+    {
+      "name": "AV1",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "\\bAV1\\b"
+      }
+    }
+  ]
+}

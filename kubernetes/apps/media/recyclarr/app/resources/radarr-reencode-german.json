@@ -1,0 +1,25 @@
+{
+  "trash_id": "home-ops-reencode-german",
+  "name": "Re-encode (German)",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "HomeEnc",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "^(HomeEnc)$"
+      }
+    },
+    {
+      "name": "German",
+      "implementation": "LanguageSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 4
+      }
+    }
+  ]
+}

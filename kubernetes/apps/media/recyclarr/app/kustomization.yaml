@@ -15,6 +15,10 @@ configMapGenerator:
       - settings.yml=./resources/settings.yml
       - radarr-reencode.json=./resources/radarr-reencode.json
       - sonarr-reencode.json=./resources/sonarr-reencode.json
+      - radarr-reencode-av1.json=./resources/radarr-reencode-av1.json
+      - sonarr-reencode-av1.json=./resources/sonarr-reencode-av1.json
+      - radarr-reencode-german.json=./resources/radarr-reencode-german.json
+      - sonarr-reencode-german.json=./resources/sonarr-reencode-german.json
 generatorOptions:
   # Mounted by name from the HelmRelease.
   disableNameSuffixHash: true

@@ -128,6 +128,18 @@ spec:
           - path: /config/custom-formats/sonarr/reencode.json
             subPath: sonarr-reencode.json
             readOnly: true
+          - path: /config/custom-formats/radarr/reencode-av1.json
+            subPath: radarr-reencode-av1.json
+            readOnly: true
+          - path: /config/custom-formats/sonarr/reencode-av1.json
+            subPath: sonarr-reencode-av1.json
+            readOnly: true
+          - path: /config/custom-formats/radarr/reencode-german.json
+            subPath: radarr-reencode-german.json
+            readOnly: true
+          - path: /config/custom-formats/sonarr/reencode-german.json
+            subPath: sonarr-reencode-german.json
+            readOnly: true
       state:
         # Provisioned by components/kopiur/backup through its Restore populator.
         existingClaim: recyclarr
