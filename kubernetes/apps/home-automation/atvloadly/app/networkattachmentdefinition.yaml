@@ -1,0 +1,23 @@
+---
+# A LAN interface for mDNS discovery of, and pairing with, the Apple TVs.
+# Same shape as home-assistant's `lan`: see the notes there on the missing
+# master/gateway and on why the pod cannot reach its own node over it.
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: lan-atvloadly
+spec:
+  config: |-
+    {
+      "cniVersion": "0.3.1",
+      "name": "lan-atvloadly",
+      "type": "macvlan",
+      "mode": "bridge",
+      "ipam": {
+        "type": "static",
+        "addresses": [
+          { "address": "192.168.1.31/23" }
+        ]
+      }
+    }
