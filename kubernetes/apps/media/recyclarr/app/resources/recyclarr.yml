@@ -1,5 +1,10 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/refs/tags/v9.0.0/schemas/config-schema.json
+# The [German] profiles are for English and German originals: German DL, then
+# German, then English; other languages are rejected. Anime and other foreign
+# originals stay on the original-language profiles. A custom format can't see
+# the original language unless the release carries it, so a profile is the
+# only place to choose between the two.
 sonarr:
   series:
     base_url: http://sonarr.media.svc.cluster.local:8989
@@ -24,6 +29,9 @@ sonarr:
       - trash_id: d1498e7d189fbe6c7110ceaabb7473e6 # WEB-2160p
         reset_unmatched_scores:
           enabled: true
+      - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
+        reset_unmatched_scores:
+          enabled: true
     custom_formats:
       # Lifts the HomeEnc encodes past the score cutoff, AV1 and x265 (HD) included.
       - trash_ids:
@@ -32,6 +40,24 @@ sonarr:
         assign_scores_to:
           - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
           - trash_id: d1498e7d189fbe6c7110ceaabb7473e6 # WEB-2160p
+      # An English encode beats English releases but not German ones; only a
+      # German encode reaches the 35000 cutoff. Re-encode (AV1) cancels the
+      # German score set's -35000 for AV1.
+      - trash_ids:
+          - home-ops-reencode # Re-encode
+        score: 3000
+        assign_scores_to:
+          - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
+      - trash_ids:
+          - home-ops-reencode-german # Re-encode (German)
+        score: 25000
+        assign_scores_to:
+          - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
+      - trash_ids:
+          - home-ops-reencode-av1 # Re-encode (AV1)
+        score: 35000
+        assign_scores_to:
+          - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
 
 radarr:
   movies:
@@ -54,6 +80,12 @@ radarr:
       - trash_id: 64fb5f9858489bdac2af690e27c8f42f # UHD Bluray + WEB
         reset_unmatched_scores:
           enabled: true
+      - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
+        reset_unmatched_scores:
+          enabled: true
+      - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+        reset_unmatched_scores:
+          enabled: true
     custom_formats:
       - trash_ids:
           - home-ops-reencode # Re-encode
@@ -61,3 +93,23 @@ radarr:
         assign_scores_to:
           - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
           - trash_id: 64fb5f9858489bdac2af690e27c8f42f # UHD Bluray + WEB
+      # As in Sonarr. 3000 stays below German (10000) even with the best audio
+      # and HDR scores (5500) the encode keeps from its remux.
+      - trash_ids:
+          - home-ops-reencode # Re-encode
+        score: 3000
+        assign_scores_to:
+          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
+          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+      - trash_ids:
+          - home-ops-reencode-german # Re-encode (German)
+        score: 25000
+        assign_scores_to:
+          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
+          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+      - trash_ids:
+          - home-ops-reencode-av1 # Re-encode (AV1)
+        score: 35000
+        assign_scores_to:
+          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
+          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB

@@ -6,7 +6,7 @@ server:
     # Time zone from TZ.
     cron: 0 4 * * *
 resource_providers:
-  # The Re-encode custom format, for kubernetes/apps/media/reencode.
+  # The Re-encode custom formats, for kubernetes/apps/media/reencode.
   - name: home-ops-radarr
     type: custom-formats
     path: /config/custom-formats/radarr
