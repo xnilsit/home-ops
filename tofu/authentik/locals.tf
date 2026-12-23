@@ -483,6 +483,14 @@ locals {
       icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/zigbee2mqtt.svg"
       groups       = ["home-ops"]
     }
+    # Apple TV sideloading; no auth of its own, and it holds an Apple ID session.
+    atvloadly = {
+      display_name = "atvloadly"
+      description  = "Apple TV sideloading."
+      hostnames    = ["atv.${var.domain}"]
+      icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/apple-tv.svg"
+      groups       = ["home-ops"]
+    }
     # ── the media stack ───────────────────────────────────────────────────────
     # Each pairs with the components/oidc component in kubernetes/apps/media.
     # The apps run with their own auth off, so this is their only login.

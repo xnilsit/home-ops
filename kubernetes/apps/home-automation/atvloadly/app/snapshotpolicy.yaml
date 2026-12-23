@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kubernetes-definitions.json
+apiVersion: kopiur.home-operations.com/v1alpha1
+kind: SnapshotPolicy
+metadata:
+  name: ${APP}
+spec:
+  files:
+    # An explicit list replaces the CRD's defaults, so they are re-stated.
+    ignoreRules:
+      - "/lost+found"
+      - "System Volume Information"
+      - "$RECYCLE.BIN"
+      - "@eaDir"
+      - ".snapshot"
+      # Copied out of the image by its entrypoint on every start.
+      - "/DeveloperDiskImages"
+      - "/PlumeImpactor/lib"
+      # Uploads and signing work in progress.
+      - "/tmp"
+      - "/app.log*"

@@ -1,0 +1,18 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  # Provisions the data PVC (named ${APP}) and snapshots it to the NAS.
+  - ../../../../components/kopiur/backup
+  # Puts the UI behind authentik; /mcp has its own route and token.
+  - ../../../../components/oidc
+  # Lets gatus probe the UI route with a bearer token.
+  - ../../../../components/oidc-probe
+patches:
+  - path: ./snapshotpolicy.yaml
+resources:
+  # MCP_TOKEN for the /mcp endpoint.
+  - ./secret.sops.yaml
+  - ./networkattachmentdefinition.yaml
+  - ./helmrelease.yaml
