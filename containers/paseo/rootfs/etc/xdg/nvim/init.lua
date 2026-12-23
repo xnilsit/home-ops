@@ -347,7 +347,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/nvim-lua/plenary.nvim branch=master
   ['nvim-lua/plenary.nvim'] = { commit = '74b06c6c75e4eeb3108ec01852001636d85a932b' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-mini/mini.nvim branch=main
-  ['nvim-mini/mini.nvim'] = { commit = 'a404c14435684fabbdbaebf1003b81829ed43469' },
+  ['nvim-mini/mini.nvim'] = { commit = '0ba9b9911720938f22d7c0bbdd6fd116888f6ddd' },
   -- renovate: datasource=github-tags depName=lukas-reineke/indent-blankline.nvim
   ['lukas-reineke/indent-blankline.nvim'] = { tag = 'v3.11.1' },
   -- renovate: datasource=git-refs depName=https://github.com/mason-org/mason.nvim branch=main
@@ -359,7 +359,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/rafamadriz/friendly-snippets branch=main
   ['rafamadriz/friendly-snippets'] = { commit = '7a1c9f7897a4eb078b157a04c7af81e5869215b1' },
   -- renovate: datasource=git-refs depName=https://github.com/folke/lazydev.nvim branch=main
-  ['folke/lazydev.nvim'] = { commit = 'ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d' },
+  ['folke/lazydev.nvim'] = { commit = '0583847fc59842925555f133113fe920dbce07c8' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-telescope/telescope.nvim branch=master
   ['nvim-telescope/telescope.nvim'] = { commit = '1e1bab730218eaf97fce743be3f56e51075928ac' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-telescope/telescope-fzf-native.nvim branch=main
@@ -373,7 +373,7 @@ local plugin_pins = {
   -- renovate: datasource=git-refs depName=https://github.com/debugloop/telescope-undo.nvim branch=main
   ['debugloop/telescope-undo.nvim'] = { commit = '928d0c2dc9606e01e2cc547196f48d2eaecf58e5' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter branch=main
-  ['nvim-treesitter/nvim-treesitter'] = { commit = 'adb5e8f64e96dd372bc77aab5fdab6bc7544fef0' },
+  ['nvim-treesitter/nvim-treesitter'] = { commit = 'bd2f04e914c14758628908b07439165861055615' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-textobjects branch=main
   ['nvim-treesitter/nvim-treesitter-textobjects'] = { commit = '34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c' },
   -- renovate: datasource=git-refs depName=https://github.com/nvim-treesitter/nvim-treesitter-context branch=master
