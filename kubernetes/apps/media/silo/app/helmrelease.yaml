@@ -42,7 +42,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/silo-server/silo-server
-              tag: build-3735@sha256:dbdfe35a467e92efd7c3838ba0a484fc5cb2e800908a1cdb1ab5d6526982c1c7
+              tag: build-3750@sha256:b10d11fb81f2267e65b278a8ef2a9eb84b6e035aea3d3d147dc304ace278ab39
             # Bypasses the image's s6 init, which only starts the bundled PostgreSQL and Redis and needs root.
             command:
               - "/bin/sh"
