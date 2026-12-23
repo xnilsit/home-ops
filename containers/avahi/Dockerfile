@@ -10,7 +10,9 @@ RUN set -eux; \
         avahi \
         avahi-tools \
         dbus; \
-    rm -f /etc/avahi/services/*.service
+    rm -f /etc/avahi/services/*.service; \
+    # dbus-daemon drops clients whose uid it cannot look up.
+    adduser -D -H -u 1000 -s /sbin/nologin app
 
 COPY pod-bus.conf /etc/dbus-1/pod-bus.conf
 
