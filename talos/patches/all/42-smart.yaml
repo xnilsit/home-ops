@@ -1,0 +1,6 @@
+---
+# smartctl-exporter already scrapes SMART into Prometheus with alerts, the
+# Talos collector would only poll the same disks again for `talosctl get smart`
+apiVersion: v1alpha1
+kind: DiskSMARTConfig
+$patch: delete
