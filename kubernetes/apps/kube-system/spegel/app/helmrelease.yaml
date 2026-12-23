@@ -16,6 +16,9 @@ spec:
     spegel:
       containerdSock: /run/containerd/containerd.sock
       containerdRegistryConfigPath: /etc/cri/conf.d/hosts
+      # Talos writes the mirror (talos/patches/all/61-spegel-mirror.yaml.tpl);
+      # whatever Spegel wrote there is wiped on the next config apply
+      containerdMirrorAdd: false
     service:
       registry:
         hostPort: 29999
