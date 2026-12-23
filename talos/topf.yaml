@@ -9,6 +9,9 @@ kubernetesVersion: v1.38.0
 
 secretsPath: secrets.sops.yaml
 patchesDir: patches
+# Runs after each changed node in `topf apply`/`topf upgrade`; the next node
+# waits until Ceph has recovered. Skip with --skip-healthcheck-provider
+healthcheckProvider: ./scripts/ceph-healthcheck.sh
 
 data:
   certSANs:
