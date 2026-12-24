@@ -189,10 +189,11 @@ radarr:
       # [Original+German]: each tier clears the best tier, audio and HDR scores
       # (under 10000) of the one below, so the language decides first. German
       # alone keeps the guide's 10000. The 2160p and 1080p boosters only add
-      # to German DL.
+      # to German DL. Radarr reads German DL/ML titles as German plus the
+      # original; German DL (undefined) is a DL/ML release without the original,
+      # often German + English, so it keeps the guide's 11000, just above German.
       - trash_ids:
           - f845be10da4f442654c13e1f2c3d6cd5 # German DL
-          - 6aad77771dabe9d3e9d7be86f310b867 # German DL (undefined)
         score: 30000
         assign_scores_to: &original-german-profiles
           - name: "[Original+German] HD Bluray + WEB"
