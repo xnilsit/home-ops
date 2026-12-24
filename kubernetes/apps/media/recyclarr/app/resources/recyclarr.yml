@@ -1,10 +1,13 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/refs/tags/v9.0.0/schemas/config-schema.json
 # The [German] profiles are for English and German originals: German DL, then
-# German, then English; other languages are rejected. Anime and other foreign
-# originals stay on the original-language profiles. A custom format can't see
-# the original language unless the release carries it, so a profile is the
-# only place to choose between the two.
+# German, then English; other languages are rejected. The Radarr-only
+# [Original+German] profiles are for foreign originals wanted with German
+# audio, such as anime films: German DL (German plus the original), then the
+# original alone, then German alone; other languages are rejected. Other
+# foreign originals stay on the original-language profiles. A custom format
+# can't see the original language unless the release carries it, so a profile
+# is the only place to choose between them.
 sonarr:
   series:
     base_url: http://sonarr.media.svc.cluster.local:8989
@@ -81,6 +84,7 @@ radarr:
         standard: jellyfin-tmdb
     quality_definition:
       type: movie
+    # The [German] guide profiles are used twice, so scores reference them by name.
     quality_profiles:
       - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB
         reset_unmatched_scores:
@@ -92,6 +96,7 @@ radarr:
       # same group the score alone decides: ranked above it, every English remux
       # would be an upgrade over an English encode, and the two would loop.
       - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
+        name: "[German] HD Bluray + WEB"
         reset_unmatched_scores:
           enabled: true
         qualities:
@@ -105,8 +110,45 @@ radarr:
               - WEBDL-720p
               - WEBRip-720p
       - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+        name: "[German] UHD Bluray + WEB"
         reset_unmatched_scores:
           enabled: true
+        qualities:
+          - name: Merged QPs
+            qualities:
+              - Remux-2160p
+              - Bluray-2160p
+              - WEBDL-2160p
+              - WEBRip-2160p
+      # The [German] profiles with the original language ranked above German
+      # alone. Only an encode of a German DL release reaches the cutoff: German
+      # DL (30000) plus Re-encode (German) (25000).
+      - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
+        name: "[Original+German] HD Bluray + WEB"
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+          until_quality: Merged QPs
+          until_score: 55000
+        qualities:
+          - name: Merged QPs
+            qualities:
+              - Remux-1080p
+              - Bluray-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
+              - Bluray-720p
+              - WEBDL-720p
+              - WEBRip-720p
+      - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+        name: "[Original+German] UHD Bluray + WEB"
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+          until_quality: Merged QPs
+          until_score: 55000
         qualities:
           - name: Merged QPs
             qualities:
@@ -126,25 +168,47 @@ radarr:
       - trash_ids:
           - home-ops-reencode # Re-encode
         score: 3000
-        assign_scores_to:
-          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
-          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+        assign_scores_to: &german-profiles
+          - name: "[German] HD Bluray + WEB"
+          - name: "[German] UHD Bluray + WEB"
+          - name: "[Original+German] HD Bluray + WEB"
+          - name: "[Original+German] UHD Bluray + WEB"
       - trash_ids:
           - home-ops-reencode-german # Re-encode (German)
         score: 25000
-        assign_scores_to:
-          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
-          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+        assign_scores_to: *german-profiles
       - trash_ids:
           - home-ops-reencode-av1 # Re-encode (AV1)
         score: 35000
-        assign_scores_to:
-          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
-          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+        assign_scores_to: *german-profiles
       # As in Sonarr.
       - trash_ids:
           - 03c430f326f10a27a9739b8bc83c30e4 # German Microsized
         score: -5000
-        assign_scores_to:
-          - trash_id: 2b90e905c99490edc7c7a5787443748b # [German] HD Bluray + WEB
-          - trash_id: 27cc3d153c0a799fd139ef1ff4c4cc42 # [German] UHD Bluray + WEB
+        assign_scores_to: *german-profiles
+      # [Original+German]: each tier clears the best tier, audio and HDR scores
+      # (under 10000) of the one below, so the language decides first. German
+      # alone keeps the guide's 10000. The 2160p and 1080p boosters only add
+      # to German DL. Radarr reads German DL/ML titles as German plus the
+      # original; German DL (undefined) is a DL/ML release without the original,
+      # often German + English, so it keeps the guide's 11000, just above German.
+      - trash_ids:
+          - f845be10da4f442654c13e1f2c3d6cd5 # German DL
+        score: 30000
+        assign_scores_to: &original-german-profiles
+          - name: "[Original+German] HD Bluray + WEB"
+          - name: "[Original+German] UHD Bluray + WEB"
+      - trash_ids:
+          - home-ops-original-only # Original Only
+        score: 20000
+        assign_scores_to: *original-german-profiles
+      # Replaces the guide's Not German or English, which would reject the
+      # original alone and let an English dub through.
+      - trash_ids:
+          - 4eadb75fb23d09dfc0a8e3f687e72287 # Not German or English
+        score: 0
+        assign_scores_to: *original-german-profiles
+      - trash_ids:
+          - home-ops-not-german-or-original # Not German or Original
+        score: -35000
+        assign_scores_to: *original-german-profiles
