@@ -1,10 +1,10 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/refs/tags/v9.0.0/schemas/config-schema.json
 # The [German] profiles are for English and German originals: German DL, then
-# German, then English; other languages are rejected. The Radarr-only
-# [Original+German] profiles are for foreign originals wanted with German
-# audio, such as anime films: German DL (German plus the original), then the
-# original alone, then German alone; other languages are rejected. Other
+# German, then English; other languages are rejected. The [Original+German]
+# profiles are for foreign originals wanted with German audio, such as anime:
+# German DL (German plus the original), then the original alone, then German
+# alone; other languages are rejected. Other
 # foreign originals stay on the original-language profiles. A custom format
 # can't see the original language unless the release carries it, so a profile
 # is the only place to choose between them.
@@ -35,6 +35,16 @@ sonarr:
       - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
         reset_unmatched_scores:
           enabled: true
+      # As the Radarr [Original+German] profiles, on the guide's German anime
+      # profile. Only an encode of a German DL release reaches the cutoff.
+      - trash_id: 6fe5937e1dcc2269e23b49eb46dfe6d6 # [German] Anime HD Bluray + WEB
+        name: "[Original+German] Anime HD Bluray + WEB"
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+          until_quality: Merged QPs
+          until_score: 55000
     custom_formats:
       # Lifts the HomeEnc encodes past the score cutoff, AV1 and x265 (HD) included.
       - trash_ids:
@@ -69,6 +79,49 @@ sonarr:
         score: -5000
         assign_scores_to:
           - trash_id: dca7e5e9e99c703bcbdaaa471dd40e98 # [German] HD Bluray + WEB
+      # [Original+German] Anime: the Re-encode scores of the [German] profile,
+      # then the language steps as in Radarr. Each step clears the tier scores
+      # (under 5000) of the one below. German Subbed adds 5000 to the original
+      # alone and stays below German DL; German DL (undefined) keeps 11000.
+      - trash_ids:
+          - home-ops-reencode # Re-encode
+        score: 3000
+        assign_scores_to: &original-german-anime
+          - name: "[Original+German] Anime HD Bluray + WEB"
+      - trash_ids:
+          - home-ops-reencode-german # Re-encode (German)
+        score: 25000
+        assign_scores_to: *original-german-anime
+      - trash_ids:
+          - home-ops-reencode-av1 # Re-encode (AV1)
+        score: 35000
+        assign_scores_to: *original-german-anime
+      - trash_ids:
+          - 237eda4ef550a97da2c9d87b437e500b # German Microsized
+        score: -5000
+        assign_scores_to: *original-german-anime
+      - trash_ids:
+          - ed51973a811f51985f14e2f6f290e47a # German DL
+        score: 30000
+        assign_scores_to: *original-german-anime
+      - trash_ids:
+          - home-ops-original-only # Original Only
+        score: 20000
+        assign_scores_to: *original-german-anime
+      - trash_ids:
+          - 21d4ae0976f7a4c251884d26fc46183c # German Subbed
+        score: 5000
+        assign_scores_to: *original-german-anime
+      # Replaces the guide's Not German, Japanese or English, which lets an
+      # English dub through.
+      - trash_ids:
+          - 51ba9721e1d951e9ffccb3d939831941 # Not German, Japanese or English
+        score: 0
+        assign_scores_to: *original-german-anime
+      - trash_ids:
+          - home-ops-not-german-or-original # Not German or Original
+        score: -35000
+        assign_scores_to: *original-german-anime
 
 radarr:
   movies:
