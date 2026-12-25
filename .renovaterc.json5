@@ -41,6 +41,15 @@
       datasourceTemplate: "docker",
     },
     {
+      description: "components/image-prepull images, a full image ref in a postBuild var where the annotation regex would capture the whole ref as the version. The lazy depName lets a registry port through",
+      customType: "regex",
+      managerFilePatterns: ["/kubernetes/apps/.+/ks\\.yaml$/"],
+      matchStrings: [
+        "PREPULL_IMAGE(?:_\\d+)?: [\"']?(?<depName>[^\\s\"'@]+?):(?<currentValue>[^\\s\"'@:/]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?[\"']?(?:\\s|$)",
+      ],
+      datasourceTemplate: "docker",
+    },
+    {
       description: "apoci dashboard, the tag sits inside the Forgejo raw URL",
       customType: "regex",
       managerFilePatterns: ["/kubernetes/apps/apoci/apoci/app/grafanadashboard\\.yaml$/"],

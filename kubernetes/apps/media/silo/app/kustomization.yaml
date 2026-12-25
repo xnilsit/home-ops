@@ -5,6 +5,9 @@ kind: Kustomization
 components:
   # Dedicated Dragonfly (${APP}-dragonfly) for pub/sub, cache and Watch Party, snapshotted to Garage.
   - ../../../../components/dragonfly
+  # Pulls the new image onto one node before the rollout, so the StatefulSet
+  # pods fetch it from Spegel instead of all from ghcr.io.
+  - ../../../../components/image-prepull
 resources:
   - ./database-media.yaml
   - ./objectbucketclaim.yaml

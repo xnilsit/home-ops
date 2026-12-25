@@ -1,0 +1,23 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  # Replaced by the patch target in ./kustomization.yaml.
+  name: image-prepull
+  annotations:
+    # Must match the annotation in ./helmrelease.yaml character for character.
+    home-ops/prepull-images: "${PREPULL_IMAGE} ${PREPULL_IMAGE_2:=${PREPULL_IMAGE}} ${PREPULL_IMAGE_3:=${PREPULL_IMAGE}}"
+spec:
+  dependsOn:
+    - name: ${APP}-prepull
+      # Replaces the built-in Ready check, so it is restated here. The images
+      # must match too: kustomize-controller applies both HelmReleases one after
+      # the other, and without that this one could start its upgrade against
+      # the prepull release's old, still-Ready generation.
+      readyExpr: >-
+        has(dep.status.observedGeneration) &&
+        dep.metadata.generation == dep.status.observedGeneration &&
+        has(dep.status.conditions) &&
+        dep.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True') &&
+        dep.metadata.annotations['home-ops/prepull-images'] == self.metadata.annotations['home-ops/prepull-images']

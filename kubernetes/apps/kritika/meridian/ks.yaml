@@ -22,6 +22,7 @@ spec:
       # `claude setup-token`: date -d '+1 year' +%s. MeridianClaudeTokenExpiring reads them.
       CLAUDE_TOKEN_EXPIRES_AT: "1829214743"
       CLAUDE_2_TOKEN_EXPIRES_AT: "1829216468"
+      PREPULL_IMAGE: ghcr.io/rynfar/meridian:1.101.0@sha256:07866bbbb42bd852c4c0116129d6f9320cfc04f32661d8ba374c50140b67fb81
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

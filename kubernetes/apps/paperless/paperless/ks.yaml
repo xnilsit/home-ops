@@ -44,6 +44,7 @@ spec:
       KOPIUR_CRON: "H */6 * * *"
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
       PG_IMAGE_TAG: 18.7-minimal-trixie
+      PREPULL_IMAGE: ghcr.io/paperless-ngx/paperless-ngx:3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Cluster

@@ -5,6 +5,9 @@ kind: Kustomization
 components:
   # Provisions the /config PVC (named ${APP}) and snapshots it to the NAS.
   - ../../../../components/kopiur/backup
+  # Pulls the ~1.2GB image onto one node before the rollout, so the pod fetches
+  # it from Spegel instead of from ghcr.io.
+  - ../../../../components/image-prepull
 resources:
   - ./externalsecret-oidc.yaml
   - ./helmrelease.yaml
