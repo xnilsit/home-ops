@@ -42,12 +42,14 @@ spec:
                   fi
                   # One top-level directory per bucket. Removed objects are only
                   # hidden; B2's lifecycle rule deletes them after a day.
+                  # apoci holds only what upstream registries and CI can rebuild.
                   # Each B2 upload costs a round trip of about 0.5s, so small
                   # files need many transfers; --bwlimit caps them all together.
                   # No --fast-list: it holds both full listings in memory.
                   # --max-buffer-memory makes transfers wait instead of
                   # allocating past the cap.
                   exec rclone sync garage: offsite: \
+                    --exclude "/apoci/**" \
                     --bwlimit 2.4M \
                     --transfers 16 \
                     --b2-upload-concurrency 1 \
@@ -92,8 +94,9 @@ spec:
                     secretKeyRef: {name: garage-offsite, key: B2_KEY}
                 - name: RCLONE_CONFIG_OFFSITE_TYPE
                   value: crypt
+                # The B2 key is limited to this prefix.
                 - name: RCLONE_CONFIG_OFFSITE_REMOTE
-                  value: b2:$(B2_BUCKET)
+                  value: b2:$(B2_BUCKET)/v2
                 # Object names stay readable in B2; contents are encrypted.
                 - name: RCLONE_CONFIG_OFFSITE_FILENAME_ENCRYPTION
                   value: "off"
