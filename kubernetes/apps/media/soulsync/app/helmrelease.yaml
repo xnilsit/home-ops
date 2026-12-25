@@ -13,6 +13,8 @@ spec:
         tag: 5.4.0
       url: oci://ghcr.io/bjw-s-labs/helm/app-template
   interval: 1h
+  # A cold pull of the ~1.2GB image straight from ghcr.io can outlast the 5m default.
+  timeout: 15m
   values:
     controllers:
       soulsync:
