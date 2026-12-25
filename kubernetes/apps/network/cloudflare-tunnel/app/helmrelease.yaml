@@ -31,6 +31,12 @@ spec:
             - maxSkew: 1
               topologyKey: kubernetes.io/hostname
               whenUnsatisfiable: DoNotSchedule
+              # Leave cordoned or NotReady nodes out of the skew, and count
+              # only pods of the same revision, so a surge pod is never stuck
+              # Pending while a node is in maintenance.
+              nodeTaintsPolicy: Honor
+              matchLabelKeys:
+                - pod-template-hash
               labelSelector:
                 matchLabels:
                   app.kubernetes.io/controller: cloudflare-tunnel
