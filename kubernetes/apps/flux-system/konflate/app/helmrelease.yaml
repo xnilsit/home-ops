@@ -35,6 +35,9 @@ spec:
       maxDiffConcurrency: 2
     secret:
       existingSecret: konflate-secret
+    # The chart adds no checksum for an existing Secret.
+    deploymentAnnotations:
+      reloader.stakater.com/auto: "true"
     httpRoute:
       enabled: true
       # The chart's route carries no matches, so the derived probe is the bare
