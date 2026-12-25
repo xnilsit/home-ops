@@ -15,7 +15,25 @@ spec:
   values:
     controllers:
       cloudflare-tunnel:
+        # Two connectors on separate nodes, so a node loss or drain doesn't
+        # cut the only ingress path from the internet.
+        replicas: 2
         strategy: RollingUpdate
+        # Surge first: both connectors stay up while a restart rolls through,
+        # including the Reloader restart after a token rotation.
+        rollingUpdate:
+          maxSurge: 1
+          maxUnavailable: 0
+        podDisruptionBudget:
+          maxUnavailable: 1
+        pod:
+          topologySpreadConstraints:
+            - maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: DoNotSchedule
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/controller: cloudflare-tunnel
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
