@@ -67,6 +67,9 @@ spec:
       embedding:
         model: openrouter/qwen/qwen3-embedding-8b
         dims: 1024
+        # OpenRouter counts a whole batch against the 32k-token context, and only
+        # the BYOK-only Nebius endpoint takes more; the 200k-byte default overflows it.
+        maxBatchChars: 64000
       egress:
         # GitHub's registry and its blob storage, for fetch_oci (the silo-changes rule reads image labels).
         allow:
