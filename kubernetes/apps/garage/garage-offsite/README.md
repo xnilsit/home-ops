@@ -1,9 +1,10 @@
 # garage-offsite
 
-A daily `rclone sync` of every Garage bucket into one Backblaze B2 bucket,
-through an rclone `crypt` layer. Each Garage bucket becomes a top-level
-directory. Contents are encrypted, while object names stay readable and carry
-a `.bin` suffix.
+A daily `rclone sync` of every Garage bucket except `apoci`, which upstream
+registries and CI can rebuild, into the `v2/` prefix of one Backblaze B2
+bucket, through an rclone `crypt` layer. Each Garage bucket becomes a
+directory under `v2/`. Contents are encrypted, while object names stay
+readable and carry a `.bin` suffix.
 
 The `offsite-backup` key reads every bucket through `allBuckets`. A bucket
 outside the `garage` namespace also needs a GarageReferenceGrant from
@@ -25,7 +26,9 @@ The B2 side lives outside git:
   is what removes them a day later. The offsite copy covers the loss of all
   three Garage nodes, which share a rack. It does not keep history; kopiur and
   CNPG keep their own.
-- **Application key**: restricted to that bucket, with capabilities
+- **Application key**: restricted to that bucket and the `v2/` name prefix,
+  created with the `b2` CLI (the web UI's presets also grant bucket settings
+  such as lifecycle rules), with capabilities
   `listBuckets, listFiles, readFiles, writeFiles` and **no `deleteFiles`**.
   Nothing the cluster holds can destroy data in B2.
 
@@ -44,7 +47,7 @@ key = <B2_KEY>
 
 [offsite]
 type = crypt
-remote = b2:<B2_BUCKET>
+remote = b2:<B2_BUCKET>/v2
 filename_encryption = off
 directory_name_encryption = false
 password = <CRYPT_PASSWORD>
