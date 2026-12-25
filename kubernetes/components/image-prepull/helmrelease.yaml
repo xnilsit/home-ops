@@ -1,0 +1,99 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: ${APP}-prepull
+  labels:
+    # Keeps ./dependson.yaml off this HelmRelease.
+    home-ops/prepull: "true"
+  annotations:
+    # Must match the annotation in ./dependson.yaml character for character.
+    home-ops/prepull-images: "${PREPULL_IMAGE} ${PREPULL_IMAGE_2:=${PREPULL_IMAGE}} ${PREPULL_IMAGE_3:=${PREPULL_IMAGE}}"
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.4.0
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  interval: 1h
+  # Helm waits for the hook Job, so this bounds the pull of the largest image.
+  timeout: 15m
+  values:
+    controllers:
+      prepull:
+        type: job
+        # A hook rather than a plain Job, whose pod template is immutable: Helm
+        # recreates it on every upgrade, and only an upgrade whose Job succeeded
+        # turns this HelmRelease Ready.
+        annotations:
+          helm.sh/hook: pre-install,pre-upgrade
+          helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+        job:
+          backoffLimit: 2
+          ttlSecondsAfterFinished: 3600
+        pod:
+          # A node with a 10G port, so the peers pull it from Spegel fast.
+          nodeSelector:
+            home-ops/nic-10g: "true"
+          # The 10G nodes are currently all control plane nodes.
+          tolerations:
+            - key: node-role.kubernetes.io/control-plane
+              operator: Exists
+              effect: NoSchedule
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65534
+            runAsGroup: 65534
+            seccompProfile:
+              type: RuntimeDefault
+        containers:
+          app:
+            image:
+              repository: mirror.gcr.io/library/alpine
+              tag: 3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+            # Pulling the image volumes is the whole job; the kubelet does it
+            # before the container starts.
+            command:
+              - "/bin/sh"
+              - "-c"
+              - "true"
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+    # custom rather than type: image, whose `image: <ref>` the kubernetes and
+    # helm-values managers would try to look up.
+    persistence:
+      image-1:
+        type: custom
+        volumeSpec:
+          image:
+            reference: ${PREPULL_IMAGE}
+            pullPolicy: IfNotPresent
+        globalMounts:
+          - path: /prepull/1
+      image-2:
+        type: custom
+        volumeSpec:
+          image:
+            reference: ${PREPULL_IMAGE_2:=${PREPULL_IMAGE}}
+            pullPolicy: IfNotPresent
+        globalMounts:
+          - path: /prepull/2
+      image-3:
+        type: custom
+        volumeSpec:
+          image:
+            reference: ${PREPULL_IMAGE_3:=${PREPULL_IMAGE}}
+            pullPolicy: IfNotPresent
+        globalMounts:
+          - path: /prepull/3

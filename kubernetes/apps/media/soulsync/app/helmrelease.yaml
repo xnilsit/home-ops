@@ -23,8 +23,9 @@ spec:
           # kubelet has to create itself ends up root-owned.
           dirs:
             image: &image
-              repository: ghcr.io/nezreka/soulsync
-              tag: 3.7.5@sha256:280546094ac7dbbb345b669007144675696de8c243bb0873807b9f58fca6c448
+              # PREPULL_IMAGE in ../ks.yaml, split at its first colon.
+              repository: ${PREPULL_IMAGE%%:*}
+              tag: ${PREPULL_IMAGE#*:}
             command:
               - "mkdir"
               - "-p"

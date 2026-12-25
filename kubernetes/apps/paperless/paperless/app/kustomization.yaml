@@ -10,6 +10,9 @@ components:
   # Archived to Garage.
   - ../../../../components/postgres
   - ../../../../components/postgres-recovery
+  # Pulls the ~920MB paperless-ngx image onto one node before the rollout, so
+  # the pods fetch it from Spegel instead of from ghcr.io.
+  - ../../../../components/image-prepull
 resources:
   - ./secret.sops.yaml
   - ./consume.yaml

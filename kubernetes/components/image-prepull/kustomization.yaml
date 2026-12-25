@@ -1,0 +1,43 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+# Pulls an app's images onto one node before its HelmRelease upgrades, so the
+# rollout fetches them from Spegel instead of every pod going to the upstream
+# registry. A separate ${APP}-prepull HelmRelease runs a Job that mounts the
+# images as image volumes into an alpine container that only runs `true`, so
+# distroless images without a shell are pulled too. The app's HelmRelease
+# dependsOn it, so this works whatever chart the app uses.
+#
+# Required in the app's ks.yaml postBuild.substitute:
+#   APP              the prepull HelmRelease is ${APP}-prepull
+#   PREPULL_IMAGE    full image ref, digest included, e.g.
+#                    ghcr.io/foo/bar:1.2.3@sha256:...
+# Optional, for apps that run more than one image:
+#   PREPULL_IMAGE_2
+#   PREPULL_IMAGE_3
+# An unset optional one falls back to PREPULL_IMAGE. containerd mounts an image
+# once per pod, so the duplicate volume costs nothing.
+#
+# Renovate bumps them through the PREPULL_IMAGE custom manager in
+# .renovaterc.json5. The app's HelmRelease takes its image from the same
+# variable rather than repeating the ref, which with app-template's
+# repository/tag split reads (no registry port, the first colon is the split):
+#   repository: ${PREPULL_IMAGE%%:*}
+#   tag: ${PREPULL_IMAGE#*:}
+#
+# A prepull that fails blocks the app's upgrade until it succeeds: the app
+# would not have pulled that image either.
+
+# Teaches the patch below to merge dependsOn by name instead of replacing an
+# app's own dependencies. The built-in schema still applies to everything else.
+openapi:
+  path: ./schema.json
+resources:
+  - ./helmrelease.yaml
+patches:
+  - path: ./dependson.yaml
+    target:
+      group: helm.toolkit.fluxcd.io
+      kind: HelmRelease
+      labelSelector: "!home-ops/prepull"
