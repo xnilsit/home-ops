@@ -26,8 +26,9 @@ spec:
           # s6 refuses a /run it does not own; an emptyDir root is root-owned.
           run-dir:
             image: &image
-              repository: ghcr.io/paperless-ngx/paperless-ngx
-              tag: 3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517
+              # PREPULL_IMAGE in ../ks.yaml, split at its first colon.
+              repository: ${PREPULL_IMAGE%%:*}
+              tag: ${PREPULL_IMAGE#*:}
             command:
               - "mkdir"
               - "-p"

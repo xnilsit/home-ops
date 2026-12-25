@@ -41,7 +41,7 @@
       datasourceTemplate: "docker",
     },
     {
-      description: "components/image-prepull images, a full image ref in a postBuild var where the annotation regex would capture the whole ref as the version. The lazy depName lets a registry port through",
+      description: "components/image-prepull images, a full image ref in a postBuild var where the annotation regex would capture the whole ref as the version. The app's HelmRelease reads the same var, so this is the only place the ref is bumped. The lazy depName lets a registry port through",
       customType: "regex",
       managerFilePatterns: ["/kubernetes/apps/.+/ks\\.yaml$/"],
       matchStrings: [

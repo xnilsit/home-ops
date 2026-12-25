@@ -23,8 +23,9 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/rynfar/meridian
-              tag: 1.101.0@sha256:07866bbbb42bd852c4c0116129d6f9320cfc04f32661d8ba374c50140b67fb81
+              # PREPULL_IMAGE in ../ks.yaml, split at its first colon.
+              repository: ${PREPULL_IMAGE%%:*}
+              tag: ${PREPULL_IMAGE#*:}
             env:
               MERIDIAN_PORT: &port 3456
               MERIDIAN_HOST_ID: meridian

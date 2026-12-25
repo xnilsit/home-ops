@@ -20,8 +20,11 @@ kind: Component
 # once per pod, so the duplicate volume costs nothing.
 #
 # Renovate bumps them through the PREPULL_IMAGE custom manager in
-# .renovaterc.json5. The depName matches the same image in the app's
-# HelmRelease, so both land in one PR.
+# .renovaterc.json5. The app's HelmRelease takes its image from the same
+# variable rather than repeating the ref, which with app-template's
+# repository/tag split reads (no registry port, the first colon is the split):
+#   repository: ${PREPULL_IMAGE%%:*}
+#   tag: ${PREPULL_IMAGE#*:}
 #
 # A prepull that fails blocks the app's upgrade until it succeeds: the app
 # would not have pulled that image either.

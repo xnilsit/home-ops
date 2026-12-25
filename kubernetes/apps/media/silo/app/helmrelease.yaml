@@ -41,8 +41,9 @@ spec:
         containers:
           app:
             image: &image
-              repository: ghcr.io/silo-server/silo-server
-              tag: build-3845@sha256:460c005a6b78a91d0915b26d7c1765dd138a348322309d7bf6c230bc93f3de3a
+              # PREPULL_IMAGE in ../ks.yaml, split at its first colon.
+              repository: ${PREPULL_IMAGE%%:*}
+              tag: ${PREPULL_IMAGE#*:}
             # Bypasses the image's s6 init, which only starts the bundled PostgreSQL and Redis and needs root.
             command:
               - "/bin/sh"
