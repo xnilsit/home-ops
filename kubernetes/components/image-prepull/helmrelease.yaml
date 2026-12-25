@@ -22,6 +22,10 @@ spec:
   # Helm waits for the hook Job, so this bounds the pull of the largest image.
   timeout: 15m
   values:
+    # The chart's default ServiceAccount is a regular release resource, so it
+    # does not exist yet when the pre-install hook Job runs. Use `default`.
+    global:
+      createDefaultServiceAccount: false
     controllers:
       prepull:
         type: job
