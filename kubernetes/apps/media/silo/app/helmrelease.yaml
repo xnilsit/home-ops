@@ -66,6 +66,17 @@ spec:
                 valueFrom:
                   fieldRef:
                     fieldPath: metadata.name
+              POD_IP:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: status.podIP
+              # One replica owns live TV; the other forwards its live requests
+              # there, to the address the owner advertises here. Without it the
+              # follower answers 503 dependency_unavailable on every live route.
+              # The pod's own address: a ClusterIP would reach either replica.
+              SILO_PEER_URL:
+                value: http://$(POD_IP):8080
+                dependsOn: POD_IP
               SECRET_KEY:
                 valueFrom:
                   secretKeyRef:
