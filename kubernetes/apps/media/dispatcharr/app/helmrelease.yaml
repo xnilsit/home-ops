@@ -155,6 +155,15 @@ spec:
           type: RuntimeDefault
     service:
       app:
+        annotations:
+          # The route only shows authentik's login redirect, so gatus checks the
+          # app here too: through nginx and uwsgi to the database, no login.
+          # Named apart from the route's endpoint, which is also "dispatcharr".
+          gatus.home-operations.com/enabled: "true"
+          gatus.home-operations.com/endpoint: |
+            name: dispatcharr-service
+            url: http://dispatcharr.media.svc.cluster.local:9191/hdhr/discover.json
+            conditions: ["[STATUS] == 200"]
         ports:
           http:
             port: *port
@@ -162,7 +171,8 @@ spec:
       app:
         annotations:
           # Behind authentik without the probe component, so only the login
-          # redirect is reachable from outside the cluster.
+          # redirect is reachable from outside the cluster. The Service's
+          # annotation probes the app itself.
           gatus.home-operations.com/endpoint: |
             conditions: ["[STATUS] == 302"]
             client:
