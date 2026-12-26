@@ -76,6 +76,8 @@ spec:
                 memory: 64Mi
 
       deye-1:
+        annotations:
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image: &deyeImage
@@ -102,6 +104,8 @@ spec:
               limits:
                 memory: 128Mi
       deye-2:
+        annotations:
+          reloader.stakater.com/auto: "true"
         containers:
           app:
             image: *deyeImage
