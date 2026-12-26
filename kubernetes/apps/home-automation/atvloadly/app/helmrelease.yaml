@@ -117,7 +117,7 @@ spec:
           app:
             image:
               repository: ghcr.io/bitxeno/atvloadly
-              tag: v0.9.3@sha256:a701e91b9b36f9d66ed5af1a35c944f7e3640b751a49e91a213113788ae6314e
+              tag: v0.9.4@sha256:06de8007a3a846db77510e5c2c601e34f5cab39412bdf1d8aecb4c95d0a4063f
             env:
               TZ: ${TIMEZONE}
               # The entrypoint links $HOME/.config/PlumeImpactor to /data.
