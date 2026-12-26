@@ -39,7 +39,7 @@ RUN set -eux; \
 FROM ${BASE}
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.357
+ARG CLAUDE_CODE_VERSION=2.1.358
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.38.0
 # renovate: datasource=github-releases depName=fluxcd/flux2
@@ -47,7 +47,7 @@ ARG FLUX_VERSION=v2.10.2
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.108.0
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.15
+ARG MISE_VERSION=v2026.12.18
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.6.7
 # renovate: datasource=npm depName=opencode-with-claude
@@ -57,7 +57,7 @@ ARG OPENCODE_WITH_CLAUDE_VERSION=1.11.3
 # renovate: datasource=npm depName=@eleboucher/opencode-memini-v2
 ARG MEMINI_VERSION=0.7.47
 # renovate: datasource=github-tags depName=AminBlg/SimpleEnglish
-ARG SIMPLE_ENGLISH_VERSION=v3.0.2
+ARG SIMPLE_ENGLISH_VERSION=v3.0.3
 # renovate: datasource=github-releases depName=helm/helm
 ARG HELM_VERSION=v4.3.3
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh branch=master
