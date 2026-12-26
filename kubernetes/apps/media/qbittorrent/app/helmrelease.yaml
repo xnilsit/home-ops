@@ -199,6 +199,12 @@ spec:
           - backendRefs:
               - identifier: app
                 port: *port
+            # qBittorrent rejects bearer tokens it did not issue, like the probe's JWT.
+            filters:
+              - type: RequestHeaderModifier
+                requestHeaderModifier:
+                  remove:
+                    - "Authorization"
     persistence:
       config:
         # Provisioned by components/kopiur/backup through its Restore populator.
