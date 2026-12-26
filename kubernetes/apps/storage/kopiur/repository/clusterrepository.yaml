@@ -37,6 +37,19 @@ spec:
   moverDefaults:
     cache: {mode: Persistent, capacity: 20Gi, storageClassName: ceph-block}
   scheduleDefaults: {timezone: "${TIMEZONE}"}
+  maintenance:
+    mover:
+      # The repo-wide maintenance cache (kopiur-cache-nas) outgrew the 20Gi
+      # default: index-blobs/indexes (~1.5Gi) sit outside both budgets, and the
+      # nightly full run overshoots them until kopia sweeps, filling the volume
+      # to 97%+. Maintenance re-reads metadata every run but data contents only
+      # once, so the budget shifts from content to metadata.
+      cache:
+        mode: Persistent
+        storageClassName: ceph-block
+        capacity: 30Gi
+        contentCacheSize: {size: 8Gi}
+        metadataCacheSize: {size: 8Gi}
   parameters:
     epoch:
       # kopia only compacts an epoch once a newer one exists, so the two newest
