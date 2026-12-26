@@ -37,6 +37,7 @@ spec:
       #
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
       PG_IMAGE_TAG: 18.7-minimal-trixie
+      # Built in xnilsit/containers (apps/timescaledb-cnpg).
       # renovate: datasource=docker depName=ghcr.io/xnilsit/timescaledb-cnpg versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-18-trixie$
       TIMESCALEDB_IMAGE_TAG: 2.32.3-18-trixie
   healthChecks:
@@ -106,6 +107,7 @@ spec:
       #
       # renovate: datasource=docker depName=ghcr.io/cloudnative-pg/postgresql
       PG_IMAGE_TAG: 18.7-minimal-trixie
+      # Built in xnilsit/containers (apps/timescaledb-cnpg).
       # renovate: datasource=docker depName=ghcr.io/xnilsit/timescaledb-cnpg versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)-18-trixie$
       TIMESCALEDB_IMAGE_TAG: 2.32.3-18-trixie
   prune: true
