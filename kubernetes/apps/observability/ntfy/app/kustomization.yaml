@@ -40,6 +40,10 @@ replacements:
       kind: HelmRelease
       name: ntfy
       fieldPath: spec.values.controllers.ntfy.containers.app.image.tag
+      # The tag without its @sha256 digest.
+      options:
+        delimiter: "@"
+        index: 0
     targets:
       - select:
           kind: GrafanaDashboard
