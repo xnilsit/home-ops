@@ -120,8 +120,10 @@ spec:
             image: *image
             command:
               - redis-server
+              # One argv element per address: redis quotes each argument.
               - --bind
-              - 127.0.0.1 -::1
+              - 127.0.0.1
+              - -::1
               - --port
               - "6379"
               - --save
