@@ -8,5 +8,40 @@ components:
   # Its role and database on media-postgres.
   - ../../../../components/postgres-database
 resources:
+  - ./ciliumnetworkpolicy.yaml
   - ./externalsecret.yaml
   - ./helmrelease.yaml
+patches:
+  # Signs the authentik user into Dispatcharr (Settings > Reverse Proxy Auth,
+  # identity header X-Authentik-Username). The oauth2 filter forwards the id
+  # token, and the jwt filter after it checks the token and copies
+  # preferred_username into the header. The jwt filter appends rather than
+  # replaces, so the gateway's ClientTrafficPolicy strips both headers from
+  # every request first.
+  # Targeted by kind: postBuild substitution has not run yet at build time, so
+  # the SecurityPolicy is still literally named ${APP}-oidc.
+  - target:
+      kind: SecurityPolicy
+    patch: |-
+      - op: add
+        path: /spec/oidc/forwardIDToken
+        value:
+          header: x-authentik-id-token
+      # Not optional: every request that reaches it has passed the oauth2
+      # filter, so it carries the forwarded token.
+      - op: add
+        path: /spec/jwt
+        value:
+          providers:
+            - name: authentik
+              issuer: ${AUTHENTIK_URL}/application/o/home-ops-${APP}/
+              audiences:
+                - home-ops-${APP}
+              remoteJWKS:
+                uri: ${AUTHENTIK_URL}/application/o/home-ops-${APP}/jwks/
+              extractFrom:
+                headers:
+                  - name: x-authentik-id-token
+              claimToHeaders:
+                - claim: preferred_username
+                  header: x-authentik-username

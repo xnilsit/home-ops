@@ -533,6 +533,9 @@ locals {
       hostnames    = ["dispatcharr.${var.domain}"]
       icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/dispatcharr.svg"
       groups       = ["home-ops"]
+      # Envoy reads preferred_username out of the id token and hands it to
+      # Dispatcharr's reverse proxy auth. See apps/media/dispatcharr.
+      include_claims_in_id_token = true
     }
     bazarr = {
       display_name = "Bazarr"
