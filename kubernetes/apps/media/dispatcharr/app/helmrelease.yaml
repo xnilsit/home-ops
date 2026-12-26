@@ -1,0 +1,206 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: dispatcharr
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      interval: 15m
+      ref:
+        tag: 5.4.0
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+  interval: 1h
+  values:
+    controllers:
+      dispatcharr:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        # The /data volume is RWO.
+        strategy: Recreate
+        containers:
+          # nginx on 9191 in front of uwsgi and daphne; applies the migrations.
+          app:
+            image: &image
+              # Upstream's image rebuilt to run unprivileged, see xnilsit/containers.
+              repository: ghcr.io/xnilsit/dispatcharr
+              tag: 0.35.1@sha256:a629950dfd0ccca06347dd1531566d3b5a484d624d68e4001993592fe6485523
+            args:
+              - "web"
+            env: &env
+              TZ: ${TIMEZONE}
+              DISPATCHARR_PORT: &port 9191
+              DISPATCHARR_LOG_LEVEL: info
+              # Envoy's pod CIDRs, so X-Forwarded-For names the client.
+              DISPATCHARR_TRUSTED_PROXIES: 10.42.0.0/16,fd2e:9a41:6b8c:4200::/56
+              # Celery reaches the web container for DVR recordings; same pod.
+              DISPATCHARR_WEB_HOST: localhost
+              POSTGRES_HOST: media-postgres-rw
+              POSTGRES_PORT: "5432"
+              POSTGRES_DB: dispatcharr
+              POSTGRES_USER:
+                valueFrom:
+                  secretKeyRef:
+                    name: dispatcharr-db
+                    key: username
+              POSTGRES_PASSWORD:
+                valueFrom:
+                  secretKeyRef:
+                    name: dispatcharr-db
+                    key: password
+              # require encrypts without verifying CNPG's self-signed serving cert.
+              POSTGRES_SSL: "true"
+              POSTGRES_SSL_MODE: require
+              # The redis container below.
+              REDIS_HOST: localhost
+              REDIS_PORT: "6379"
+            envFrom: &envFrom
+              - secretRef:
+                  name: dispatcharr-secret
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: *port
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 5
+              # Through nginx to uwsgi and the database, without a login.
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /hdhr/discover.json
+                    port: *port
+                  periodSeconds: 15
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              # Migrations run before nginx starts.
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: *port
+                  periodSeconds: 10
+                  failureThreshold: 60
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 100m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
+          # Scheduled refreshes of the M3U and EPG sources, and the workers.
+          celery:
+            image: *image
+            args:
+              - "celery"
+            env: *env
+            envFrom: *envFrom
+            securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 50m
+                memory: 512Mi
+              limits:
+                memory: 2Gi
+          # Task queue and the live proxy's stream buffers, nothing worth
+          # keeping: the web container flushes the non-Celery keys on start.
+          # The redis-server upstream ships for its all-in-one mode.
+          redis:
+            image: *image
+            command:
+              - redis-server
+              - --bind
+              - 127.0.0.1 -::1
+              - --port
+              - "6379"
+              - --save
+              - ""
+              - --appendonly
+              - "no"
+              - --dir
+              - /tmp
+              # Upstream's idle-client timeout.
+              - --timeout
+              - "300"
+              - --loglevel
+              - warning
+            securityContext: *securityContext
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 1Gi
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        annotations:
+          # Behind authentik without the probe component, so only the login
+          # redirect is reachable from outside the cluster.
+          gatus.home-operations.com/endpoint: |
+            conditions: ["[STATUS] == 302"]
+            client:
+              ignore-redirect: true
+        hostnames:
+          - "dispatcharr.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: envoy-internal
+            namespace: network
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+    persistence:
+      # Logos, uploaded playlists and guides, cached downloads. Not backed up:
+      # the configuration is in Postgres, and everything here is fetched again.
+      data:
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        storageClass: ceph-block
+        size: 10Gi
+        advancedMounts:
+          dispatcharr:
+            app:
+              - path: /data
+            celery:
+              - path: /data
+      # nginx's temp files and the uwsgi socket (app), the beat schedule
+      # (celery); one directory each.
+      tmp:
+        type: emptyDir
+        advancedMounts:
+          dispatcharr:
+            app:
+              - path: /tmp
+                subPath: app
+            celery:
+              - path: /tmp
+                subPath: celery
+            redis:
+              - path: /tmp
+                subPath: redis

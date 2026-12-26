@@ -1,0 +1,12 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+  # Not ../oidc-probe: the web UI sends bearer tokens of its own.
+  - ../../../../components/oidc
+  # Its role and database on media-postgres.
+  - ../../../../components/postgres-database
+resources:
+  - ./externalsecret.yaml
+  - ./helmrelease.yaml

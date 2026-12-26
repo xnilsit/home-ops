@@ -526,6 +526,14 @@ locals {
       icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/prowlarr.svg"
       groups       = ["home-ops"]
     }
+    dispatcharr = {
+      display_name = "Dispatcharr"
+      app_group    = "media"
+      description  = "Live TV playlists and guides."
+      hostnames    = ["dispatcharr.${var.domain}"]
+      icon         = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/dispatcharr.svg"
+      groups       = ["home-ops"]
+    }
     bazarr = {
       display_name = "Bazarr"
       app_group    = "media"

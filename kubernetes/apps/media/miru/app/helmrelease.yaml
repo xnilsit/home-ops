@@ -62,6 +62,13 @@ spec:
           secretKeyRef:
             name: miru-oidc
             key: client-secret
+    # Live TV sessions and Top Channels, from Dispatcharr (added in Admin >
+    # Servers with an API key created in Dispatcharr). Silo's own live TV is
+    # not tracked by Miru's Silo adapter.
+    mediaServers:
+      features:
+        liveTv:
+          enabled: true
     # Renovate does that.
     updateCheck:
       enabled: false
