@@ -457,6 +457,9 @@ spec:
       # Jellyfin-compatible API, for clients such as Findroid and Infuse.
       jellyfin:
         forceRename: silo-jf
+        annotations:
+          gatus.home-operations.com/endpoint: |
+            path: /System/Info/Public
         hostnames:
           - "silo-jf.${SECRET_DOMAIN}"
         parentRefs:
