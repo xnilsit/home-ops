@@ -92,6 +92,8 @@ spec:
               PAPERLESS_EMAIL_TASK_CRON: "*/2 * * * *"
               PAPERLESS_EMAIL_HOST: mail.${SECRET_DOMAIN_ALT}
               PAPERLESS_EMAIL_HOST_USER: paperless@${SECRET_DOMAIN_ALT}
+              PAPERLESS_EMAIL_PORT: "587"
+              PAPERLESS_EMAIL_USE_TLS: "true"
               PAPERLESS_APPS: allauth.socialaccount.providers.gitlab
               PAPERLESS_SOCIAL_AUTO_SIGNUP: "true"
             envFrom:
