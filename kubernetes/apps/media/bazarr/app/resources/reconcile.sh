@@ -87,7 +87,8 @@ fi
 providers=("${FREE_PROVIDERS[@]}")
 if [[ -n ${OPENSUBTITLESCOM_USERNAME:-} && -n ${OPENSUBTITLESCOM_PASSWORD:-} ]]; then
     providers+=(opensubtitlescom)
-    if [[ $(jq -r '.opensubtitlescom.username' <<<"$settings") != "$OPENSUBTITLESCOM_USERNAME" ]]; then
+    if [[ $(jq -r '.opensubtitlescom.username' <<<"$settings") != "$OPENSUBTITLESCOM_USERNAME" ||
+          $(jq -r '.opensubtitlescom.password' <<<"$settings") != "$OPENSUBTITLESCOM_PASSWORD" ]]; then
         updates+=("settings-opensubtitlescom-username=${OPENSUBTITLESCOM_USERNAME}"
                   "settings-opensubtitlescom-password=${OPENSUBTITLESCOM_PASSWORD}")
     fi
