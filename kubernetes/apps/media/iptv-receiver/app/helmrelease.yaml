@@ -106,7 +106,7 @@ spec:
         type: custom
         volumeSpec:
           image:
-            reference: docker.io/selenium/node-chrome:159.0.8154.58@sha256:705948f99b6a7115492ea36d615b4339750e33a099a9126a2bf05209b3f9bf91
+            reference: mirror.gcr.io/selenium/node-chrome:159.0.8154.58@sha256:705948f99b6a7115492ea36d615b4339750e33a099a9126a2bf05209b3f9bf91
             pullPolicy: IfNotPresent
         globalMounts:
           - path: /widevine
