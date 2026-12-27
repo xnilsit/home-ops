@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: cr.nilsit.dev/nilsit/iptv-receiver
-              tag: v0.3.0@sha256:1dce53b15351861893c32fecada2a71999f5c689921f662637ae741f54ae7455
+              tag: v0.3.1@sha256:e8be01438157f64752bdb62fe74b5d2f275ffb1fa66978ebdb092101033fb685
             env:
               TZ: ${TIMEZONE}
               PORT: &port 8080
