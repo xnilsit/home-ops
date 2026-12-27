@@ -21,9 +21,13 @@ spec:
     # Without it a reconcile of the buckets and keys the CNPG backups depend on
     # can be evicted by an ordinary app.
     priorityClassName: cluster-platform
+    # The chart's 256Mi limit OOMKills it whenever it re-lists everything,
+    # e.g. after a restart or a kube-apiserver CA change.
     resources:
       requests:
         memory: 256Mi
+      limits:
+        memory: 512Mi
     # Needed for the v1beta1/v1beta2 conversion webhook, not just admission.
     # cert-manager mints the certs from a chart-created self-signed Issuer.
     webhooks:
