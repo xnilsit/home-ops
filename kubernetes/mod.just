@@ -64,8 +64,8 @@ osd-trim osd mode='run':
 
 [doc("Rotate Silo's SECRET_KEY by re-encrypting its database (mode: new-key|check|run|finish)")]
 [group('kube')]
-silo-rekey mode='check':
-    '{{ source_directory() }}/apps/media/silo/rekey/rekey.sh' '{{ mode }}'
+silo-rekey mode='check' *args:
+    '{{ source_directory() }}/apps/media/silo/rekey/rekey.sh' '{{ mode }}' {{ args }}
 
 [doc('Benchmark RGW with a warp object-size sweep (64KiB/1MiB/16MiB, ~15 min)')]
 [group('kube')]

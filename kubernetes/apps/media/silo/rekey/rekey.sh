@@ -6,7 +6,7 @@
 # database from the first to the second; see there for how.
 #
 #   new-key  put a fresh key into secret.sops.yaml (commit it, do not merge)
-#   check    re-encrypt in a rolled-back transaction while Silo runs
+#   check    open every value and find its AAD, read-only, while Silo runs
 #   run      stop Silo, re-encrypt, put the new key into silo-secret, start
 #            Silo; --yes skips the prompt. Flux's silo Kustomization stays
 #            suspended: it would put

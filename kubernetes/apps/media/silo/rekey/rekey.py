@@ -24,7 +24,8 @@ AAD cannot be found stops the run with nothing changed.
 
 Everything happens in one transaction, which is committed only once a second
 scan finds every value in the database opening under the new key. `check`
-does the same work and rolls back.
+only opens every value and finds its AAD, read-only: it seals, updates and
+verifies nothing.
 
 Environment: DATABASE_URL (with PGPASSWORD), SILO_OLD_SECRET_KEY and
 SILO_NEW_SECRET_KEY. No key or plaintext is ever printed.
