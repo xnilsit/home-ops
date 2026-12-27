@@ -1,6 +1,6 @@
 # garage-offsite
 
-A daily `rclone sync` of every Garage bucket except `apoci`, which upstream
+An hourly `rclone sync` of every Garage bucket except `apoci`, which upstream
 registries and CI can rebuild, into the `v2/` prefix of one Backblaze B2
 bucket, through an rclone `crypt` layer. Each Garage bucket becomes a
 directory under `v2/`. Contents are encrypted, while object names stay

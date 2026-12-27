@@ -5,8 +5,7 @@ kind: CronJob
 metadata:
   name: garage-offsite
 spec:
-  # Ahead of the CNPG (03:30-04:30) and kopiur (05:00 + 2h jitter) windows.
-  schedule: "45 1 * * *"
+  schedule: "45 * * * *"
   timeZone: "${TIMEZONE}"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
