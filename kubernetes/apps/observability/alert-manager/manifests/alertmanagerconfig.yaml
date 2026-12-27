@@ -22,6 +22,18 @@ spec:
           - name: alertname
             value: InfoInhibitor
             matchType: =
+      # GarageOffsiteBackupStale covers failures that keep happening.
+      - receiver: blackhole
+        matchers:
+          - name: alertname
+            value: KubeJobFailed
+            matchType: =
+          - name: namespace
+            value: garage
+            matchType: =
+          - name: job_name
+            value: garage-offsite-.*
+            matchType: =~
       - receiver: blackhole
         groupWait: 0s
         groupInterval: 5m
