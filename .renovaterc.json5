@@ -32,9 +32,12 @@
       datasourceTemplate: "docker",
     },
     {
-      description: "Envoy Gateway image volumes, the full image ref sits under `reference:` where the annotation regex would capture the whole ref as the version",
+      description: "Image volumes, the full image ref sits under `reference:` where the annotation regex would capture the whole ref as the version",
       customType: "regex",
-      managerFilePatterns: ["/kubernetes/apps/network/envoy-gateway/app/.+\\.yaml$/"],
+      managerFilePatterns: [
+        "/kubernetes/apps/network/envoy-gateway/app/.+\\.yaml$/",
+        "/kubernetes/apps/media/iptv-receiver/app/helmrelease\\.yaml$/",
+      ],
       matchStrings: [
         "reference: (?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
       ],
