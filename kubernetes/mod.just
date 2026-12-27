@@ -62,6 +62,11 @@ bench_rgw_dir := source_directory() / 'apps/rook-ceph/rgw-benchmark'
 osd-trim osd mode='run':
     '{{ source_directory() }}/apps/rook-ceph/osd-trim/osd-trim.sh' '{{ osd }}' '{{ mode }}'
 
+[doc("Rotate Silo's SECRET_KEY by re-encrypting its database (mode: new-key|check|run|finish)")]
+[group('kube')]
+silo-rekey mode='check':
+    '{{ source_directory() }}/apps/media/silo/rekey/rekey.sh' '{{ mode }}'
+
 [doc('Benchmark RGW with a warp object-size sweep (64KiB/1MiB/16MiB, ~15 min)')]
 [group('kube')]
 bench-rgw:
