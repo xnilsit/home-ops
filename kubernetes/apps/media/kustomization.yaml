@@ -26,6 +26,7 @@ resources:
   - ./reencode/ks.yaml
   - ./miru/ks.yaml
   - ./dispatcharr/ks.yaml
+  - ./iptv-receiver/ks.yaml
   # Exec, port-forward, and the workload operations for the paseo agents.
   - ./paseo-rbac.yaml
 components:
