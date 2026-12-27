@@ -73,12 +73,28 @@ old=$(cluster_key)
 new=$(file_key)
 
 if [[ $mode == finish ]]; then
+    # Flux reads the OCI artifact CI publishes after the merge, not git, and
+    # the media-silo artifact is cut from it after that: resuming on an older
+    # one puts the old key back.
+    source=$(kubectl -n flux-system get ocirepository flux-system -o json)
+    sha=$(jq -r '.status.artifact.metadata["org.opencontainers.image.revision"] // "" | sub(".*sha1:"; "")' <<<"$source")
+    [[ -n $sha ]] || die "Cannot read the commit Flux's source was built from"
     git -C "$here" fetch --quiet origin main
-    main_key=$(git -C "$here" show "origin/main:kubernetes/apps/media/silo/app/secret.sops.yaml" \
+    source_key=$(git -C "$here" show "$sha:kubernetes/apps/media/silo/app/secret.sops.yaml" 2>/dev/null \
         | sops -d --input-type yaml --output-type yaml /dev/stdin \
-        | yq 'select(.metadata.name == "silo-secret") | .stringData.SECRET_KEY')
-    [[ $main_key == "$old" ]] || die "origin/main does not hold the key the cluster runs with yet; merge first"
+        | yq 'select(.metadata.name == "silo-secret") | .stringData.SECRET_KEY') || source_key=""
+    [[ $source_key == "$old" ]] \
+        || die "Flux's source is at ${sha:0:8}, which does not hold the key the cluster runs with; merge, wait for Publish, retry"
+    source_time=$(jq -r '.status.artifact.lastUpdateTime' <<<"$source")
+    artifact_time=$(kubectl -n flux-system get externalartifact media-silo -o jsonpath='{.status.artifact.lastUpdateTime}')
+    [[ ! $artifact_time < $source_time ]] || die "media-silo was not cut from Flux's newest source yet; retry in a minute"
     flux -n flux-system resume kustomization silo
+    if [[ $(cluster_key) != "$old" ]]; then
+        flux -n flux-system suspend kustomization silo
+        jq -n --arg key "$old" '{stringData: {SECRET_KEY: $key}}' \
+            | kubectl -n "$ns" patch secret silo-secret --type merge --patch-file /dev/stdin >/dev/null
+        die "Flux applied another key; suspended ks/silo again and put the key back"
+    fi
     log info "Kustomization silo resumed"
     exit 0
 fi
