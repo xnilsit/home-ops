@@ -73,12 +73,29 @@ old=$(cluster_key)
 new=$(file_key)
 
 if [[ $mode == finish ]]; then
+    # Flux does not read git: CI publishes an OCI artifact after the merge,
+    # and the media-silo artifact ks/silo applies is cut from that. Resuming
+    # on one cut from an older commit puts the old key back.
+    sha=$(kubectl -n flux-system get externalartifact media-silo -o json \
+        | jq -r '.status.artifact.metadata["org.opencontainers.image.revision"] // "" | sub(".*sha1:"; "")')
+    [[ -n $sha ]] || die "Cannot read the commit the media-silo artifact was cut from"
     git -C "$here" fetch --quiet origin main
-    main_key=$(git -C "$here" show "origin/main:kubernetes/apps/media/silo/app/secret.sops.yaml" \
+    artifact_key=$(git -C "$here" show "$sha:kubernetes/apps/media/silo/app/secret.sops.yaml" 2>/dev/null \
         | sops -d --input-type yaml --output-type yaml /dev/stdin \
-        | yq 'select(.metadata.name == "silo-secret") | .stringData.SECRET_KEY')
-    [[ $main_key == "$old" ]] || die "origin/main does not hold the key the cluster runs with yet; merge first"
-    flux -n flux-system resume kustomization silo
+        | yq 'select(.metadata.name == "silo-secret") | .stringData.SECRET_KEY') || artifact_key=""
+    [[ $artifact_key == "$old" ]] \
+        || die "media-silo was cut from ${sha:0:8}, which does not hold the key the cluster runs with; merge, wait for Publish, retry"
+    # A resume that fails or times out on the health checks has still applied
+    # silo-secret, so the key is checked either way.
+    resumed=0
+    flux -n flux-system resume kustomization silo || resumed=$?
+    if [[ $(cluster_key) != "$old" ]]; then
+        flux -n flux-system suspend kustomization silo
+        jq -n --arg key "$old" '{stringData: {SECRET_KEY: $key}}' \
+            | kubectl -n "$ns" patch secret silo-secret --type merge --patch-file /dev/stdin >/dev/null
+        die "Flux applied another key; suspended ks/silo again and put the key back"
+    fi
+    [[ $resumed == 0 ]] || die "ks/silo did not become ready, but silo-secret holds the right key; check: flux -n flux-system get ks silo"
     log info "Kustomization silo resumed"
     exit 0
 fi
