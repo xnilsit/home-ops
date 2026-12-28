@@ -1,41 +1,29 @@
 ---
 services:
-  # DSM loads tun only for its VPN packages, and without /dev/net/tun the
-  # netbird container cannot even be created. Load it on every deploy; a no-op
-  # once it is there.
-  tun:
-    image: mirror.gcr.io/library/busybox:1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
-    network_mode: none
-    restart: "no"
-    cap_add:
-      - SYS_MODULE
-    volumes:
-      - /lib/modules:/lib/modules:ro
-      - /dev:/host/dev
-    command:
-      - sh
-      - -euc
-      - |
-        [ -d /sys/module/tun ] || insmod /lib/modules/tun.ko || [ -c /host/dev/net/tun ]
-        [ -c /host/dev/net/tun ] || { mkdir -p /host/dev/net; mknod -m 600 /host/dev/net/tun c 10 200; }
-        ls -l /host/dev/net/tun
   netbird:
     image: mirror.gcr.io/netbirdio/netbird:0.86.1@sha256:6cf2ab75e3359c54a4cb8afbbd97f06483e71baef842cb41ea989609cb8efadf
     container_name: netbird
     # wt0 has to land in the host's network namespace to route to the LAN
     network_mode: host
     restart: unless-stopped
-    depends_on:
-      tun:
-        condition: service_completed_successfully
+    # DSM loads tun only for its VPN packages, and forgets it on every reboot.
+    # Load it on every start, so a reboot or an update needs nothing on the
+    # host, and make the device in the container's own /dev: a devices: entry
+    # would fail before this could run.
+    entrypoint:
+      - /bin/sh
+      - -euc
+      - |
+        [ -d /sys/module/tun ] || insmod /lib/modules/tun.ko
+        [ -c /dev/net/tun ] || { mkdir -p /dev/net; mknod -m 600 /dev/net/tun c 10 200; }
+        exec /usr/local/bin/netbird-entrypoint.sh
     # NET_ADMIN for the interface and nftables, SYS_ADMIN for eBPF,
-    # SYS_RESOURCE for its memlock limit, as in the cluster.
+    # SYS_RESOURCE for its memlock limit, as in the cluster. SYS_MODULE for tun.
     cap_add:
       - NET_ADMIN
       - SYS_ADMIN
       - SYS_RESOURCE
-    devices:
-      - /dev/net/tun
+      - SYS_MODULE
     # NB_SETUP_KEY and NB_MANAGEMENT_URL, decrypted by doco-cd
     env_file: secret.sops.env
     environment:
@@ -50,6 +38,7 @@ services:
     volumes:
       # The peer identity, kept across recreates
       - state:/var/lib/netbird
+      - /lib/modules:/lib/modules:ro
     logging:
       # DSM's default json-file driver is unbounded
       driver: json-file
