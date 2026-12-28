@@ -8,6 +8,7 @@ included. They show up in the Docker tab without a template; change them here, n
 | ----- | ---- |
 | `doco-cd/` | doco-cd itself. A bumped tag in its compose file makes it replace itself |
 | `garage/` | Garage storage node, see `garage/README.md` |
+| `netbird-client/` | NetBird routing peer into the LAN. Takes no routes itself, so the host reaches Envoy directly |
 
 ## Secrets
 

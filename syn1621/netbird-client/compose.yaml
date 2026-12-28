@@ -1,0 +1,35 @@
+---
+services:
+  netbird:
+    image: mirror.gcr.io/netbirdio/netbird:0.86.0@sha256:7f81a50e7c72d5c5503316cf1515052519defda2a291794f52d3bc2b0bac32d7
+    container_name: netbird
+    # wt0 has to land in the host's network namespace to route to the LAN
+    network_mode: host
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    # NB_SETUP_KEY and NB_MANAGEMENT_URL, decrypted by doco-cd
+    env_file: secret.sops.env
+    environment:
+      NB_HOSTNAME: syn1621
+      # A routing peer into the LAN, not a client: it must reach Envoy and the
+      # rest of the LAN directly, never through routes or an exit node.
+      NB_DISABLE_CLIENT_ROUTES: "true"
+      # Resolver state belongs to the host, not this container.
+      NB_DISABLE_DNS: "true"
+      # Image default also writes /var/log/netbird/client.log.
+      NB_LOG_FILE: console
+    volumes:
+      # The peer identity, kept across recreates
+      - state:/var/lib/netbird
+    logging:
+      # DSM's default json-file driver is unbounded
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  state:

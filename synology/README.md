@@ -8,6 +8,7 @@ included. Nothing has to be copied to the NAS by hand.
 | ----- | ---- |
 | `doco-cd/` | doco-cd itself. A bumped tag in its compose file makes it replace itself |
 | `garage/` | Garage storage node, see `garage/README.md` |
+| `netbird-client/` | NetBird routing peer into the LAN. Takes no routes itself, so the host reaches Envoy directly |
 
 ## Secrets
 
