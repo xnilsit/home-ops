@@ -13,6 +13,7 @@ resources:
   - ./objectbucketclaim.yaml
   - ./externalsecret-oidc.yaml
   - ./secret.sops.yaml
+  - ./unraid.yaml
   - ./helmrelease.yaml
   - ./backendtrafficpolicy.yaml
 patches:
