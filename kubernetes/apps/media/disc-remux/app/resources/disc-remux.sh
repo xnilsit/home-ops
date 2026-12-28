@@ -137,9 +137,14 @@ $(grep '^MSG:' /tmp/makemkv.log | cut -d'"' -f2 | tail -n 20)"
     mkv_file=$3
 }
 
-# Fails when fewer than <bytes> plus 20 GiB of slack are free.
+# Fails when fewer than <bytes> plus 20 GiB of slack are free. The parent,
+# as WORK_DIR only exists while a remux runs.
 has_space() { # <bytes>
-    free_kib=$(df -Pk "$WORK_DIR" | awk 'NR == 2 { print $4 }')
+    free_kib=$(df -Pk "$(dirname "$WORK_DIR")" | awk 'NR == 2 { print $4 }')
+    if [ -z "$free_kib" ]; then
+        log "ERROR: cannot read the free space of $(dirname "$WORK_DIR")"
+        exit 1
+    fi
     need_kib=$(($1 / 1024 + 20 * 1048576))
     [ "$free_kib" -ge "$need_kib" ] && return 0
     log "skipped: $((free_kib / 1048576)) GiB free but $((need_kib / 1048576)) GiB needed"
