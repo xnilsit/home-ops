@@ -56,7 +56,8 @@ make_dir() { # <dir>
 }
 
 shopt -s nocasematch
-sidecar_re='^\.(([a-z]{2,3}|[a-z]{2}-[a-z]{2})(\.(forced|sdh|cc|hi))?\.)?(srt|ass|ssa|sub|idx|sup|vtt|nfo)$'
+# movie.srt, movie.de.srt, movie.eng.forced.srt, movie-forced.sub, ...
+sidecar_re='^([.-]([a-z]{2,3}|[a-z]{2}-[a-z]{2}|forced|sdh|cc|hi))*\.(srt|ass|ssa|sub|idx|sup|vtt|nfo)$'
 
 if $undo; then
     # Reverses the log, last change first.
