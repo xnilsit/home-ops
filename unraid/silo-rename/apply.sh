@@ -7,8 +7,10 @@
 #   bash apply.sh --apply plan.tsv         # writes undo-<time>-<pid>.tsv beside the plan
 #   bash apply.sh --undo undo-<time>-<pid>.tsv [--apply]
 #
-# Never overwrites: a target that exists is reported and left alone. A moved
-# file takes its subtitles and nfo along (same name, e.g. movie.de.srt).
+# Plan rows: dir <folder> <new folder>, file <file> <into folder>, rename
+# <file> <new file>, skip <path> <reason>. Never overwrites: a target that
+# exists is reported and left alone. A moved or renamed file takes its
+# subtitles and nfo along (same name, e.g. movie.de.srt).
 set -euo pipefail
 
 apply=false undo=false plan=
@@ -93,6 +95,21 @@ while IFS=$'\t' read -r op src dst; do
                 rest=${f#"$dir/$stem"}
                 [[ $rest =~ $sidecar_re ]] || continue
                 move "$f" "$dst/$(basename -- "$f")"
+            done
+            ;;
+        rename)
+            if [ ! -f "$src" ]; then warn "missing: $src"; continue; fi
+            dir=$(dirname -- "$src")
+            name=$(basename -- "$src")
+            stem=${name%.*}
+            new=$(basename -- "$dst")
+            new_stem=${new%.*}
+            move "$src" "$dst"
+            for f in "$dir/$stem".*; do
+                [ -f "$f" ] && [ "$f" != "$src" ] || continue
+                rest=${f#"$dir/$stem"}
+                [[ $rest =~ $sidecar_re ]] || continue
+                move "$f" "$(dirname -- "$dst")/$new_stem$rest"
             done
             ;;
         *) warn "unknown plan row: $op" ;;
