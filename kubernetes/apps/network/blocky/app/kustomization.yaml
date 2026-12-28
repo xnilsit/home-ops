@@ -8,7 +8,6 @@ resources:
   - ./grafanadashboard-client-analysis.yaml
   - ./helmrelease.yaml
   - ./externalsecret-timescale.yaml
-  - ./backendtrafficpolicy.yaml
 components:
   - ../../../../components/dragonfly-shared
 configMapGenerator:

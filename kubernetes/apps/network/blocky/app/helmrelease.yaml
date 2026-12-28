@@ -225,3 +225,18 @@ spec:
           - backendRefs:
               - identifier: http
                 port: *dotPort
+    rawResources:
+      dot:
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: BackendTrafficPolicy
+          spec:
+            # Without this blocky logs the envoy pod as the client for every
+            # DoT query.
+            proxyProtocol:
+              version: V2
+            targetRefs:
+              # route.dns-tls above.
+              - group: gateway.networking.k8s.io
+                kind: TCPRoute
+                name: blocky-dns-tls
