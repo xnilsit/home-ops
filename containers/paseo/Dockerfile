@@ -47,7 +47,7 @@ ARG FLUX_VERSION=v2.10.2
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.108.0
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.18
+ARG MISE_VERSION=v2026.12.21
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.6.7
 # renovate: datasource=npm depName=opencode-with-claude
@@ -55,13 +55,13 @@ ARG OPENCODE_WITH_CLAUDE_VERSION=1.11.3
 # Drives both @eleboucher/opencode-memini-v2 and the Claude Code plugin (repo tag v<version>).
 # Tracked on npm, as some repo tags are never published there.
 # renovate: datasource=npm depName=@eleboucher/opencode-memini-v2
-ARG MEMINI_VERSION=0.7.47
+ARG MEMINI_VERSION=0.7.50
 # renovate: datasource=github-tags depName=AminBlg/SimpleEnglish
 ARG SIMPLE_ENGLISH_VERSION=v3.0.3
 # renovate: datasource=github-releases depName=helm/helm
 ARG HELM_VERSION=v4.3.3
 # renovate: datasource=git-refs depName=https://github.com/ohmyzsh/ohmyzsh branch=master
-ARG OHMYZSH_COMMIT=85eb471f60886ff4344dc7ede65b247640ccb287
+ARG OHMYZSH_COMMIT=aa66aabd6b64e90c66d9e177bcd0d8e01c0201a5
 # renovate: datasource=git-refs depName=https://github.com/djui/alias-tips branch=master
 ARG ALIAS_TIPS_COMMIT=41cb143ccc3b8cc444bf20257276cb43275f65c4
 
