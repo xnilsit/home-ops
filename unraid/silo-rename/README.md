@@ -10,8 +10,13 @@ from what Silo already matched:
   along; file names stay. A folder that holds only that movie is renamed instead.
 - `Serien/`: each show folder keeps its name and gets ` (Year) [tvdbid-N]` appended.
 
+- A collection folder named like one of its movies (`John Wick/John Wick (2014) [tmdbid-245891]/`)
+  becomes `John Wick Collection/`. Silo otherwise takes it for a wrapper of that movie and makes it
+  the movie's root, which carries no ID.
+
 Anything unmatched, matched to several titles, or matched to a title whose year or words do not
-appear in the name is skipped. Fix those in Silo's Metadata Matcher, then plan again.
+appear in the name is skipped. Fix those in Silo's Metadata Matcher, then plan again; once the
+remaining matches are checked by hand, `TRUST_MATCHES=1` drops the title and year check.
 
 1. Plan, here:
 

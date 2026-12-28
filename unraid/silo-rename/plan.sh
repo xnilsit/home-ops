@@ -4,16 +4,23 @@
 # Silo's database through kubectl), then run apply.sh with the plan on Unraid.
 #
 #   ./plan.sh > plan.tsv
+#   TRUST_MATCHES=1 ./plan.sh > plan.tsv   # matches checked by hand: no title/year check
 #
 # Plan rows, tab-separated, paths as Unraid sees them:
 #   dir   <folder>  <new folder>   rename a folder
 #   file  <file>    <new folder>   move a file (and its subtitles/nfo) into a folder
 #   skip  <path>    <reason>       left alone
+#
+# A collection folder named like one of its movies (John Wick/John Wick (2014)
+# [tmdbid-245891]/) gets " Collection" appended: Silo otherwise takes it for a
+# wrapper of that movie and makes it the movie's root, which has no ID. Those
+# renames come last, so the rows before them still see the old path.
 set -euo pipefail
 
 # Silo mounts /mnt/user/Filme at /mnt/unraid.
 SILO_ROOT=/mnt/unraid
 UNRAID_ROOT=/mnt/user/Filme
+TRUST_MATCHES=${TRUST_MATCHES:-0}
 
 kubectl -n media exec -i "$(kubectl -n media get cluster media-postgres -o jsonpath='{.status.currentPrimary}')" \
     -c postgres -- psql -d silo -At -F $'\t' <<'SQL' |
@@ -37,7 +44,7 @@ where (mf.file_path like '/mnt/unraid/Filme/%' or mf.file_path like '/mnt/unraid
   and mf.extra_id is null
 order by mf.file_path;
 SQL
-    awk -F'\t' -v OFS='\t' -v silo="$SILO_ROOT" -v unraid="$UNRAID_ROOT" '
+    awk -F'\t' -v OFS='\t' -v silo="$SILO_ROOT" -v unraid="$UNRAID_ROOT" -v trust="$TRUST_MATCHES" '
         function dirname(p) { sub(/\/[^\/]*$/, "", p); return p }
         function basename(p) { sub(/.*\//, "", p); return p }
         function host(p) { return unraid substr(p, length(silo) + 1) }
@@ -78,6 +85,22 @@ SQL
             }
             return 0
         }
+        # A folder name without its year and tags, as comparable words.
+        function bare(name,   s, n, w, k, out) {
+            gsub(/[\[{](tmdb|tmdbid|imdb|imdbid|tvdb|tvdbid)[-=][^\]}]*[\]}]/, "", name)
+            gsub(/\((19|20)[0-9][0-9]\)/, "", name)
+            n = split(fold(name), w, " ")
+            for (k = 1; k <= n; k++) if (!(w[k] in article)) out = out " " w[k]
+            return out
+        }
+        # Records the folder a movie ends up in, for the collection check.
+        function lands_in(folder) {
+            coll = dirname(folder)
+            if (coll != silo "/Filme" && !tagged(basename(coll)) && bare(basename(coll)) != "" &&
+                bare(basename(coll)) == bare(basename(folder)) && !(coll in collection)) {
+                collection[coll] = 1; collections[++n_coll] = coll
+            }
+        }
         function movie_tag(i) {
             if (tmdb[i] != "") return "[tmdbid-" tmdb[i] "]"
             if (imdb[i] != "") return "[imdbid-" imdb[i] "]"
@@ -92,6 +115,8 @@ SQL
         BEGIN {
             n = split("the and der die das und ein eine von vom with for", w, " ")
             for (k = 1; k <= n; k++) stop[w[k]] = 1
+            n = split("the a an der die das", w, " ")
+            for (k = 1; k <= n; k++) article[w[k]] = 1
         }
         {
             lib = $1; path = $2; item = $3
@@ -116,12 +141,13 @@ SQL
         END {
             for (i = 1; i <= n_movies; i++) {
                 path = mpath[i]; item = mitem[i]; d = dirname(path); f = basename(path)
+                if (tagged(basename(d))) { lands_in(d); continue }
                 if (item == "") { print "skip", host(path), "not matched in Silo"; continue }
-                if (tagged(f) || tagged(basename(d))) continue
+                if (tagged(f)) continue
                 tag = movie_tag(item)
                 if (tag == "") { print "skip", host(path), "not matched to TMDB or IMDb in Silo"; continue }
-                if (!similar(f " " (d != silo "/Filme" && dir_items[d] == 1 ? basename(d) : ""), title[item], orig[item]) ||
-                    year_conflict(f, year[item])) {
+                if (!trust && (!similar(f " " (d != silo "/Filme" && dir_items[d] == 1 ? basename(d) : ""), title[item], orig[item]) ||
+                    year_conflict(f, year[item]))) {
                     print "skip", host(path), "matched to " title[item] " (" year[item] "), check the match"
                     continue
                 }
@@ -129,9 +155,11 @@ SQL
                 # A folder holding only this movie is renamed, once.
                 if (d != silo "/Filme" && dir_items[d] == 1 && !dir_unmatched[d] && !(d in nested)) {
                     if (!(d in renamed)) { renamed[d] = 1; print "dir", host(d), host(dirname(d) "/" name) }
+                    lands_in(dirname(d) "/" name)
                     continue
                 }
                 print "file", host(path), host(d "/" name)
+                lands_in(d "/" name)
             }
             for (i = 1; i <= n_shows; i++) {
                 show = shows[i]; name = basename(show)
@@ -141,14 +169,14 @@ SQL
                 item = show_one[show]
                 tag = show_tag(item)
                 if (tag == "") { print "skip", host(show), "not matched to a provider in Silo"; continue }
-                if (!similar(name, title[item], orig[item])) {
+                if (!trust && !similar(name, title[item], orig[item])) {
                     print "skip", host(show), "matched to " title[item] " (" year[item] "), check the match"
                     continue
                 }
                 base = name
                 if (match(base, / *\((19|20)[0-9][0-9]\) *$/)) {
                     y = substr(base, RSTART, RLENGTH); gsub(/[^0-9]/, "", y)
-                    if (year[item] != "" && (y - year[item] > 1 || year[item] - y > 1)) {
+                    if (!trust && year[item] != "" && (y - year[item] > 1 || year[item] - y > 1)) {
                         print "skip", host(show), "matched to " title[item] " (" year[item] "), check the match"
                         continue
                     }
@@ -157,4 +185,10 @@ SQL
                 new = clean(base) (year[item] != "" ? " (" year[item] ")" : "") " " tag
                 print "dir", host(show), host(silo "/Serien/" new)
             }
+            # Deepest first, so a renamed collection never moves another out
+            # from under its row.
+            for (i = 1; i <= n_coll; i++)
+                for (j = i + 1; j <= n_coll; j++)
+                    if (length(collections[j]) > length(collections[i])) { t = collections[i]; collections[i] = collections[j]; collections[j] = t }
+            for (i = 1; i <= n_coll; i++) print "dir", host(collections[i]), host(collections[i] " Collection")
         }'
