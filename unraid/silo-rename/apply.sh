@@ -99,6 +99,8 @@ while IFS=$'\t' read -r op src dst; do
             ;;
         rename)
             if [ ! -f "$src" ]; then warn "missing: $src"; continue; fi
+            # Not created: a missing folder is more likely a typo in the plan.
+            if [ ! -d "$(dirname -- "$dst")" ]; then warn "no such folder, not renamed: $dst"; continue; fi
             dir=$(dirname -- "$src")
             name=$(basename -- "$src")
             stem=${name%.*}
