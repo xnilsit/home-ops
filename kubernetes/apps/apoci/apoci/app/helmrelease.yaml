@@ -157,6 +157,8 @@ spec:
                   # The cluster's Flux artifact, one tag per publish.
                   - repo: home-ops
                     keepLastN: 30
+                  - repo: paseo
+                    keepLastN: 3
 
             # Pulled as registry.${SECRET_DOMAIN}/<name>/<repo>:<tag>. private
             # makes the registry token a requirement before anything is fetched.
