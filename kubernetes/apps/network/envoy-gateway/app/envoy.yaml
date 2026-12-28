@@ -267,16 +267,10 @@ spec:
             name: "${SECRET_DOMAIN/./-}-production-tls"
           - kind: Secret
             name: "s3-${SECRET_DOMAIN/./-}-production-tls"
-    # Plain TCP, not TLS: blocky terminates DoT itself, so envoy only proxies
-    # bytes and never sees the cert.
-    - name: dot
-      protocol: TCP
-      port: 853
-      allowedRoutes:
-        kinds:
-          - kind: TCPRoute
-        namespaces:
-          from: All
+  # Apps bring their own non-HTTP listeners, e.g. blocky's DoT on 853.
+  allowedListeners:
+    namespaces:
+      from: Same
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy

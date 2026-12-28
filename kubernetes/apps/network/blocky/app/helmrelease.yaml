@@ -161,6 +161,21 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /tmp
+    listenerSets:
+      dot:
+        parentRef:
+          name: envoy-internal
+        listeners:
+          # Plain TCP, not TLS: blocky terminates DoT itself, so envoy only
+          # proxies bytes and never sees the cert.
+          - name: dot
+            protocol: TCP
+            port: *dotPort
+            allowedRoutes:
+              kinds:
+                - kind: TCPRoute
+              namespaces:
+                from: Same
     route:
       app:
         hostnames:
@@ -201,3 +216,27 @@ spec:
             backendRefs:
               - identifier: http
                 port: *httpPort
+      dns-tls:
+        kind: TCPRoute
+        parentRefs:
+          - identifier: dot
+            sectionName: dot
+        rules:
+          - backendRefs:
+              - identifier: http
+                port: *dotPort
+    rawResources:
+      dot:
+        manifest:
+          apiVersion: gateway.envoyproxy.io/v1alpha1
+          kind: BackendTrafficPolicy
+          spec:
+            # Without this blocky logs the envoy pod as the client for every
+            # DoT query.
+            proxyProtocol:
+              version: V2
+            targetRefs:
+              # route.dns-tls above.
+              - group: gateway.networking.k8s.io
+                kind: TCPRoute
+                name: blocky-dns-tls
