@@ -509,6 +509,12 @@ spec:
         globalMounts:
           - path: /mnt/media
             readOnly: true
+      # Unraid's Filme share: Filme/ and Serien/ are extra library roots.
+      unraid:
+        existingClaim: silo-unraid
+        globalMounts:
+          - path: /mnt/unraid
+            readOnly: true
       api-downloads:
         type: persistentVolumeClaim
         forceRename: silo-api-downloads

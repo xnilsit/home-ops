@@ -1,0 +1,43 @@
+---
+# The Unraid Filme share (Filme/ and Serien/), exported over NFS to 192.168.1.0/24.
+# A second root for the Movies and Shows libraries; Silo only reads it.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/persistentvolume-v1.json
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: silo-unraid
+spec:
+  capacity:
+    storage: 1Ti
+  accessModes:
+    - ReadOnlyMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  # soft with a short timeo: an Unraid outage fails reads after about a minute instead of hanging the pods.
+  mountOptions:
+    - nfsvers=4.2
+    - ro
+    - soft
+    - timeo=100
+    - retrans=2
+  nfs:
+    server: 192.168.0.250
+    path: /mnt/user/Filme
+    readOnly: true
+  claimRef:
+    name: silo-unraid
+    namespace: media
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/yannh/kubernetes-json-schema/refs/heads/master/v1.34.0/persistentvolumeclaim-v1.json
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: silo-unraid
+spec:
+  accessModes:
+    - ReadOnlyMany
+  resources:
+    requests:
+      storage: 1Ti
+  storageClassName: ""
+  volumeName: silo-unraid
