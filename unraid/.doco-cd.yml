@@ -8,3 +8,6 @@ timeout: 2m
 ---
 name: garage
 working_dir: unraid/garage
+---
+name: netbird-client
+working_dir: unraid/netbird-client

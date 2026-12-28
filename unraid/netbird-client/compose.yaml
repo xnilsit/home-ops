@@ -1,0 +1,42 @@
+---
+services:
+  netbird:
+    image: mirror.gcr.io/netbirdio/netbird:0.86.0@sha256:7f81a50e7c72d5c5503316cf1515052519defda2a291794f52d3bc2b0bac32d7
+    container_name: netbird
+    # wt0 has to land in the host's network namespace to route to the LAN
+    network_mode: host
+    restart: unless-stopped
+    # Unraid's Docker tab: icon, and no template lookup or update check
+    labels:
+      net.unraid.docker.managed: doco-cd
+      net.unraid.docker.icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/netbird.png
+    # NET_ADMIN for the interface and nftables, SYS_ADMIN for eBPF,
+    # SYS_RESOURCE for its memlock limit, as in the cluster.
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+    devices:
+      - /dev/net/tun
+    # NB_SETUP_KEY and NB_MANAGEMENT_URL, decrypted by doco-cd
+    env_file: secret.sops.env
+    environment:
+      NB_HOSTNAME: Unraid
+      # A routing peer into the LAN, not a client: it must reach Envoy and the
+      # rest of the LAN directly, never through routes or an exit node.
+      NB_DISABLE_CLIENT_ROUTES: "true"
+      # Resolver state belongs to the host, not this container.
+      NB_DISABLE_DNS: "true"
+      # Image default also writes /var/log/netbird/client.log.
+      NB_LOG_FILE: console
+    volumes:
+      # The peer identity, kept across recreates
+      - state:/var/lib/netbird
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+volumes:
+  state:

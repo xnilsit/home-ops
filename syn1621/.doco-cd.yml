@@ -8,3 +8,6 @@ timeout: 2m
 ---
 name: garage
 working_dir: syn1621/garage
+---
+name: netbird-client
+working_dir: syn1621/netbird-client

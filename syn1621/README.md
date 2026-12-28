@@ -8,6 +8,7 @@ included. Nothing has to be copied to the NAS by hand.
 | ----- | ---- |
 | `doco-cd/` | doco-cd itself. A bumped tag in its compose file makes it replace itself |
 | `garage/` | Garage storage node, see `garage/README.md` |
+| `netbird-client/` | NetBird routing peer into the LAN. Takes no routes itself, so the host reaches Envoy directly |
 
 ## Secrets
 
@@ -17,6 +18,12 @@ Edit them with `sops syn1621/<stack>/secret.sops.env`.
 
 The NAS key's private half lives at `/volume1/garage/docker/doco-cd/age.key` on the NAS and in
 `.private/doco-cd/syn1621.age.key` (gitignored) here.
+
+## NetBird
+
+The peer identity is `/var/lib/netbird/default.json` in the Docker volume `netbird-client_state`.
+Without it the client registers syn1621 as a new peer with the setup key (which must be reusable),
+and the routes assigned to the old peer have to be moved to it in the dashboard.
 
 ## Bootstrap
 
@@ -46,7 +53,7 @@ Once, as root (`sudo -i`), after installing Container Manager from the Package C
      ghcr.io/kimdre/doco-cd:0.131.0 apply-self --bootstrap
    ```
 
-3. `docker ps` shows `doco-cd-doco-cd-<n>` and `garage`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
+3. `docker ps` shows `doco-cd-doco-cd-<n>`, `garage` and `netbird`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
    the deployments.
 
 ## Day-to-day
