@@ -6,8 +6,12 @@ services:
     # wt0 has to land in the host's network namespace to route to the LAN
     network_mode: host
     restart: unless-stopped
+    # NET_ADMIN for the interface and nftables, SYS_ADMIN for eBPF,
+    # SYS_RESOURCE for its memlock limit, as in the cluster.
     cap_add:
       - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
     devices:
       - /dev/net/tun
     # NB_SETUP_KEY and NB_MANAGEMENT_URL, decrypted by doco-cd

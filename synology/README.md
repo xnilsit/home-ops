@@ -19,6 +19,23 @@ Edit them with `sops synology/<stack>/secret.sops.env`.
 The NAS key's private half lives at `/volume1/docker/doco-cd/age.key` on the NAS and in
 `.private/doco-cd/synology.age.key` (gitignored) here.
 
+## NetBird
+
+The peer identity is `/var/lib/netbird/default.json` in the Docker volume `netbird-client_state`.
+Without it the client registers Oni as a new peer with the setup key (which must be reusable), and
+the routes assigned to the old peer have to be moved to it in the dashboard.
+
+The client used to run as the Compose project `nb-client`, with its identity in
+`/etc/netbird/config.json`. To keep that peer, carry it over before doco-cd first starts
+`netbird-client`:
+
+```sh
+cd /volume1/docker/compose/nb-client && docker compose down
+docker volume create netbird-client_state
+docker run --rm -v netbird-client_state:/v -v /volume1/docker/compose/nb-client/volumes/etc/netbird:/old:ro \
+  alpine cp /old/config.json /v/default.json
+```
+
 ## Bootstrap
 
 Once per NAS, as root (`sudo -i`):
@@ -54,7 +71,7 @@ Once per NAS, as root (`sudo -i`):
      ghcr.io/kimdre/doco-cd:0.129.0 apply-self --bootstrap
    ```
 
-4. `docker ps` shows `doco-cd-doco-cd-<n>` and `garage`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
+4. `docker ps` shows `doco-cd-doco-cd-<n>`, `garage` and `netbird`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
    the deployments.
 
 The old `/volume1/docker/garage/{garage.toml,docker-compose.yaml,.env}` are unused after this and

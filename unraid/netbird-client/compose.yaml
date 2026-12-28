@@ -10,8 +10,12 @@ services:
     labels:
       net.unraid.docker.managed: doco-cd
       net.unraid.docker.icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/netbird.png
+    # NET_ADMIN for the interface and nftables, SYS_ADMIN for eBPF,
+    # SYS_RESOURCE for its memlock limit, as in the cluster.
     cap_add:
       - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
     devices:
       - /dev/net/tun
     # NB_SETUP_KEY and NB_MANAGEMENT_URL, decrypted by doco-cd
