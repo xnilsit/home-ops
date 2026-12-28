@@ -6,14 +6,24 @@ services:
     # wt0 has to land in the host's network namespace to route to the LAN
     network_mode: host
     restart: unless-stopped
+    # DSM loads tun only for its VPN packages, and forgets it on every reboot.
+    # Load it on every start, so a reboot or an update needs nothing on the
+    # host, and make the device in the container's own /dev: a devices: entry
+    # would fail before this could run.
+    entrypoint:
+      - /bin/sh
+      - -euc
+      - |
+        [ -d /sys/module/tun ] || insmod /lib/modules/tun.ko
+        [ -c /dev/net/tun ] || { mkdir -p /dev/net; mknod -m 600 /dev/net/tun c 10 200; }
+        exec /usr/local/bin/netbird-entrypoint.sh
     # NET_ADMIN for the interface and nftables, SYS_ADMIN for eBPF,
-    # SYS_RESOURCE for its memlock limit, as in the cluster.
+    # SYS_RESOURCE for its memlock limit, as in the cluster. SYS_MODULE for tun.
     cap_add:
       - NET_ADMIN
       - SYS_ADMIN
       - SYS_RESOURCE
-    devices:
-      - /dev/net/tun
+      - SYS_MODULE
     # NB_SETUP_KEY and NB_MANAGEMENT_URL, decrypted by doco-cd
     env_file: secret.sops.env
     environment:
@@ -28,6 +38,7 @@ services:
     volumes:
       # The peer identity, kept across recreates
       - state:/var/lib/netbird
+      - /lib/modules:/lib/modules:ro
     logging:
       # DSM's default json-file driver is unbounded
       driver: json-file
