@@ -1,0 +1,19 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: ListenerSet
+metadata:
+  name: blocky-internal
+spec:
+  parentRef:
+    name: envoy-internal
+  listeners:
+    # Plain TCP, not TLS: blocky terminates DoT itself, so envoy only proxies
+    # bytes and never sees the cert.
+    - name: dot
+      protocol: TCP
+      port: 853
+      allowedRoutes:
+        kinds:
+          - kind: TCPRoute
+        namespaces:
+          from: Same

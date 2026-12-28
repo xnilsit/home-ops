@@ -5,8 +5,9 @@ metadata:
   name: blocky-dot
 spec:
   parentRefs:
-    - name: envoy-internal
-      namespace: network
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: blocky-internal
       sectionName: dot
   rules:
     - backendRefs:
