@@ -15,7 +15,8 @@ spec:
   interval: 1h
   values:
     controllers:
-      # Silo skips Blu-ray/DVD discs; see resources/disc-remux.sh.
+      # Silo skips Blu-ray/DVD discs; see resources/disc-remux.sh. Show discs
+      # go into /media/downloads/discs-tv/<show [tvdbid-N]>/.
       disc-remux:
         type: cronjob
         cronjob:
@@ -46,6 +47,12 @@ spec:
                   secretKeyRef:
                     name: radarr-secret
                     key: RADARR__AUTH__APIKEY
+              SONARR_URL: http://sonarr.media.svc.cluster.local:8989
+              SONARR_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: sonarr-secret
+                    key: SONARR__AUTH__APIKEY
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
