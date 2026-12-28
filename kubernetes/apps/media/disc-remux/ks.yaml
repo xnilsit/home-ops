@@ -15,8 +15,10 @@ spec:
     # The shared media PVC
     - name: media-storage
       namespace: flux-system
-    # Reads its API key Secret
+    # Reads their API key Secrets
     - name: radarr
+      namespace: flux-system
+    - name: sonarr
       namespace: flux-system
   postBuild:
     substitute:
