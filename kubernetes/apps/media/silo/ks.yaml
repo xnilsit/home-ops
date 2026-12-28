@@ -57,7 +57,7 @@ spec:
     substitute:
       APP: *app
       DRAGONFLY_REPLICAS: "2"
-      PREPULL_IMAGE: ghcr.io/silo-server/silo-server:build-3927@sha256:897de090cd6904cc20f8f202a166d04e68679e72835b1fd4dc225913ade8ed5f
+      PREPULL_IMAGE: ghcr.io/silo-server/silo-server:build-3956@sha256:ac5fbe7bfb6b1e368e2297f6473d827b73f6b48407749dc46165ffc7d7e72776
   healthChecks:
     - apiVersion: postgresql.cnpg.io/v1
       kind: Database
