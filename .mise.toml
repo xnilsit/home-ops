@@ -33,7 +33,7 @@ sops = "3.13.3"
 talosctl = "1.15.0"                     # pinned to the cluster version, aqua "latest" picks newest by date
 yamlfmt = "0.21.0"
 yq = "4.55.1"
-zizmor = "1.33.1"
+zizmor = "1.34.0"
 popeye = "0.22.1"
 
 [hooks]
