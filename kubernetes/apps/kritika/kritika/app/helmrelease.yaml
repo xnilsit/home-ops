@@ -10,7 +10,7 @@ spec:
     spec:
       interval: 15m
       ref:
-        tag: 0.0.138
+        tag: 0.1.0
       url: oci://ghcr.io/home-operations/charts/kritika
   interval: 1h
   values:
