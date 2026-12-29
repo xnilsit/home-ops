@@ -337,10 +337,10 @@
       allowedVersions: "<19",
     },
     {
-      description: "Silo tags pre-release builds build-N, which plain docker versioning cannot order. Each is a major, so none auto-merges",
+      description: "Silo also pushes build-N, dev, latest and commit tags; only its X.Y.Z releases are followed. Until 1.0 the weekly 0.x minors stay manual, patches auto-merge",
       matchDatasources: ["docker"],
       matchPackageNames: ["/silo-server/silo-server$/"],
-      versioning: "regex:^build-(?<major>\\d+)$",
+      versioning: "semver",
     },
     // ---------------------------------------------------------------------
     // Digests
