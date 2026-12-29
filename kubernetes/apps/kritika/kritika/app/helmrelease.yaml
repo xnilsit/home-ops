@@ -71,7 +71,32 @@ spec:
         # the BYOK-only Nebius endpoint takes more; the 200k-byte default overflows it.
         maxBatchChars: 64000
       egress:
+        # Registries for fetch_oci (each with its token and blob hosts) and forges
+        # for fetch_repo, as the cluster pulls from them. Not registry.nilsit.de,
+        # which resolves to envoy-external-direct, nor cr.nilsit.dev, whose
+        # token endpoint is on git.nilsit.dev, which fetch_oci cannot sign in to.
         allow:
+          - ghcr.io
+          # pkg-containers (ghcr's blobs), raw files and release assets
+          - "*.githubusercontent.com"
+          - quay.io
+          - "*.quay.io"
+          - mirror.gcr.io
+          # Redirects to Artifact Registry
+          - registry.k8s.io
+          - "*.pkg.dev"
+          - registry-1.docker.io
+          - auth.docker.io
+          - production.cloudflare.docker.com
+          - production.cloudfront.docker.com
+          # Forgejo, serving their own images
+          - codeberg.org
+          - git.ow-ops.eu
+          - git.sable.moe
+          - forgejo.ellis.link
+          # GitLab: the registry, and its token endpoint
+          - dock.mau.dev
+          - mau.dev
           # The rra-team cluster's API (./rra-team-kube-api.yaml), with the fixed
           # ClusterIPs of envoy-kritika, which serves that route alone. This list
           # applies to every account's reviews, so never a shared gateway's.
@@ -98,25 +123,6 @@ spec:
                   (pr.bot || (pr.url.startsWith("https://git.nilsit.dev/") && pr.author == "renovatebot"))
                   && pr.headRef.startsWith("renovate/") && !pr.body.contains("**Automerge**: Enabled")
       rules:
-        # Silo's release notes are long prose; the commits between tags keep the take short.
-        - id: silo-changes
-          rule: >-
-            Report what changed upstream between the old and the new silo-server version.
-            Image tag X.Y.Z is git tag vX.Y.Z in github.com/Silo-Server/silo-server.
-            Read the GitHub release notes of every release after the old version up to
-            and including the new one, then the commits between the two tags.
-            Use the summary's take for this and nothing else: one bullet each for
-            "Features:", "Fixes:" and "Breaking:", in that order, leaving out a group
-            with no commits. In each bullet, name every commit of that group by its
-            upstream pull request, as Silo-Server/silo-server#N, with two to four words
-            on what it does. Leave out commits that only touch CI, tests or docs.
-            An upgrade step or behaviour change the release notes call out belongs
-            under "Breaking:" even when no single commit is marked breaking; name it
-            in a few words. A change that needs a configuration or environment change in this
-            repository is a finding on the line it affects.
-          when:
-            - name: silo-image
-              expr: pr.bot && pr.headRef.startsWith("renovate/ghcr.io-silo-server-silo-server-")
         - id: rra-team-live-state
           rule: >-
             The rra-team cluster that these repositories deploy to can be read live,
