@@ -28,8 +28,18 @@ services:
       # Host keys, kept across recreates
       - config:/config
       - /var/run/docker.sock:/var/run/docker.sock
-      - /mnt/cache/garage-meta:/mnt/cache/garage-meta
-      - /mnt/user/garage:/mnt/user/garage
+      # No create_host_path: if the array or cache pool is not mounted, refuse
+      # to start rather than show an empty directory in RAM.
+      - type: bind
+        source: /mnt/cache/garage-meta
+        target: /mnt/cache/garage-meta
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/user/garage
+        target: /mnt/user/garage
+        bind:
+          create_host_path: false
     logging:
       driver: json-file
       options:

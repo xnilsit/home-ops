@@ -54,7 +54,7 @@ Once, as root (`sudo -i`), after installing Container Manager from the Package C
      ghcr.io/kimdre/doco-cd:0.131.0 apply-self --bootstrap
    ```
 
-3. `docker ps` shows `doco-cd-doco-cd-<n>`, `garage` and `netbird`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
+3. `docker ps` shows `doco-cd-doco-cd-<n>`, `garage`, `netbird` and `sshd`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
    the deployments.
 
 ## Shell access

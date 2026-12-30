@@ -24,8 +24,19 @@ services:
       # Host keys, kept across recreates
       - config:/config
       - /var/run/docker.sock:/var/run/docker.sock
-      - /volume2/garage-meta:/volume2/garage-meta
-      - /volume1/garage:/volume1/garage
+      # No create_host_path, as in the Garage stack: if volume2 is not mounted,
+      # refuse to start rather than show an empty directory on the system
+      # partition.
+      - type: bind
+        source: /volume2/garage-meta
+        target: /volume2/garage-meta
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /volume1/garage
+        target: /volume1/garage
+        bind:
+          create_host_path: false
     logging:
       # DSM's default json-file driver is unbounded
       driver: json-file

@@ -72,7 +72,7 @@ Once per NAS, as root (`sudo -i`):
      ghcr.io/kimdre/doco-cd:0.129.0 apply-self --bootstrap
    ```
 
-4. `docker ps` shows `doco-cd-doco-cd-<n>`, `garage` and `netbird`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
+4. `docker ps` shows `doco-cd-doco-cd-<n>`, `garage`, `netbird` and `sshd`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
    the deployments.
 
 The old `/volume1/docker/garage/{garage.toml,docker-compose.yaml,.env}` are unused after this and
