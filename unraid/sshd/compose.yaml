@@ -20,17 +20,14 @@ services:
       PASSWORD_ACCESS: "false"
       # Passwordless, as no USER_PASSWORD is set
       SUDO_ACCESS: "true"
-      # Installs the docker CLI and adds the user to the socket's group. Pulled
-      # from ghcr.io directly: via lscr.io the script falls back to a Docker Hub
-      # token, lscr.io answers 404 and the mod is skipped.
-      DOCKER_MODS: ghcr.io/linuxserver/mods:universal-docker
-      DOCKER_MODS_FORCE_REGISTRY: "true"
     ports:
       - 42222:2222
     volumes:
       # Host keys, kept across recreates
       - config:/config
       - /var/run/docker.sock:/var/run/docker.sock
+      # Installs the docker CLI and adds the user to the socket's group
+      - ./custom-cont-init.d:/custom-cont-init.d:ro
       # No create_host_path: if the array or cache pool is not mounted, refuse
       # to start rather than show an empty directory in RAM.
       - type: bind
