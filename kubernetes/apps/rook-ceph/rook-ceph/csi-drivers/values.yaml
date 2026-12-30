@@ -44,10 +44,11 @@ drivers:
       replicas: 2
       resources:
         # Bursts to ~1.5 cores on VolSync snapshot churn; 100m throttled it 40%+.
-        provisioner: {requests: {memory: 16Mi, cpu: 5m}, limits: {memory: 32Mi, cpu: 1}}
+        # Idles at ~24Mi; a burst of kopiur snapshot clones OOMKilled it at 32Mi.
+        provisioner: {requests: {memory: 32Mi, cpu: 5m}, limits: {memory: 128Mi, cpu: 1}}
         resizer: {requests: {memory: 48Mi, cpu: 5m}, limits: {memory: 96Mi, cpu: 100m}}
         attacher: {requests: {memory: 32Mi, cpu: 5m}, limits: {memory: 64Mi, cpu: 100m}}
-        snapshotter: {requests: {memory: 16Mi, cpu: 5m}, limits: {memory: 32Mi, cpu: 100m}}
+        snapshotter: {requests: {memory: 32Mi, cpu: 5m}, limits: {memory: 128Mi, cpu: 100m}}
         plugin: {requests: {memory: 48Mi, cpu: 15m}, limits: {memory: 96Mi, cpu: 200m}}
     nodePlugin:
       imagePullPolicy: ""
@@ -70,10 +71,10 @@ drivers:
     controllerPlugin:
       replicas: 2
       resources:
-        provisioner: {requests: {memory: 16Mi, cpu: 5m}, limits: {memory: 32Mi, cpu: 100m}}
+        provisioner: {requests: {memory: 32Mi, cpu: 5m}, limits: {memory: 128Mi, cpu: 100m}}
         resizer: {requests: {memory: 48Mi, cpu: 5m}, limits: {memory: 96Mi, cpu: 100m}}
         attacher: {requests: {memory: 32Mi, cpu: 5m}, limits: {memory: 64Mi, cpu: 100m}}
-        snapshotter: {requests: {memory: 16Mi, cpu: 5m}, limits: {memory: 32Mi, cpu: 100m}}
+        snapshotter: {requests: {memory: 32Mi, cpu: 5m}, limits: {memory: 128Mi, cpu: 100m}}
         plugin: {requests: {memory: 48Mi, cpu: 15m}, limits: {memory: 96Mi, cpu: 200m}}
     nodePlugin:
       imagePullPolicy: ""
