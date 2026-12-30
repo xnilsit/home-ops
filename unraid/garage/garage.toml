@@ -8,7 +8,7 @@ db_engine = "sqlite"
 
 # Must equal every other node's replication_factor: Garage refuses peers that
 # disagree.
-replication_factor = 2
+replication_factor = 3
 
 rpc_bind_addr = "[::]:3901"
 rpc_public_addr = "192.168.0.250:3901"

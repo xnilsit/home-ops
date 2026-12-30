@@ -2,7 +2,9 @@
 
 S3-compatible object storage at `192.168.0.200`, holding the CNPG backups that used to live in the
 cluster's own Ceph RGW. It is one of three storage nodes, together with the Unraid server
-(`unraid/garage`) and the syn1621 Synology (`syn1621/garage`); every block is kept on two of them. Buckets, keys and permissions are **not** managed here — they are declared
+(`unraid/garage`) and the syn1621 Synology (`syn1621/garage`); every block is kept on all three, so
+reads and writes keep working while any one of them is down. Buckets, keys and permissions are
+**not** managed here — they are declared
 in `kubernetes/apps/garage/` and applied by
 [garage-operator](https://github.com/rajsinghtech/garage-operator) through Garage's Admin API.
 
@@ -67,11 +69,11 @@ can dial it back:
    versions this README never applied. Always apply `<current version + 1>`.
 
    `-c` is a byte size, suffixes `B KB MB GB TB PB` (decimal) or `KiB MiB GiB TiB` (binary) —
-   a bare `2T` does not parse. It is the weight Garage spreads partitions by, not a quota: with
-   two copies over three zones each partition lands on two of them, in proportion to `-c`, and
-   Garage keeps accepting writes until a disk is actually full. Usable capacity is about the
-   smaller of half the total and the total minus the largest node. Re-run `layout assign` plus
-   `layout apply --version <n+1>` to change it.
+   a bare `2T` does not parse. It is the weight Garage spreads partitions by, not a quota, and
+   Garage keeps accepting writes until a disk is actually full. With three copies over three
+   zones every node holds every partition, so `-c` barely matters and usable capacity is the
+   smallest node's free space (syn1621, whose volume is shared with other data). Re-run
+   `layout assign` plus `layout apply --version <n+1>` to change it.
 
 4. Check the Admin API answers from a cluster node, which is what the operator needs:
 
@@ -100,6 +102,89 @@ docker exec garage /garage stats               # object counts, disk usage
 
 Do not create or delete buckets and keys by hand: the operator reconciles them from the
 `GarageBucket` / `GarageKey` CRs and will undo the change.
+
+## Changing the replication factor
+
+Garage only changes `replication_factor` by rebuilding the layout from scratch, with every node
+stopped. Node identities, buckets, keys and blocks survive; only `cluster_layout` is dropped. S3 is
+unavailable from step 3 to step 8; CNPG WAL archiving, kopiur and the other clients retry until it
+is back. This is how the cluster went from 2 to 3 copies.
+
+1. Wait until the resync queues are empty on all three storage nodes and check there is room for
+   the new copies: going from 2 to 3 copies, each node pulls the third of the data it lacks.
+
+   ```sh
+   docker exec garage /garage stats -a   # "Total size of objects" vs. DataAvail per node
+   ```
+
+2. Take the gateways down and drop their identities. Their metadata PVCs hold only the node key
+   and table copies, no blocks:
+
+   ```sh
+   flux suspend ks garage-gateway -n flux-system
+   kubectl -n garage delete garagecluster edge-a edge-b
+   kubectl -n garage delete pvc metadata-edge-a-gateway-0 metadata-edge-b-gateway-0
+   ```
+
+3. On each storage node, keep doco-cd out of the way, snapshot and back up the metadata, then stop
+   Garage and delete its layout:
+
+   ```sh
+   docker stop $(docker ps -aq -f label=com.docker.compose.service=doco-cd)
+   docker exec garage /garage meta snapshot
+   docker stop garage
+   ```
+
+   | Node | Metadata | Backup and delete |
+   | ---- | -------- | ----------------- |
+   | NAS | `/volume2/garage-meta/meta` | `cp -a /volume2/garage-meta/meta /volume2/garage-meta/meta.old && rm /volume2/garage-meta/meta/cluster_layout` |
+   | Unraid | `/mnt/cache/garage-meta` | `cp -a /mnt/cache/garage-meta /mnt/cache/garage-meta.old && rm /mnt/cache/garage-meta/cluster_layout` |
+   | syn1621 | `/volume1/garage/meta` | `cp -a /volume1/garage/meta /volume1/garage/meta.old && rm /volume1/garage/meta/cluster_layout` |
+
+4. Merge the PR that changes `replication_factor` on all three nodes and `replication.factor` on
+   the gateways. Start doco-cd on the NAS first, then on Unraid and syn1621; they recreate Garage
+   with the new config and the other two dial the NAS through `bootstrap_peers`:
+
+   ```sh
+   docker start $(docker ps -aq -f label=com.docker.compose.service=doco-cd)
+   docker exec garage /garage status   # all three listed, no roles yet
+   ```
+
+5. Assign the three storage roles and apply a fresh layout:
+
+   ```sh
+   docker exec garage /garage layout assign -z nas -c 460GiB 6f5f585f1a30d045
+   docker exec garage /garage layout assign -z unraid -c 460GiB 549bb04ad43e0d6c
+   docker exec garage /garage layout assign -z syn1621 -c 460GiB cca827479b358ef9
+   docker exec garage /garage layout show
+   docker exec garage /garage layout apply --version 1
+   ```
+
+6. Bring the gateways back. The operator recreates them with new identities and adds their
+   capacity-less roles:
+
+   ```sh
+   flux resume ks garage-gateway -n flux-system
+   kubectl -n garage get garagecluster
+   ```
+
+7. Check on the NAS that all five nodes are up and in the layout. The operator's
+   `GatewayConnected` condition can read True while the NAS cannot dial a gateway back:
+
+   ```sh
+   docker exec garage /garage status
+   ```
+
+8. Let every node fetch the blocks it lacks. Follow `block_resync_queue_length` in the Garage
+   dashboard and `docker exec garage /garage worker list`. If the queues stay empty but
+   `garage stats -a` shows a node with far fewer blocks than the others:
+
+   ```sh
+   docker exec garage /garage repair --all-nodes --yes tables
+   docker exec garage /garage repair --all-nodes --yes blocks
+   ```
+
+Once the resync is done and backups have run, delete the `.old` metadata copies.
 
 ## Upgrades
 

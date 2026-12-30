@@ -10,8 +10,8 @@ data_dir = "/var/lib/garage/data"
 db_engine = "sqlite"
 
 # Must equal every other node's replication_factor: Garage refuses peers that
-# disagree. Three storage nodes, two copies of every block.
-replication_factor = 2
+# disagree. Three storage nodes, three copies of every block.
+replication_factor = 3
 
 rpc_bind_addr = "[::]:3901"
 rpc_public_addr = "192.168.0.216:3901"

@@ -1,13 +1,13 @@
 # Garage on syn1621
 
 Third storage node of the Garage cluster, on the syn1621 Synology at `192.168.0.216`, deployed by its
-doco-cd (see `syn1621/README.md`). The cluster keeps `replication_factor = 2`: every block lives on
-two of the three storage nodes (the NAS, Unraid and this one), each in its own zone. Buckets, keys
-and the edge gateways are unchanged; see `synology/garage/README.md` for those.
+doco-cd (see `syn1621/README.md`). With `replication_factor = 3` every block lives on all three
+storage nodes (the NAS, Unraid and this one), each in its own zone. Buckets, keys and the edge
+gateways are unchanged; see `synology/garage/README.md` for those.
 
-A third node adds capacity, not availability. With two copies and the default `consistent` mode a
-write needs both nodes holding that partition, so while any one storage node is down, reads keep
-working and most writes fail.
+With three copies and the default `consistent` mode a write needs two of the three nodes, so reads
+and writes keep working while any one storage node is down. The price is capacity: this node holds
+all the data, and its volume is shared with other data, so it is usually the one that fills first.
 
 | Port | What |
 | ---- | ---- |
@@ -24,9 +24,10 @@ working and most writes fail.
 
 ## Joining the cluster
 
-Adding a node at the same replication factor is an ordinary layout change: no downtime and no
-rebuild. Garage moves a share of the partitions here and the NAS and Unraid drop their copies once
-this node holds them.
+This node joined while the cluster still ran `replication_factor = 2`, as an ordinary layout change:
+no downtime and no rebuild. Garage moved a share of the partitions here and the NAS and Unraid
+dropped their copies once this node held them. The later switch to three copies is in
+`synology/garage/README.md`.
 
 1. On the NAS, everything lives in the `garage` shared folder on Volume 1: `meta/` and `data/` for
    Garage, `docker/` for doco-cd's age key. Create the folders if they are missing:
@@ -55,10 +56,8 @@ this node holds them.
    docker exec garage /garage layout apply --version <n+1>
    ```
 
-   With two copies over three zones, `-c` now matters: Garage spreads partitions by it, and each
-   partition lands in two different zones. Usable capacity is about the smaller of half the total
-   and the total minus the largest node. Set `-c` close to each node's real free space; re-run
-   `layout assign` for the NAS or Unraid if their values need adjusting in the same version.
+   With two copies over three zones, `-c` mattered: Garage spread partitions by it, and each
+   partition landed in two different zones.
 
 5. Follow the rebalance: `block_resync_queue_length` on `instance=syn1621` in the Garage dashboard,
    or `docker exec garage /garage worker list`. Once the queue drains on all three nodes,
