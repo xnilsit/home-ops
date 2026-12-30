@@ -47,6 +47,14 @@ spec:
                     - PodsWithLocalStorage
                   extraEnabled:
                     - PodsWithPVC
+                  # Ceph volumes reattach on any node; only node-bound
+                  # storage pins a pod in place.
+                  config:
+                    PodsWithPVC:
+                      protectedStorageClasses:
+                        - name: local-path
+                        - name: ceph-osd-db-local
+                        - name: ceph-osd-hdd-local
             - name: LowNodeUtilization
               args:
                 # Percentage points from the cluster mean of memory requests:
