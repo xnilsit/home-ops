@@ -11,3 +11,6 @@ working_dir: unraid/garage
 ---
 name: netbird-client
 working_dir: unraid/netbird-client
+---
+name: sshd
+working_dir: unraid/sshd

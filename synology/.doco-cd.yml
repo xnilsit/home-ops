@@ -11,3 +11,6 @@ working_dir: synology/garage
 ---
 name: netbird-client
 working_dir: synology/netbird-client
+---
+name: sshd
+working_dir: synology/sshd
