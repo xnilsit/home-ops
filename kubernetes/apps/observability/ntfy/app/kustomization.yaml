@@ -12,7 +12,7 @@ resources:
   # Mirrors database/pg-shared-ntfy in as ntfy-pg-shared, whose `uri` key
   # becomes NTFY_DATABASE_URL
   - ./externalsecret-pg-shared.yaml
-  # Generated experimental-cluster-secret, key `secret`
+  # Generated cluster-secret, key `secret`
   - ./externalsecret-cluster.yaml
 configMapGenerator:
   # Generated here rather than as an app-template `configMaps` entry because

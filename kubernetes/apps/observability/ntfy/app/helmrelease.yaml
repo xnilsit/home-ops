@@ -44,10 +44,10 @@ spec:
 
     controllers:
       ntfy:
-        # Experimental clustering: every pod is a node sharing the Postgres
+        # Clustering: every pod is a node sharing the Postgres
         # database, and forwards each publish to its peers so subscribers on
         # any pod see it. A StatefulSet only for the stable pod names, which
-        # become experimental-cluster-node-id and must survive restarts. No
+        # become cluster-node-id and must survive restarts. No
         # per-pod volume - all state lives in Postgres.
         type: statefulset
         # One per node; ./prometheusrule.yaml reads the expected peer count
@@ -154,15 +154,15 @@ spec:
                 valueFrom:
                   fieldRef:
                     fieldPath: metadata.name
-              NTFY_EXPERIMENTAL_CLUSTER_NODE_ID:
+              NTFY_CLUSTER_NODE_ID:
                 dependsOn:
                   - POD_NAME
                 value: "$(POD_NAME)"
-              NTFY_EXPERIMENTAL_CLUSTER_ADVERTISE_URL:
+              NTFY_CLUSTER_ADVERTISE_URL:
                 dependsOn:
                   - POD_NAME
                 value: "http://$(POD_NAME).ntfy-cluster.{{ .Release.Namespace }}.svc.cluster.local:2587"
-              NTFY_EXPERIMENTAL_CLUSTER_SECRET:
+              NTFY_CLUSTER_SECRET:
                 valueFrom:
                   secretKeyRef:
                     name: ntfy-cluster
@@ -216,8 +216,8 @@ spec:
       # No PriorityClass is globalDefault, so ntfy would otherwise run at 0.
       priorityClassName: cluster-platform
       # On SIGTERM a node with a live active peer drains before it exits:
-      # experimental-cluster-drain-delay (15s) withdrawing, then
-      # experimental-cluster-drain-duration (1m) closing its subscriber
+      # cluster-drain-delay (15s) withdrawing, then
+      # cluster-drain-duration (1m) closing its subscriber
       # connections gradually. The default 30s would SIGKILL it mid-drain and
       # cause exactly the reconnect storm draining exists to avoid.
       terminationGracePeriodSeconds: 120
@@ -267,15 +267,15 @@ spec:
             # and nesting a second volume inside one is fragile.
             template-dir: /etc/ntfy-templates
 
-            # Clustering (experimental). Nodes register in the shared database
+            # Clustering. Nodes register in the shared database
             # and forward publishes to each other on this listener; the node
             # id, advertise URL and shared secret are per-pod or secret, so
             # they come from the environment. The port is only on the headless
             # `cluster` Service and never routed: the listener accepts any
             # message that carries the secret. Wildcard so it binds both IP
             # families, which is also why ntfy demands an explicit advertise URL.
-            experimental-cluster-listen: ":2587"
-            experimental-cluster-role: active
+            cluster-listen: ":2587"
+            cluster-role: active
 
             # Deliberately absent: auth-file, cache-file and web-push-file are
             # rejected alongside database-url, and attachment-cache-dir would
