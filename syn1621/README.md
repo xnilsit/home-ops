@@ -9,6 +9,7 @@ included. Nothing has to be copied to the NAS by hand.
 | `doco-cd/` | doco-cd itself. A bumped tag in its compose file makes it replace itself |
 | `garage/` | Garage storage node, see `garage/README.md` |
 | `netbird-client/` | NetBird routing peer into the LAN. Takes no routes itself, so the host reaches Envoy directly |
+| `sshd/` | Maintenance shell on port 42222: Docker socket and Garage directories, key from `secret.sops.env`. See "Shell access" below |
 
 ## Secrets
 
@@ -55,6 +56,13 @@ Once, as root (`sudo -i`), after installing Container Manager from the Package C
 
 3. `docker ps` shows `doco-cd-doco-cd-<n>`, `garage` and `netbird`. `docker logs -f $(docker ps -aq -f label=com.docker.compose.service=doco-cd)` follows
    the deployments.
+
+## Shell access
+
+`ssh -p 42222 nilsit@192.168.0.216` lands in the `sshd` container, not the host. It has the `docker` CLI
+on the host socket, passwordless `sudo`, and Garage's directories at their host paths, so the Garage
+README commands run unchanged. The socket makes it root on the host. The key is a FIDO one, so
+every new connection needs a touch; `ControlMaster` reuses one.
 
 ## Day-to-day
 
