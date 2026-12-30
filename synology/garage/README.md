@@ -138,8 +138,13 @@ is back. This is how the cluster went from 2 to 3 copies.
    | Node | Metadata | Backup and delete |
    | ---- | -------- | ----------------- |
    | NAS | `/volume2/garage-meta/meta` | `cp -a /volume2/garage-meta/meta /volume2/garage-meta/meta.old && rm /volume2/garage-meta/meta/cluster_layout` |
-   | Unraid | `/mnt/cache/garage-meta` | `cp -a /mnt/cache/garage-meta /mnt/cache/garage-meta.old && rm /mnt/cache/garage-meta/cluster_layout` |
+   | Unraid | `/mnt/cache/garage-meta` | `docker run --rm -v /mnt/cache:/cache alpine cp -a /cache/garage-meta /cache/garage-meta.old && rm /mnt/cache/garage-meta/cluster_layout` |
    | syn1621 | `/volume1/garage/meta` | `cp -a /volume1/garage/meta /volume1/garage/meta.old && rm /volume1/garage/meta/cluster_layout` |
+
+   Run these with `sudo` from the `sshd` container (`ssh -p 42222 nilsit@<node>`), which mounts the
+   paths above. On Unraid it mounts `/mnt/cache/garage-meta` but not `/mnt/cache`, so a plain
+   `cp` there would leave the backup inside the container; the helper container writes it to the
+   host.
 
 4. Merge the PR that changes `replication_factor` on all three nodes and `replication.factor` on
    the gateways. Start doco-cd on the NAS first, then on Unraid and syn1621; they recreate Garage
