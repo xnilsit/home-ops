@@ -161,11 +161,24 @@ is back. This is how the cluster went from 2 to 3 copies.
    ```
 
 6. Bring the gateways back. The operator recreates them with new identities and adds their
-   capacity-less roles:
+   capacity-less roles. Wait until the `Publish` workflow has pushed the merge commit from step 4
+   first: resuming earlier recreates the gateways with the old factor, they shut down on meeting
+   the storage nodes, and the operator's webhook then refuses to change the factor in place, so
+   they have to be deleted again.
 
    ```sh
+   gh run list --workflow publish.yaml --limit 1   # the step-4 commit, completed
    flux resume ks garage-gateway -n flux-system
    kubectl -n garage get garagecluster
+   ```
+
+   If a gateway stays out of `garage layout show`, it answers every request with
+   `403 No such key`. Give it its role by hand, with the tags the operator uses (node id and
+   `metadata.uid` from `garage status` and the GarageCluster), and apply `<n+1>`:
+
+   ```sh
+   docker exec garage /garage layout assign <node-id> -z cluster -g \
+     -t cluster:edge-b/garage cluster-uid:<uid> tier:gateway edge-b-gateway-0
    ```
 
 7. Check on the NAS that all five nodes are up and in the layout. The operator's
