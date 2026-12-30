@@ -38,6 +38,15 @@ spec:
     cache: {mode: Persistent, capacity: 20Gi, storageClassName: ceph-block}
   scheduleDefaults: {timezone: "${TIMEZONE}"}
   maintenance:
+    # kopia advances (and so compacts) epochs only inside a maintenance run. At
+    # the default quick-6h cadence half the runs find the epoch younger than
+    # minDuration and leave it open, so epochs lived 6-12h and the two loose
+    # ones held ~1500-2600 index blobs at ~130 blobs/h. Hourly quick runs, with
+    # the epoch parameters below, close an epoch every hour. full is the
+    # controller default, restated because both crons are required.
+    schedule:
+      quick: {cron: "H * * * *"}
+      full: {cron: "0 3 * * *", jitter: 1h}
     mover:
       # The repo-wide maintenance cache (kopiur-cache-nas) outgrew the 20Gi
       # default: index-blobs/indexes (~1.5Gi) sit outside both budgets, and the
@@ -53,9 +62,15 @@ spec:
   parameters:
     epoch:
       # kopia only compacts an epoch once a newer one exists, so the two newest
-      # are always loose index blobs. At the 24h default the hourly policies leave
-      # ~1800 of them - above the 1000 IndexBlobHealth threshold every day.
-      minDuration: 6h
+      # are always loose index blobs. kopia measures minDuration against the
+      # span between an epoch's first and last write, not its age: within one
+      # hourly maintenance window that span is just under 60m, so a 60m floor
+      # would leave every other run "Stayed" and epochs at ~2h. 45m clears it,
+      # so with the hourly quick maintenance above epochs last ~1h and the loose
+      # set stays at ~250 blobs, under the 1000 IndexBlobHealth threshold.
+      # kopiur requires minDuration >= 3x refreshFrequency, hence 15m.
+      minDuration: 45m
+      refreshFrequency: 15m
       # spec.create is deliberately absent, which means create.enabled: true:
       # bootstrap connects first and only initialises when the bucket holds no repo,
       # so a wrong password fails AuthFailure instead of creating a second one.
