@@ -342,12 +342,6 @@
       matchPackageNames: ["/silo-server/silo-server$/"],
       versioning: "semver",
     },
-    {
-      description: "linuxserver openssh-server tags are <openssh>_p<patch>-r<alpine rev>-ls<build>; the arm64v8- tags do not match",
-      matchDatasources: ["docker"],
-      matchPackageNames: ["lscr.io/linuxserver/openssh-server"],
-      versioning: "regex:^(?<major>\\d+)\\.(?<minor>\\d+)_p(?<patch>\\d+)-r(?<build>\\d+)-ls(?<revision>\\d+)$",
-    },
     // ---------------------------------------------------------------------
     // Digests
     // ---------------------------------------------------------------------
