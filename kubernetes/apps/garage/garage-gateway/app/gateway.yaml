@@ -21,7 +21,7 @@ items:
       # Must equal the storage nodes' replication_factor: Garage refuses peers
       # that disagree.
       replication:
-        factor: 2
+        factor: 3
       # Same engine as the NAS, for the same reason: no lmdb mmap or
       # unclean-shutdown failure modes.
       database:

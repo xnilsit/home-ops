@@ -1,13 +1,12 @@
 # Garage on the Unraid server
 
 Second storage node of the Garage cluster, at `192.168.0.250`, deployed by Unraid's doco-cd (see
-`unraid/README.md`). With `replication_factor = 2` every block lives on two of the three
-storage nodes, the NAS (`synology/garage`), this one and syn1621 (`syn1621/garage`), each node in its
-own zone. Buckets, keys and the edge gateways
-are unchanged — see `synology/garage/README.md` for those.
+`unraid/README.md`). With `replication_factor = 3` every block lives on all three storage nodes,
+the NAS (`synology/garage`), this one and syn1621 (`syn1621/garage`), each node in its own zone.
+Buckets, keys and the edge gateways are unchanged — see `synology/garage/README.md` for those.
 
-With two copies and the default `consistent` mode a write needs both nodes holding that partition.
-While any one storage node is down, reads keep working and most writes fail.
+With three copies and the default `consistent` mode a write needs two of the three nodes, so reads
+and writes keep working while this server is down.
 
 | Port | What |
 | ---- | ---- |
@@ -29,6 +28,9 @@ sqlite's WAL does not cope with well. Data blocks are fine on `/mnt/user`.
 ## Joining the cluster
 
 Needs doco-cd running on both the NAS and Unraid first.
+
+This is the original move from one copy to two. The later switch to three copies follows the same
+steps and is in `synology/garage/README.md`.
 
 Changing `replication_factor` is only possible by rebuilding the layout from scratch, with every
 node stopped. S3 is unavailable from step 2 to step 7; CNPG WAL archiving, kopiur and the other

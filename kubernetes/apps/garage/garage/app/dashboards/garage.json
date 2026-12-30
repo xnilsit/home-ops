@@ -1053,7 +1053,7 @@
       "id": 13,
       "type": "timeseries",
       "title": "Data disk free",
-      "description": "Free space on each storage node's data filesystem. With two copies over three zones, usable space is about the smaller of half the total and the total minus the largest node.",
+      "description": "Free space on each storage node's data filesystem. With a copy on every node, usable space is the smallest node's.",
       "datasource": {
         "type": "prometheus",
         "uid": "${datasource}"
