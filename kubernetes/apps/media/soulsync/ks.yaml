@@ -33,7 +33,7 @@ spec:
       APP: *app
       # Config, the library databases and the playlists folder.
       KOPIUR_CAPACITY: 10Gi
-      PREPULL_IMAGE: ghcr.io/nezreka/soulsync:3.7.5@sha256:280546094ac7dbbb345b669007144675696de8c243bb0873807b9f58fca6c448
+      PREPULL_IMAGE: ghcr.io/nezreka/soulsync:3.8.0@sha256:07ecffdb611a200777fa99a0ab058815bbbae8117f340f6a916a90668e88636e
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
