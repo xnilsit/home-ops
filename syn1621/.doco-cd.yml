@@ -11,3 +11,6 @@ working_dir: syn1621/garage
 ---
 name: netbird-client
 working_dir: syn1621/netbird-client
+---
+name: sshd
+working_dir: syn1621/sshd
