@@ -11,8 +11,3 @@ working_dir: syn1621/garage
 ---
 name: netbird-client
 working_dir: syn1621/netbird-client
----
-name: sshd
-working_dir: syn1621/sshd
-# Tears the stack down, volumes and image included; delete entry and stack afterwards
-destroy: true
