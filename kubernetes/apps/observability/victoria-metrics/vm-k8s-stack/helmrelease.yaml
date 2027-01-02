@@ -103,6 +103,15 @@ spec:
         KubeClientCertificateExpiration:
           spec:
             for: 30m
+        # >= 34%: one of garage's three storage nodes down stays quiet.
+        TargetDown:
+          spec:
+            expr: (100 * (count(up == 0) by(cluster,job,namespace,service) / count(up) by(cluster,job,namespace,service))) >= 34
+        # Both fire on every failed scrape, which a flaky garage node produces daily.
+        TooManyScrapeErrors:
+          enabled: false
+        TooManyLogs:
+          enabled: false
 
     alertmanager:
       enabled: true
