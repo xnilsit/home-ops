@@ -18,20 +18,43 @@ spec:
       iptv-receiver:
         annotations:
           reloader.stakater.com/auto: "true"
-        # The /data volume is RWO.
-        strategy: Recreate
+        replicas: 2
+        strategy: RollingUpdate
+        rollingUpdate:
+          maxSurge: 1
+          maxUnavailable: 0
+        podDisruptionBudget:
+          maxUnavailable: 1
         pod:
           imagePullSecrets:
             - name: iptv-receiver-registry
+          topologySpreadConstraints:
+            - maxSkew: 1
+              topologyKey: kubernetes.io/hostname
+              whenUnsatisfiable: ScheduleAnyway
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/controller: iptv-receiver
         containers:
           app:
             image:
               repository: cr.nilsit.dev/nilsit/iptv-receiver
               tag: v0.7.0@sha256:d9cb5591ac1ca6cf1b44cb880c56adcab003af8de17a957d077b68007105e8f8
+            # Ends the connection gracefully after the Service stops sending new requests.
+            lifecycle:
+              preStop:
+                sleep:
+                  seconds: 5
             env:
               TZ: ${TIMEZONE}
               PORT: &port 8080
               BASE_URL: http://iptv-receiver.media.svc.cluster.local:8080
+              # State lives in Dragonfly; the old state directory was only for migration.
+              STATE_DIR: ""
+              POD_NAME:
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.name
               ZATTOO_USERNAME_FILE: /secrets/username
               ZATTOO_PASSWORD_FILE: /secrets/password
               YOUTH_PROTECTION_PIN_FILE: /secrets/pin
@@ -91,14 +114,6 @@ spec:
           http:
             port: *port
     persistence:
-      # Device uuid and session cookies, so a restart does not log in as a new device.
-      data:
-        type: persistentVolumeClaim
-        accessMode: ReadWriteOnce
-        storageClass: ceph-block
-        size: 1Gi
-        globalMounts:
-          - path: /data
       secrets:
         type: secret
         name: iptv-receiver-secret
