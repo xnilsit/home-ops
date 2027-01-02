@@ -18,9 +18,6 @@ spec:
     # Mints the iptv-receiver ACL user the dragonfly-shared component pulls
     - name: dragonfly
       namespace: flux-system
-    # The /data volume is ceph-block
-    - name: rook-ceph-cluster
-      namespace: flux-system
   postBuild:
     substitute:
       APP: *app
