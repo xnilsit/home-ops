@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: cr.nilsit.dev/nilsit/iptv-receiver
-              tag: v0.5.0@sha256:5de7765061e9e5c4bd4063bb933f75134c21578612f8ea2707e0ff3decfa99d3
+              tag: v0.7.0@sha256:d9cb5591ac1ca6cf1b44cb880c56adcab003af8de17a957d077b68007105e8f8
             env:
               TZ: ${TIMEZONE}
               PORT: &port 8080
@@ -36,6 +36,12 @@ spec:
               ZATTOO_PASSWORD_FILE: /secrets/password
               YOUTH_PROTECTION_PIN_FILE: /secrets/pin
               WIDEVINE_CDM: /widevine/_platform_specific/linux_x64/libwidevinecdm.so
+              # Its own ACL user on the shared Dragonfly, for replicas and DRM state.
+              REDIS_URL:
+                valueFrom:
+                  secretKeyRef:
+                    name: iptv-receiver-dragonfly-auth
+                    key: url
             probes:
               liveness:
                 enabled: true
