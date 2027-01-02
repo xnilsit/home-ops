@@ -47,7 +47,7 @@ ARG FLUX_VERSION=v2.10.2
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.108.0
 # renovate: datasource=github-releases depName=jdx/mise
-ARG MISE_VERSION=v2026.12.23
+ARG MISE_VERSION=v2027.1.0
 # renovate: datasource=npm depName=@opencode/cli
 ARG OPENCODE_VERSION=2.7.0
 # renovate: datasource=npm depName=opencode-with-claude
