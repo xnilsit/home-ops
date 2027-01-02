@@ -2,6 +2,9 @@
 # yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+components:
+  # Its own ACL user on the shared Dragonfly, for replicas and DRM state.
+  - ../../../../components/dragonfly-shared
 resources:
   - ./ciliumnetworkpolicy.yaml
   - ./helmrelease.yaml
